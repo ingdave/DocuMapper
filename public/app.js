@@ -1,709 +1,1055 @@
-// Variables globales
-let excelData = null;
-let excelHeaders = [];
-let columnFormats = {};
-let wordPlaceholders = [];
-let templateId = null;
-let mappings = {};
-let formatOptions = {};
-
 const API_BASE = '/api';
+const DEFAULT_PREFIX = 'Informe_supervision';
+const MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+const PREVIEW_ROWS = 5;
+const SLOW_AFTER_MS = 8000;
+// El servidor borra los documentos generados después de 15 minutos
+const RESULT_LIFETIME_MS = 15 * 60 * 1000;
 
-// Función para formatear números en el cliente (preview)
-function formatNumberClient(value, formatType) {
-    const num = typeof value === 'number' ? value : parseFloat(value);
-    if (isNaN(num)) return String(value || '');
-
-    const hasDecimals = num % 1 !== 0;
-    const decimals = hasDecimals ? 2 : 0;
-
-    function fmtThousands(n) {
-        const parts = Math.abs(n).toFixed(decimals).split('.');
-        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-        const formatted = parts.length > 1 ? parts[0] + ',' + parts[1] : parts[0];
-        return n < 0 ? '-' + formatted : formatted;
-    }
-
-    switch (formatType) {
-        case 'currency':
-            return '$ ' + fmtThousands(num);
-        case 'thousands':
-            return fmtThousands(num);
-        case 'percentage':
-            // Multiplicar por 100 si el valor es decimal (ej: 0.25 -> 25%)
-            const percentage = num < 1 && num > -1 ? num * 100 : num;
-            return percentage.toFixed(2).replace('.', ',') + '%';
-        default:
-            return String(value);
-    }
-}
-
-// ===== UTILIDADES =====
-function showToast(message, type = 'info') {
-    const toastElement = document.getElementById('liveToast');
-    const toastTitle = document.getElementById('toastTitle');
-    const toastMessage = document.getElementById('toastMessage');
-    const toastIcon = document.getElementById('toastIcon');
-
-    // restablecer clases
-    toastTitle.parentElement.classList.remove('bg-success', 'bg-danger', 'bg-info', 'bg-warning', 'text-white');
-    
-    if (type === 'success') {
-        toastTitle.parentElement.classList.add('bg-success', 'text-white');
-        toastTitle.textContent = 'Éxito';
-        toastIcon.className = 'bi bi-check-circle-fill me-2';
-    } else if (type === 'error') {
-        toastTitle.parentElement.classList.add('bg-danger', 'text-white');
-        toastTitle.textContent = 'Error';
-        toastIcon.className = 'bi bi-exclamation-triangle-fill me-2';
-    } else if (type === 'warning') {
-        toastTitle.parentElement.classList.add('bg-warning', 'text-dark');
-        toastTitle.textContent = 'Advertencia';
-        toastIcon.className = 'bi bi-exclamation-circle-fill me-2';
-    } else {
-        toastTitle.parentElement.classList.add('bg-info', 'text-white');
-        toastTitle.textContent = 'Información';
-        toastIcon.className = 'bi bi-info-circle-fill me-2';
-    }
-
-    toastMessage.textContent = message;
-    
-    const toast = new bootstrap.Toast(toastElement);
-    toast.show();
-}
-
-// Solo mostrar errores reales en Toast (no interceptar toda la consola)
-const originalError = console.error;
-console.error = (...args) => {
-    originalError(...args);
-    showToast(args.join(' '), 'error');
+// Videos de la guía. Para activar uno, escribe su ruta, por ejemplo:
+// cargar: 'assets/videos/cargar.mp4'
+const GUIDE_CLIPS = {
+    cargar: '',
+    conectar: '',
+    generar: '',
+    descargar: ''
 };
 
-function showStep(stepNumber) {
-    for (let i = 1; i <= 5; i++) {
-        const stepElement = document.getElementById(`step${i}`);
-        if (stepElement) {
-            stepElement.style.display = i === stepNumber ? 'block' : 'none';
-        }
+// Librerías que dibujan la plantilla en el navegador. Se descargan con la primera plantilla.
+// Si cambias una versión, cambia también su código de integridad.
+const PREVIEW_LIBS = [
+    {
+        src: 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+        integrity: 'sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG'
+    },
+    {
+        src: 'https://cdn.jsdelivr.net/npm/docx-preview@0.4.1/dist/docx-preview.min.js',
+        integrity: 'sha384-DifWB1GSGsQgwTegPEbGdEMnGZpmfhUsx9A3WuHv+rfQVCFXMhawW/v4AZcP1FzL'
     }
-    updateNavigationUI(stepNumber);
+];
+
+const STEPS = {
+    1: { title: 'Carga tus datos', lead: 'Elige el Excel con tu información. Cada fila será un documento.' },
+    2: { title: 'Carga tu plantilla', lead: 'Elige el documento de Word que quieres llenar con los datos de tu Excel.' },
+    3: { title: 'Conecta los campos', lead: 'Elige qué columna de Excel llena cada etiqueta de Word.' },
+    4: { title: 'Nombra y genera', lead: 'Decide cómo se llamarán los archivos y revisa los nombres antes de generarlos.' },
+    5: { title: 'Descarga tus documentos', lead: 'Elige el formato y guarda los documentos en tu equipo.' }
+};
+
+const $ = id => document.getElementById(id);
+
+// ===== ESTADO =====
+function createState() {
+    return {
+        step: 1,
+        busy: null,        // { title, slow }
+        error: '',
+        excel: null,       // { name, headers, rows, formats, repeated }
+        word: null,        // { name, file, templateId, tags, invalid }
+        mappings: {},      // etiqueta -> columna
+        formats: {},       // etiqueta -> formato
+        suggested: new Set(),
+        previewIndex: 0,
+        result: null,      // { filenames, failed, expiresAt, downloaded }
+        outdated: false    // hubo cambios después de generar
+    };
 }
 
-function updateNavigationUI(currentStep) {
-    const navItems = document.querySelectorAll('.step-nav-item');
-    navItems.forEach(item => {
-        const step = parseInt(item.getAttribute('data-step'));
-        item.classList.remove('active', 'completed');
-        
-        if (step === currentStep) {
-            item.classList.add('active');
-        } else if (step < currentStep) {
-            item.classList.add('completed');
-        }
+let state = createState();
+
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+const isEmpty = value => value === undefined || value === null || value === '';
+const pendingTags = () => state.word ? state.word.tags.filter(tag => !state.mappings[tag]) : [];
+const isMapped = () => Boolean(state.excel && state.word) && pendingTags().length === 0;
+const isExpired = () => Boolean(state.result) && Date.now() >= state.result.expiresAt;
+
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
+function addOption(select, value, text) {
+    const option = el('option', '', text);
+    option.value = value;
+    select.appendChild(option);
+}
+
+function showToast(message, icon = 'bi-info-circle') {
+    $('toastMessage').textContent = message;
+    $('toastIcon').className = `bi ${icon}`;
+    bootstrap.Toast.getOrCreateInstance($('liveToast')).show();
+}
+
+function hideToast() {
+    bootstrap.Toast.getInstance($('liveToast'))?.hide();
+}
+
+// ===== COMUNICACIÓN CON EL SERVIDOR =====
+async function request(path, options) {
+    let response;
+    try {
+        response = await fetch(`${API_BASE}${path}`, { method: 'POST', ...options });
+    } catch {
+        throw new Error('No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo. Si cambiaste el archivo después de elegirlo, vuelve a cargarlo.');
+    }
+
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data || data.success === false) {
+        throw new Error(data?.error || 'El servidor no respondió como esperábamos. Espera un momento e inténtalo de nuevo.');
+    }
+    return data;
+}
+
+function sendJson(path, body) {
+    return request(path, {
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
     });
 }
 
-function navigateToStep(stepNumber) {
-    // Validar si el usuario puede ir a ese paso
-    if (stepNumber === 1) {
-        showStep(1);
-    } else if (stepNumber === 2 && excelData) {
-        showStep(2);
-    } else if (stepNumber === 3 && wordPlaceholders.length > 0) {
-        showStep(3);
-    } else if (stepNumber === 4 && Object.keys(mappings).length === wordPlaceholders.length && wordPlaceholders.length > 0) {
-        showStep(4);
-    } else if (stepNumber === 5 && generatedFilenames.length > 0) {
-        showStep(5);
-    } else {
-        const messages = {
-            2: 'Primero debes cargar un archivo Excel.',
-            3: 'Primero debes cargar una plantilla Word.',
-            4: 'Primero debes completar el mapeo de todos los campos.',
-            5: 'Primero debes generar los documentos.'
-        };
-        showToast(messages[stepNumber] || 'No puedes saltar a este paso todavía.', 'warning');
+function sendFile(path, file) {
+    const body = new FormData();
+    body.append('file', file);
+    return request(path, { body });
+}
+
+// Ejecuta una tarea a la vez y muestra el avance o el error en el mismo paso
+async function runTask(title, task) {
+    if (state.busy) return;
+
+    hideToast();
+    state.error = '';
+    state.busy = { title, slow: false };
+    render();
+    const slowTimer = setTimeout(() => {
+        if (state.busy) {
+            state.busy.slow = true;
+            renderGuide();
+        }
+    }, SLOW_AFTER_MS);
+
+    let failed = false;
+    try {
+        await task();
+    } catch (error) {
+        failed = true;
+        state.error = error.message;
+    } finally {
+        clearTimeout(slowTimer);
+        state.busy = null;
+        render();
+        if (failed) $('stage').scrollTop = 0;
     }
 }
 
-function showStatus(elementId, message, isSuccess, isError = false) {
-    const element = document.getElementById(elementId);
-    element.textContent = message;
-    element.classList.remove('success', 'error');
-    if (isSuccess) {
-        element.classList.add('success');
-    } else if (isError) {
-        element.classList.add('error');
+// ===== NAVEGACIÓN =====
+function lockReason(step) {
+    if (step >= 2 && !state.excel) return 'Primero carga tu Excel.';
+    if (step >= 3 && !state.word) return 'Primero carga tu plantilla Word.';
+    if (step >= 4 && !isMapped()) return `Primero conecta ${plural(pendingTags().length, 'campo pendiente', 'campos pendientes')}.`;
+    if (step >= 5 && !state.result) {
+        return state.outdated
+            ? 'Hiciste cambios. Vuelve a generar los documentos.'
+            : 'Primero genera los documentos.';
     }
+    return '';
+}
+
+function goToStep(step) {
+    if (state.busy) {
+        showToast('Espera a que termine la tarea actual.', 'bi-hourglass-split');
+        return;
+    }
+    const reason = lockReason(step);
+    if (reason) {
+        showToast(reason, 'bi-lock');
+        return;
+    }
+    openStep(step);
+}
+
+function openStep(step) {
+    hideToast();
+    state.step = step;
+    state.error = '';
+    render();
+    $('stage').scrollTop = 0;
+    $('stageTitle').focus({ preventScroll: true });
+}
+
+// Si algo cambia después de generar, los archivos anteriores ya no corresponden
+function markOutdated() {
+    if (state.result) {
+        state.result = null;
+        state.outdated = true;
+    }
+}
+
+// ===== PASOS 1 Y 2: ARCHIVOS =====
+function uploadExcel(file) {
+    if (/\.xls$/i.test(file.name)) {
+        return showError('Este Excel usa el formato antiguo .xls. Ábrelo en Excel, elige «Guardar como» y guárdalo como .xlsx.');
+    }
+    if (!/\.xlsx$/i.test(file.name)) {
+        return showError(`«${file.name}» no es un Excel .xlsx. Elige otro archivo.`);
+    }
+
+    return runTask('Leyendo tu Excel', async () => {
+        const data = await sendFile('/excel/parse', file);
+        if (!data.headers?.length) {
+            throw new Error('No encontramos los nombres de las columnas. Escríbelos en la fila 1 de la primera hoja y vuelve a cargar el Excel.');
+        }
+        if (!data.data?.length) {
+            throw new Error('Tu Excel tiene columnas, pero no datos. Agrega al menos una fila debajo de los nombres y vuelve a cargarlo.');
+        }
+
+        const headers = [...new Set(data.headers)];
+        state.excel = {
+            name: file.name,
+            headers,
+            rows: data.data,
+            formats: data.columnFormats || {},
+            repeated: headers.filter(header => data.headers.indexOf(header) !== data.headers.lastIndexOf(header))
+        };
+        state.previewIndex = 0;
+        markOutdated();
+        fillFilenameColumns();
+        reconcileMappings();
+        renderExcel();
+    });
+}
+
+function uploadWord(file) {
+    if (!/\.docx$/i.test(file.name)) {
+        return showError(`«${file.name}» no es un Word .docx. Si es .doc, ábrelo en Word y guárdalo como .docx.`);
+    }
+
+    return runTask('Buscando las etiquetas de tu plantilla', async () => {
+        const data = await sendFile('/word/extract-variables', file);
+        if (!data.placeholders?.length) {
+            throw new Error('No encontramos etiquetas en tu plantilla. Escríbelas entre llaves en el cuerpo del documento, por ejemplo {Nombre}, y vuelve a cargarla.');
+        }
+
+        state.word = { name: file.name, file, templateId: data.templateId, tags: data.placeholders, invalid: [] };
+        markOutdated();
+        reconcileMappings();
+        renderWord();
+        renderWordPreview(); // sigue en segundo plano: no impide continuar
+    });
 }
 
 function showError(message) {
-    showToast(message, 'error');
+    if (state.busy) return;
+    state.error = message;
+    render();
+    $('stage').scrollTop = 0;
 }
 
-// ===== EXCEL UPLOAD =====
-const excelDropArea = document.getElementById('excelDropArea');
-const excelInput = document.getElementById('excelInput');
+function receiveFiles(files) {
+    if (state.busy || !files.length) return;
+    const isExcelStep = state.step === 1;
+    const expected = isExcelStep ? /\.xlsx?$/i : /\.docx$/i;
+    const file = [...files].find(item => expected.test(item.name)) || files[0];
+    if (isExcelStep) uploadExcel(file);
+    else uploadWord(file);
+}
 
-excelDropArea.addEventListener('click', () => excelInput.click());
+function renderExcel() {
+    const { name, headers, rows, repeated } = state.excel;
+    $('excelName').textContent = name;
+    $('excelMeta').textContent = `${plural(rows.length, 'fila', 'filas')} y ${plural(headers.length, 'columna', 'columnas')}`;
+    $('excelTableTitle').textContent = rows.length > PREVIEW_ROWS
+        ? `Primeras ${PREVIEW_ROWS} filas de datos`
+        : 'Tus datos';
 
-excelInput.addEventListener('change', (e) => {
-    if (e.target.files.length > 0) {
-        uploadExcel(e.target.files[0]);
-    }
-});
+    $('excelWarning').hidden = repeated.length === 0;
+    $('excelWarning').textContent = `Hay columnas con el mismo nombre (${repeated.join(', ')}). Solo se usará la última de cada una. Si necesitas las demás, cámbiales el nombre y vuelve a cargar el Excel.`;
 
-excelDropArea.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    excelDropArea.classList.add('dragging');
-});
+    const headRow = el('tr');
+    headers.forEach(header => {
+        const cell = el('th', '', header);
+        cell.scope = 'col';
+        headRow.appendChild(cell);
+    });
+    const head = el('thead');
+    head.appendChild(headRow);
 
-excelDropArea.addEventListener('dragleave', () => {
-    excelDropArea.classList.remove('dragging');
-});
+    const body = el('tbody');
+    rows.slice(0, PREVIEW_ROWS).forEach(row => {
+        const line = el('tr');
+        headers.forEach(header => {
+            const value = row[header];
+            line.appendChild(isEmpty(value) ? el('td', 'empty-value', 'Vacío') : el('td', '', String(value)));
+        });
+        body.appendChild(line);
+    });
+    $('excelTable').replaceChildren(head, body);
+}
 
-excelDropArea.addEventListener('drop', (e) => {
-    e.preventDefault();
-    excelDropArea.classList.remove('dragging');
-    if (e.dataTransfer.files.length > 0) {
-        uploadExcel(e.dataTransfer.files[0]);
-    }
-});
+function renderWord() {
+    $('wordName').textContent = state.word.name;
+    $('wordMeta').textContent = plural(state.word.tags.length, 'etiqueta encontrada', 'etiquetas encontradas');
+    $('wordTags').replaceChildren(...state.word.tags.map(tag => el('li', 'tag', `{${tag}}`)));
+}
 
-async function uploadExcel(file) {
-    if (!file.name.match(/\.(xlsx|xls)$/i)) {
-        showError('Por favor carga un archivo Excel (.xlsx o .xls)');
-        return;
-    }
+// ===== VISTA PREVIA DE LA PLANTILLA =====
+let previewLibs = null;
 
-    showStatus('excelStatus', 'Cargando archivo...', false);
+function loadScript({ src, integrity }) {
+    return new Promise((resolve, reject) => {
+        const script = el('script');
+        script.src = src;
+        script.integrity = integrity;
+        script.crossOrigin = 'anonymous';
+        script.onload = resolve;
+        script.onerror = () => {
+            script.remove();
+            reject(new Error(`No se pudo cargar ${src}`));
+        };
+        document.head.appendChild(script);
+    });
+}
 
-    const formData = new FormData();
-    formData.append('file', file);
+function loadPreviewLibs() {
+    previewLibs ??= PREVIEW_LIBS
+        .reduce((ready, lib) => ready.then(() => loadScript(lib)), Promise.resolve())
+        .catch(error => {
+            previewLibs = null; // permite intentarlo con la siguiente plantilla
+            throw error;
+        });
+    return previewLibs;
+}
+
+function clearWordPreview() {
+    $('wordPages').shadowRoot?.replaceChildren();
+    $('wordPreview').hidden = true;
+    $('wordWarning').hidden = true;
+    $('legendInvalid').hidden = true;
+    $('wordPreviewStatus').hidden = false;
+    $('wordPreviewStatus').textContent = 'Preparando la vista previa…';
+}
+
+async function renderWordPreview() {
+    const { word } = state;
+    clearWordPreview();
 
     try {
-        const response = await fetch(`${API_BASE}/excel/parse`, {
-            method: 'POST',
-            body: formData
+        await loadPreviewLibs();
+        const styles = el('div');
+        const pages = el('div', 'pages');
+        await docx.renderAsync(word.file, pages, styles, {
+            inWrapper: false,
+            ignoreLastRenderedPageBreak: false,
+            useBase64URL: true,
+            renderAltChunks: false // el HTML incrustado en un Word podría ejecutar código
         });
+        // Mientras se dibujaba, se pudo cambiar la plantilla o empezar de nuevo
+        if (state.word !== word) return;
 
-        const result = await response.json();
+        pages.querySelectorAll('a').forEach(link => link.removeAttribute('href'));
+        word.invalid = markTags(pages, word.tags);
 
-        if (result.success) {
-            excelData = result.data;
-            excelHeaders = result.headers;
-            columnFormats = result.columnFormats || {};
+        // Dentro del shadow DOM, los estilos de la app y los de la plantilla no se mezclan
+        const base = el('style', '', `
+            .pages { all: initial; display: block; }
+            section.docx { margin: 0 auto 16px; background: #fff; }
+            section.docx:last-child { margin-bottom: 0; }
+            mark { background: var(--mark); box-shadow: inset 0 -2px var(--mark-line); color: inherit; }
+            mark.invalid { background: var(--mark-invalid); box-shadow: none; text-decoration: underline wavy var(--mark-invalid-line); }
+        `);
+        const root = $('wordPages').shadowRoot || $('wordPages').attachShadow({ mode: 'open' });
+        root.replaceChildren(styles, base, pages);
 
-            // Validar que haya datos
-            if (!excelHeaders || excelHeaders.length === 0) {
-                showError('El archivo Excel no tiene encabezados. Asegúrate de que la primera fila tenga los nombres de las columnas.');
-                return;
-            }
-
-            if (!excelData || excelData.length === 0) {
-                showError('El archivo Excel no tiene datos. Asegúrate de agregar filas con datos debajo de los encabezados.');
-                return;
-            }
-
-            showStatus('excelStatus', `✓ ${result.totalRows} filas cargadas correctamente (${excelHeaders.length} columnas)`, true);
-
-            // Avanzar a paso 2
-            setTimeout(() => {
-                showStep(2);
-            }, 500);
-        } else {
-            showError(result.error || 'Error al procesar Excel');
-        }
+        const { invalid } = word;
+        $('wordPreview').hidden = false;
+        $('wordPreviewStatus').hidden = true;
+        $('legendInvalid').hidden = invalid.length === 0;
+        $('wordWarning').hidden = invalid.length === 0;
+        $('wordWarning').textContent = `${invalid.length === 1 ? 'No se llenará' : 'No se llenarán'}: ${invalid.join(', ')}. Usa solo letras, números y guion bajo, sin espacios dentro de las llaves. Si una etiqueta está solo en el encabezado o el pie de página, ponla también en el cuerpo.`;
+        render();
     } catch (error) {
-        showError(error.message);
+        if (state.word !== word) return;
+        console.warn('Vista previa no disponible:', error);
+        $('wordPreviewStatus').textContent = 'No pudimos mostrar la vista previa. Revisa la lista de etiquetas: puedes continuar sin ella.';
     }
 }
 
-// ===== WORD UPLOAD =====
-const wordDropArea = document.getElementById('wordDropArea');
-const wordInput = document.getElementById('wordInput');
+// Resalta las etiquetas, aunque Word las haya dividido en varias partes.
+// Devuelve las que el servidor no llenará: el texto entre llaves debe coincidir exactamente.
+function markTags(pages, tags) {
+    const invalid = new Set();
 
-wordDropArea.addEventListener('click', () => wordInput.click());
-
-wordInput.addEventListener('change', (e) => {
-    if (e.target.files.length > 0) {
-        uploadWord(e.target.files[0]);
-    }
-});
-
-wordDropArea.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    wordDropArea.classList.add('dragging');
-});
-
-wordDropArea.addEventListener('dragleave', () => {
-    wordDropArea.classList.remove('dragging');
-});
-
-wordDropArea.addEventListener('drop', (e) => {
-    e.preventDefault();
-    wordDropArea.classList.remove('dragging');
-    if (e.dataTransfer.files.length > 0) {
-        uploadWord(e.dataTransfer.files[0]);
-    }
-});
-
-async function uploadWord(file) {
-    if (!file.name.match(/\.docx$/i)) {
-        showError('Por favor carga un archivo Word (.docx)');
-        return;
-    }
-
-    showStatus('wordStatus', 'Analizando plantilla...', false);
-
-    const formData = new FormData();
-    formData.append('file', file);
-
-    try {
-        const response = await fetch(`${API_BASE}/word/extract-variables`, {
-            method: 'POST',
-            body: formData
-        });
-
-        const result = await response.json();
-
-        if (result.success) {
-            wordPlaceholders = result.placeholders;
-            templateId = result.templateId;
-
-            showStatus('wordStatus', `✓ ${result.totalPlaceholders} placeholders encontrados`, true);
-
-            // Avanzar a paso 3
-            setTimeout(() => {
-                createMappingUI();
-                showStep(3);
-            }, 500);
-        } else {
-            // Mostrar mensaje de error detallado
-            let errorMsg = result.error || 'Error al procesar Word';
-            if (result.details) {
-                errorMsg += `\n\nDetalles: ${result.details}`;
-            }
-            showError(errorMsg);
+    pages.querySelectorAll('p').forEach(paragraph => {
+        const parts = [];
+        let text = '';
+        const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            if (node.parentElement.closest('p') !== paragraph) continue; // cuadros de texto
+            parts.push({ node, start: text.length, end: text.length + node.data.length });
+            text += node.data;
         }
-    } catch (error) {
-        showError('Error de conexión: ' + error.message);
-    }
-}
 
-// ===== MAPPING UI =====
-function createMappingUI() {
-    const container = document.getElementById('mappingContainer');
-    container.innerHTML = '';
+        // De atrás hacia adelante, para que las posiciones anteriores sigan siendo válidas
+        [...text.matchAll(/\{([^{}]+)\}/g)].reverse().forEach(match => {
+            const isValid = tags.includes(match[1]);
+            if (!isValid) invalid.add(match[0]);
 
-    // Validar que exista Excel
-    if (!excelHeaders || excelHeaders.length === 0) {
-        container.innerHTML = '<div class="alert alert-danger"><strong>Error:</strong> No se encontraron encabezados en el Excel.<br><br>Asegúrate de que:<br>✓ El Excel esté cargado (Paso 1)<br>✓ La primeira fila tenga los nombres de las columnas<br><br>Vuelve al Paso 1 e intenta cargar el Excel nuevamente.</div>';
-        return;
-    }
-
-    // Validar que exista Word
-    if (!wordPlaceholders || wordPlaceholders.length === 0) {
-        container.innerHTML = '<div class="alert alert-danger"><strong>Error:</strong> No se encontraron placeholders en la plantilla Word.<br><br>Asegúrate de que:<br>✓ La plantilla Word esté cargada (Paso 2)<br>✓ Contenga placeholders en formato {PLACEHOLDER}<br><br>Vuelve al Paso 2 e intenta cargar la plantilla nuevamente.</div>';
-        return;
-    }
-
-    wordPlaceholders.forEach(placeholder => {
-        const item = document.createElement('div');
-        item.className = 'mapping-item p-2 mb-2';
-
-        const row = document.createElement('div');
-        row.className = 'row g-1 align-items-end';
-
-        const col1 = document.createElement('div');
-        col1.className = 'col-12 col-sm-4';
-
-        const labelLeft = document.createElement('label');
-        labelLeft.className = 'form-label fw-bold';
-        labelLeft.innerHTML = `Placeholder: <strong class="text-primary">{${placeholder}}</strong>`;
-        col1.appendChild(labelLeft);
-
-        const col2 = document.createElement('div');
-        col2.className = 'col-12 col-sm-4';
-
-        const labelRight = document.createElement('label');
-        labelRight.className = 'form-label fw-bold';
-        labelRight.textContent = 'Columna Excel:';
-        col2.appendChild(labelRight);
-
-        const selectRight = document.createElement('select');
-        selectRight.className = 'form-select';
-        selectRight.innerHTML = '<option value="">Selecciona columna Excel</option>';
-
-        excelHeaders.forEach(header => {
-            const option = document.createElement('option');
-            option.value = header;
-            option.textContent = header;
-            selectRight.appendChild(option);
+            const matchEnd = match.index + match[0].length;
+            parts.filter(part => part.start < matchEnd && part.end > match.index).forEach(({ node, start, end }) => {
+                const range = document.createRange();
+                range.setStart(node, Math.max(match.index, start) - start);
+                range.setEnd(node, Math.min(matchEnd, end) - start);
+                range.surroundContents(el('mark', isValid ? '' : 'invalid'));
+            });
         });
-
-        // Col3: Selector de formato (solo visible para columnas numéricas)
-        const col3 = document.createElement('div');
-        col3.className = 'col-12 col-sm-4';
-        col3.style.display = 'none';
-
-        const labelFormat = document.createElement('label');
-        labelFormat.className = 'form-label fw-bold';
-        labelFormat.textContent = 'Formato:';
-        col3.appendChild(labelFormat);
-
-        const selectFormat = document.createElement('select');
-        selectFormat.className = 'form-select';
-        selectFormat.innerHTML = `
-            <option value="raw">Sin formato (tal cual)</option>
-            <option value="currency">Moneda ($ X.XXX)</option>
-            <option value="thousands">Con separador (X.XXX)</option>
-            <option value="percentage">Porcentaje (%)</option>
-        `;
-
-        selectFormat.addEventListener('change', (e) => {
-            formatOptions[placeholder] = e.target.value;
-        });
-
-        col3.appendChild(selectFormat);
-
-        selectRight.addEventListener('change', (e) => {
-            mappings[placeholder] = e.target.value;
-
-            // Mostrar/ocultar selector de formato según si la columna es numérica
-            if (e.target.value && excelData && excelData.length > 0) {
-                const colName = e.target.value;
-                // Detectar si es numérica: por formato de Excel O por tipo de dato en las primeras filas
-                const hasExcelFormat = !!columnFormats[colName];
-                const isNumeric = excelData.slice(0, 5).some(r => {
-                    const val = r[colName];
-                    if (typeof val === 'number') return true;
-                    // También detectar strings que son números (ej: fórmulas convertidas)
-                    if (typeof val === 'string' && val.trim() !== '' && !isNaN(Number(val))) return true;
-                    return false;
-                });
-
-                if (isNumeric || hasExcelFormat) {
-                    col3.style.display = '';
-                    // Pre-seleccionar formato si viene del Excel
-                    if (hasExcelFormat && (!formatOptions[placeholder] || formatOptions[placeholder] === 'raw')) {
-                        selectFormat.value = columnFormats[colName];
-                        formatOptions[placeholder] = columnFormats[colName];
-                    }
-                } else {
-                    col3.style.display = 'none';
-                    formatOptions[placeholder] = 'raw';
-                    selectFormat.value = 'raw';
-                }
-            } else {
-                col3.style.display = 'none';
-                formatOptions[placeholder] = 'raw';
-                selectFormat.value = 'raw';
-            }
-
-            updateMappingStatus();
-        });
-
-        col2.appendChild(selectRight);
-
-        row.appendChild(col1);
-        row.appendChild(col2);
-        row.appendChild(col3);
-        item.appendChild(row);
-        container.appendChild(item);
     });
 
-    updateMappingStatus();
+    return [...invalid];
 }
 
-function updateMappingStatus() {
-    const mapped = Object.keys(mappings).filter(k => mappings[k]).length;
-    document.getElementById('placeholdersMapped').textContent = mapped;
-    document.getElementById('placeholdersTotal').textContent = wordPlaceholders.length;
+// Reduce las hojas para que quepan en el ancho disponible
+function fitWordPages() {
+    const available = $('wordPages').clientWidth;
+    const pages = $('wordPages').shadowRoot?.querySelector('.pages');
+    if (!available || !pages?.children.length) return;
 
-    // Habilitar botón siguiente si todos están mapeados
-    const allMapped = mapped === wordPlaceholders.length;
+    pages.style.zoom = 1;
+    const widest = Math.max(...[...pages.children].map(page => page.offsetWidth));
+    pages.style.zoom = Math.min(1, available / widest);
+}
 
-    // Si todos están mapeados, mostrar opción de continuar
-    if (allMapped) {
-        // Mostrar paso 4
-        document.getElementById('filesToGenerate').textContent = excelData.length;
+// ===== PASO 3: CONEXIÓN =====
+const normalizeName = text => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
-        // Poblar selector de columna para nombre de archivo
-        const filenameSelect = document.getElementById('filenameColumnSelect');
-        filenameSelect.innerHTML = '<option value="">Selecciona valor del prefijo</option>';
-        excelHeaders.forEach(header => {
-            const option = document.createElement('option');
-            option.value = header;
-            option.textContent = header;
-            filenameSelect.appendChild(option);
-        });
+function isNumericColumn(column) {
+    if (state.excel.formats[column]) return true;
+    return state.excel.rows
+        .map(row => row[column])
+        .filter(value => !isEmpty(value))
+        .slice(0, 5)
+        .some(value => typeof value === 'number' || (String(value).trim() !== '' && !isNaN(Number(value))));
+}
 
-        // Auto-seleccionar mes actual
-        const meses = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-        document.getElementById('monthSelect').value = meses[new Date().getMonth()];
-
-        showStep(4);
+function assignColumn(tag, column) {
+    state.suggested.delete(tag);
+    if (!column) {
+        delete state.mappings[tag];
+        delete state.formats[tag];
+        return;
     }
+    state.mappings[tag] = column;
+    state.formats[tag] = state.excel.formats[column] || 'raw';
 }
 
-// ===== PREVIEW =====
-async function showPreview() {
-    const modal = document.getElementById('previewModal');
-    const previewData = document.getElementById('previewData');
-    const previewLoading = document.getElementById('previewLoading');
+// Conserva las conexiones válidas y sugiere solo las que tienen el mismo nombre
+function reconcileMappings() {
+    if (!state.excel || !state.word) return;
 
-    previewLoading.style.display = 'block';
-    previewData.innerHTML = '';
-    
-    // Show Bootstrap Modal
-    const bsModal = new bootstrap.Modal(modal);
-    bsModal.show();
+    const { headers } = state.excel;
+    const previous = { mappings: state.mappings, formats: state.formats, suggested: state.suggested };
+    state.mappings = {};
+    state.formats = {};
+    state.suggested = new Set();
 
-    try {
-        // Mostrar datos de muestra del primer registro
-        const sampleData = excelData[0];
-        const mappedData = {};
-
-        for (const [placeholder, columnName] of Object.entries(mappings)) {
-            let value = sampleData[columnName];
-            const format = formatOptions[placeholder] || 'raw';
-            if (format !== 'raw' && value !== undefined && value !== null && value !== '') {
-                value = formatNumberClient(value, format);
-            }
-            mappedData[placeholder] = (value !== undefined && value !== null && value !== '') ? value : '(vacío)';
-        }
-
-        // Mostrar en la UI
-        previewData.innerHTML = '';
-        for (const [placeholder, value] of Object.entries(mappedData)) {
-            const item = document.createElement('div');
-            item.className = 'preview-item';
-            item.innerHTML = `
-                <div class="preview-label">{${placeholder}}</div>
-                <div class="preview-value">${value}</div>
-            `;
-            previewData.appendChild(item);
-        }
-
-        previewLoading.style.display = 'none';
-    } catch (error) {
-        showError(error.message);
-        const bsModal = bootstrap.Modal.getInstance(modal);
-        if (bsModal) bsModal.hide();
-    }
-}
-
-function closePreview() {
-    const modal = document.getElementById('previewModal');
-    const bsModal = bootstrap.Modal.getInstance(modal);
-    if (bsModal) bsModal.hide();
-}
-
-window.onclick = function (event) {
-    const modal = document.getElementById('previewModal');
-    if (event.target === modal) {
-        const bsModal = bootstrap.Modal.getInstance(modal);
-        if (bsModal) bsModal.hide();
-    }
-};
-
-// ===== GENERACIÓN DE DOCUMENTOS =====
-async function generateAllDocuments() {
-    const button = event.currentTarget || event.target.closest('button');
-    const progressDiv = document.getElementById('generationProgress');
-    const progressFill = document.getElementById('progressFill');
-    const progressText = document.getElementById('progressText');
-
-    button.disabled = true;
-    progressDiv.style.display = 'block';
-
-    try {
-        const totalFiles = excelData.length;
-
-        // Validar mapeos
-        const allMapped = Object.keys(mappings).length === wordPlaceholders.length &&
-            Object.values(mappings).every(v => v);
-
-        if (!allMapped) {
-            showError('Debes mapear todos los placeholders antes de generar');
-            button.disabled = false;
-            progressDiv.style.display = 'none';
+    state.word.tags.forEach(tag => {
+        const column = previous.mappings[tag];
+        if (column && headers.includes(column)) {
+            assignColumn(tag, column);
+            if (isNumericColumn(column)) state.formats[tag] = previous.formats[tag];
+            if (previous.suggested.has(tag)) state.suggested.add(tag);
             return;
         }
 
-        const initialName = document.getElementById('initialNameInput').value.trim() || 'Informe_supervision';
+        const name = normalizeName(tag);
+        const matches = name ? headers.filter(header => normalizeName(header) === name) : [];
+        if (matches.length === 1) {
+            assignColumn(tag, matches[0]);
+            state.suggested.add(tag);
+        }
+    });
+    buildMappingRows();
+}
 
-        // Enviar petición al servidor para generar todos los documentos
-        const generationResponse = await fetch(`${API_BASE}/mapping/generate`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                templateId,
-                mappings,
-                excelData,
-                filenameColumn: document.getElementById('filenameColumnSelect').value,
-                month: document.getElementById('monthSelect').value,
-                initialName: initialName,
-                formatOptions: formatOptions
-            })
+function buildMappingRows() {
+    $('mappingContainer').replaceChildren(...state.word.tags.map((tag, index) => {
+        const row = el('li', 'map-row');
+        row.dataset.tag = tag;
+
+        const label = el('label', 'map-tag', `{${tag}}`);
+        label.htmlFor = `column-${index}`;
+
+        const wire = el('span', 'map-wire');
+        wire.setAttribute('aria-hidden', 'true');
+
+        const columnSelect = el('select', 'form-select map-column');
+        columnSelect.id = `column-${index}`;
+        columnSelect.setAttribute('aria-describedby', `note-${index}`);
+        addOption(columnSelect, '', 'Elige una columna');
+        state.excel.headers.forEach(header => addOption(columnSelect, header, header));
+
+        const detail = el('div', 'map-detail');
+        const formatLabel = el('label', '', 'Formato');
+        formatLabel.htmlFor = `format-${index}`;
+        const formatSelect = el('select', 'form-select map-format');
+        formatSelect.id = `format-${index}`;
+        addOption(formatSelect, 'raw', 'Como está en Excel');
+        addOption(formatSelect, 'currency', 'Moneda ($ 1.500)');
+        addOption(formatSelect, 'thousands', 'Miles (1.500)');
+        addOption(formatSelect, 'percentage', 'Porcentaje (25,00%)');
+        detail.append(formatLabel, formatSelect);
+
+        const note = el('p', 'map-note');
+        note.id = `note-${index}`;
+
+        columnSelect.addEventListener('change', () => {
+            assignColumn(tag, columnSelect.value);
+            markOutdated();
+            updateMappingRow(row);
+            render();
+        });
+        formatSelect.addEventListener('change', () => {
+            state.formats[tag] = formatSelect.value;
+            markOutdated();
+            render();
         });
 
-        const result = await generationResponse.json();
-
-        if (result.success) {
-            progressText.textContent = `✓ ${result.totalGenerated} documentos generados exitosamente`;
-
-            // Guardar filenames para descargas en lote
-            generatedFilenames = result.allFilenames || [];
-
-            setTimeout(() => {
-                showStep(5);
-                document.getElementById('successCount').textContent = result.totalGenerated;
-
-                // Crear lista de descargas
-                const downloadList = document.getElementById('downloadList');
-                downloadList.innerHTML = '';
-
-                result.files.forEach((file, index) => {
-                    if (file.filename) {
-                        const col = document.createElement('div');
-                        col.className = 'col-4';
-
-                        const item = document.createElement('div');
-                        item.className = 'download-item h-100';
-                        item.innerHTML = `
-                            <div class="d-flex flex-column gap-1 w-100 text-center">
-                                <small class="text-muted text-truncate w-100 d-block mb-1">${file.filename}</small>
-                                <a href="${file.downloadUrl}" download class="btn btn-sm btn-success text-white w-100 mt-2">
-                                    <i class="bi bi-download"></i> Descargar
-                                </a>
-                            </div>
-                        `;
-                        col.appendChild(item);
-                        downloadList.appendChild(col);
-                    }
-                });
-            }, 500);
-        } else {
-            showError(result.error || 'Error al generar documentos');
-        }
-
-    } catch (error) {
-        showError(error.message);
-    } finally {
-        button.disabled = false;
-    }
+        row.append(label, wire, columnSelect, detail, note);
+        updateMappingRow(row);
+        return row;
+    }));
 }
 
-// ===== RESET =====
-function resetForm() {
-    excelData = null;
-    excelHeaders = [];
-    columnFormats = {};
-    wordPlaceholders = [];
-    templateId = null;
-    mappings = {};
-    formatOptions = {};
+function updateMappingRow(row) {
+    const tag = row.dataset.tag;
+    const column = state.mappings[tag] || '';
+    const note = row.querySelector('.map-note');
 
-    document.getElementById('excelInput').value = '';
-    document.getElementById('wordInput').value = '';
-    document.getElementById('excelStatus').classList.remove('success', 'error');
-    document.getElementById('wordStatus').classList.remove('success', 'error');
-    document.getElementById('mappingContainer').innerHTML = '';
+    row.classList.toggle('connected', Boolean(column));
+    row.querySelector('.map-column').value = column;
+    row.querySelector('.map-format').value = state.formats[tag] || 'raw';
+    row.querySelector('.map-detail').hidden = !column || !isNumericColumn(column);
 
-    showStep(1);
+    const emptyCount = column ? state.excel.rows.filter(item => isEmpty(item[column])).length : 0;
+    const messages = [];
+    if (state.suggested.has(tag)) messages.push('Sugerida por su nombre.');
+    if (emptyCount) messages.push(`${plural(emptyCount, 'documento tendrá', 'documentos tendrán')} este espacio en blanco.`);
+    note.textContent = messages.join(' ');
+    note.classList.toggle('warn', emptyCount > 0);
 }
 
-// ===== DESCARGAS EN LOTE =====
-let generatedFilenames = [];
+function focusNextPending() {
+    const row = [...$('mappingContainer').children].find(item => !state.mappings[item.dataset.tag]);
+    if (!row) return;
+    const select = row.querySelector('.map-column');
+    select.focus({ preventScroll: true });
+    row.scrollIntoView({ block: 'center' });
+}
 
-async function downloadAllDocx() {
-    if (generatedFilenames.length === 0) {
-        showError('No hay documentos generados para descargar');
-        return;
+// Mismo formato que aplica el servidor (mappingController.js)
+function formatValue(value, format) {
+    if (isEmpty(value)) return '';
+    if (!format || format === 'raw') return String(value);
+
+    const number = typeof value === 'number' ? value : parseFloat(String(value).replace(/[^0-9.\-]/g, ''));
+    if (isNaN(number)) return String(value);
+
+    if (format === 'percentage') {
+        const percentage = number < 1 && number > -1 ? number * 100 : number;
+        return `${percentage.toFixed(2).replace('.', ',')}%`;
     }
 
-    const button = event.currentTarget || event.target.closest('button');
-    const originalHTML = button.innerHTML;
-    button.disabled = true;
-    button.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Preparando ZIP...';
+    const [whole, decimals] = Math.abs(number).toFixed(number % 1 !== 0 ? 2 : 0).split('.');
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (decimals ? `,${decimals}` : '');
+    const signed = number < 0 ? `-${grouped}` : grouped;
+    return format === 'currency' ? `$ ${signed}` : signed;
+}
 
-    try {
-        const response = await fetch(`${API_BASE}/mapping/download-all-docx`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ filenames: generatedFilenames })
+function renderMapping() {
+    const total = state.word.tags.length;
+    const connected = total - pendingTags().length;
+    $('mapProgressText').textContent = `${connected} de ${plural(total, 'campo conectado', 'campos conectados')}`;
+    $('mapProgressFill').style.transform = `scaleX(${connected / total})`;
+
+    const { rows } = state.excel;
+    $('previewTitle').textContent = `Documento ${state.previewIndex + 1} de ${rows.length}`;
+    $('previewPrev').disabled = state.previewIndex === 0;
+    $('previewNext').disabled = state.previewIndex === rows.length - 1;
+
+    $('previewData').replaceChildren(...state.word.tags.map(tag => {
+        const column = state.mappings[tag];
+        const value = column ? formatValue(rows[state.previewIndex][column], state.formats[tag]) : '';
+        const item = el('div');
+        item.appendChild(el('dt', '', `{${tag}}`));
+        if (!column) item.appendChild(el('dd', 'pending', 'Sin conectar'));
+        else if (value === '') item.appendChild(el('dd', 'empty-value', 'Quedará en blanco'));
+        else item.appendChild(el('dd', '', value));
+        return item;
+    }));
+}
+
+function movePreview(change) {
+    const last = state.excel.rows.length - 1;
+    state.previewIndex = Math.min(last, Math.max(0, state.previewIndex + change));
+    renderMapping();
+}
+
+// ===== PASO 4: NOMBRES =====
+// Quita los caracteres que no se pueden usar en nombres de archivo o enlaces
+const cleanPrefix = text => text.replace(/[\\/:*?"<>|#%]/g, '').replace(/^[.\s]+/, '').trim();
+
+// Mismo nombre que crea el servidor (mappingController.js)
+function buildFilename(row, index, column = $('filenameColumnSelect').value) {
+    const source = column && row[column] ? row[column] : Object.values(row)[0] || `doc_${index + 1}`;
+    const name = String(source).trim()
+        .replace(/\s+/g, '_')
+        .replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_]/g, '')
+        .substring(0, 50);
+    const prefix = cleanPrefix($('initialNameInput').value) || DEFAULT_PREFIX;
+    return `${prefix}_${$('monthSelect').value}_${name}.docx`;
+}
+
+// Windows no distingue mayúsculas en los nombres: «Ana» y «ana» chocan
+function countUniqueNames(column) {
+    return new Set(state.excel.rows.map((row, index) => buildFilename(row, index, column).toLowerCase())).size;
+}
+
+function fillFilenameColumns() {
+    const select = $('filenameColumnSelect');
+    const previous = select.value;
+    const { headers, rows } = state.excel;
+    select.replaceChildren();
+    headers.forEach(header => addOption(select, header, header));
+
+    const recommended = headers.find(header =>
+        rows.every(row => !isEmpty(row[header])) && countUniqueNames(header) === rows.length);
+    select.value = headers.includes(previous) ? previous : recommended || headers[0];
+}
+
+function renderNames() {
+    const { rows } = state.excel;
+    const typed = $('initialNameInput').value;
+    const cleaned = cleanPrefix(typed);
+    $('prefixHint').textContent = typed.trim() !== cleaned
+        ? 'Quitaremos los caracteres que no se pueden usar en el nombre. Revisa el resultado.'
+        : `Si lo dejas vacío, usaremos ${DEFAULT_PREFIX}.`;
+
+    const items = rows.slice(0, 4).map((row, index) => el('li', '', buildFilename(row, index)));
+    if (rows.length > items.length) items.push(el('li', 'more', `y ${rows.length - items.length} más`));
+    $('namePreview').replaceChildren(...items);
+
+    const lost = rows.length - countUniqueNames();
+    $('nameWarning').hidden = lost === 0;
+    $('nameWarning').textContent = lost === 1
+        ? 'Un nombre se repite, así que se perdería 1 documento. Elige otra columna.'
+        : `Hay nombres repetidos, así que se perderían ${lost} documentos. Elige otra columna.`;
+}
+
+function onNameChange() {
+    markOutdated();
+    render();
+}
+
+function generateDocuments() {
+    const { rows } = state.excel;
+
+    return runTask(`Generando ${plural(rows.length, 'documento', 'documentos')}`, async () => {
+        const startedAt = Date.now();
+        const generate = () => sendJson('/mapping/generate', {
+            templateId: state.word.templateId,
+            mappings: state.mappings,
+            excelData: rows,
+            filenameColumn: $('filenameColumnSelect').value,
+            month: $('monthSelect').value,
+            initialName: cleanPrefix($('initialNameInput').value) || DEFAULT_PREFIX,
+            formatOptions: state.formats
         });
 
-        if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.error || 'Error creating ZIP');
+        let data;
+        try {
+            data = await generate();
+        } catch (error) {
+            // El servidor borra la plantilla al terminar: se vuelve a enviar para otro lote
+            if (!/plantilla no encontrada/i.test(error.message)) throw error;
+            state.word.templateId = (await sendFile('/word/extract-variables', state.word.file)).templateId;
+            data = await generate();
         }
 
-        const result = await response.json();
-
-        if (result.downloadUrl) {
-            const link = document.createElement('a');
-            link.href = result.downloadUrl;
-            link.download = '';
-            link.style.display = 'none';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast(`✓ ZIP de ${generatedFilenames.length} documentos DOCX listo para descarga`, 'success');
+        const filenames = [...new Set(data.allFilenames || [])];
+        if (!filenames.length) {
+            throw new Error('No se pudo generar ningún documento. Abre la plantilla en Word, revisa las etiquetas y vuelve a cargarla.');
         }
-    } catch (error) {
-        showError(error.message);
-    } finally {
-        button.disabled = false;
-        button.innerHTML = originalHTML;
+
+        state.result = {
+            filenames,
+            failed: (data.files || []).filter(file => !file.filename).map(file => file.index),
+            expiresAt: startedAt + RESULT_LIFETIME_MS,
+            downloaded: false
+        };
+        state.outdated = false;
+        const { result } = state;
+        setTimeout(() => {
+            if (state.result === result) render();
+        }, result.expiresAt - Date.now() + 100);
+
+        $('fileFilter').value = '';
+        openStep(5);
+        renderFileList();
+    });
+}
+
+// ===== PASO 5: DESCARGAS =====
+function renderFileList() {
+    const query = $('fileFilter').value.trim().toLowerCase();
+    const matches = state.result.filenames.filter(name => name.toLowerCase().includes(query));
+
+    $('downloadList').replaceChildren(...matches.map(filename => {
+        const item = el('li');
+        const link = el('a');
+        link.href = `${API_BASE}/download/${encodeURIComponent(filename)}`;
+        link.download = filename;
+        link.setAttribute('aria-label', `Descargar ${filename}`);
+        const icon = el('i', 'bi bi-download');
+        icon.setAttribute('aria-hidden', 'true');
+        link.append(icon, 'Descargar');
+        item.append(el('span', '', filename), link);
+        return item;
+    }));
+    $('filterEmpty').hidden = matches.length > 0;
+}
+
+function renderResult() {
+    const { filenames, failed } = state.result;
+    const expired = isExpired();
+    $('fileListTitle').textContent = plural(filenames.length, 'documento', 'documentos');
+    $('fileFilter').hidden = filenames.length < 8;
+    $('downloadDocx').disabled = $('downloadPdf').disabled = expired || Boolean(state.busy);
+    $('listHead').hidden = $('downloadList').hidden = expired;
+    if (expired) $('filterEmpty').hidden = true;
+
+    const messages = [];
+    const lost = state.excel.rows.length - failed.length - filenames.length;
+    if (failed.length) messages.push(`No se pudieron generar los documentos de estos registros: ${failed.join(', ')}. El registro 1 es la primera fila con datos de tu Excel.`);
+    if (lost > 0) messages.push(`${plural(lost, 'documento se reemplazó', 'documentos se reemplazaron')} por tener el mismo nombre que otro.`);
+    $('resultWarning').hidden = messages.length === 0;
+    $('resultWarning').textContent = messages.join(' ');
+}
+
+function downloadAll(type) {
+    const isPdf = type === 'pdf';
+    const title = isPdf ? 'Convirtiendo tus documentos a PDF' : 'Preparando el ZIP con tus documentos';
+
+    return runTask(title, async () => {
+        const { result } = state;
+        const total = result.filenames.length;
+        const data = await sendJson(`/mapping/download-all-${type}`, { filenames: result.filenames });
+
+        const link = el('a');
+        link.href = data.downloadUrl;
+        link.download = '';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        // El mensaje del servidor empieza con la cantidad de archivos incluidos en el ZIP
+        const included = parseInt(data.message, 10);
+        if (included < total) {
+            throw new Error(`El ZIP incluye ${included} de ${total} documentos. Espera un momento e inténtalo de nuevo. Si faltan otra vez, vuelve a generarlos.`);
+        }
+        result.downloaded = true;
+    });
+}
+
+// ===== BARRA GUÍA =====
+// Dice qué hacer ahora. Su botón siempre ejecuta la siguiente acción.
+function getGuide() {
+    if (state.busy) {
+        return {
+            tone: 'todo',
+            icon: 'bi-hourglass-split',
+            title: state.busy.title,
+            text: state.busy.slow ? 'Está tardando un poco más, pero sigue en proceso. No cierres esta ventana.' : 'No cierres esta ventana.',
+            action: 'Procesando'
+        };
+    }
+
+    const guide = { 1: guideExcel, 2: guideWord, 3: guideMapping, 4: guideNames, 5: guideDownload }[state.step]();
+    if (state.error) {
+        return { ...guide, tone: 'error', icon: 'bi-exclamation-circle', title: 'Hay un problema por resolver', text: 'Arriba te explicamos cómo solucionarlo.' };
+    }
+    return guide;
+}
+
+function guideExcel() {
+    return {
+        tone: 'ok', icon: 'bi-check-circle', title: 'Tu Excel está listo',
+        text: 'Revisa que la tabla muestre tus datos. Si está bien, continúa.',
+        action: 'Continuar a la plantilla', run: () => goToStep(2)
+    };
+}
+
+function guideWord() {
+    if (!state.word) {
+        return {
+            tone: 'todo', icon: 'bi-upload', title: 'Elige tu plantilla de Word',
+            text: 'Debe tener etiquetas entre llaves, como {Nombre}.',
+            action: 'Elegir plantilla', run: () => $('wordInput').click()
+        };
+    }
+    const guide = { action: 'Continuar a la conexión', run: () => goToStep(3) };
+    if (state.word.invalid.length) {
+        return {
+            ...guide, tone: 'warn', icon: 'bi-exclamation-triangle', title: 'Hay etiquetas que no se llenarán',
+            text: 'Corrige en Word las que están en amarillo y vuelve a cargar la plantilla.'
+        };
+    }
+    return {
+        ...guide, tone: 'ok', icon: 'bi-check-circle', title: 'Tu plantilla está lista',
+        text: 'Revisa que las etiquetas sean correctas. Si todo está bien, continúa.'
+    };
+}
+
+function guideMapping() {
+    const pending = pendingTags();
+    if (pending.length) {
+        return {
+            tone: 'todo', icon: 'bi-link-45deg',
+            title: pending.length === 1 ? 'Te falta conectar 1 campo' : `Te falta conectar ${pending.length} campos`,
+            text: `Sigue con {${pending[0]}}: elige la columna que tiene ese dato.`,
+            action: 'Ir al campo pendiente', run: focusNextPending
+        };
+    }
+    return {
+        tone: 'ok', icon: 'bi-check-circle', title: 'Todos los campos están conectados',
+        text: 'Revisa los datos de algunos documentos en la vista previa y continúa.',
+        action: 'Continuar a los nombres', run: () => goToStep(4)
+    };
+}
+
+function guideNames() {
+    const total = state.excel.rows.length;
+    const unique = countUniqueNames();
+    const guide = { action: `Generar ${plural(unique, 'documento', 'documentos')}`, run: generateDocuments };
+    if (unique < total) {
+        return {
+            ...guide, tone: 'warn', icon: 'bi-exclamation-triangle', title: 'Hay nombres de archivo repetidos',
+            text: `Con esta columna solo se conservarían ${unique} de ${total} documentos. Elige otra.`
+        };
+    }
+    return {
+        ...guide, tone: 'ok', icon: 'bi-check-circle',
+        title: state.outdated ? 'Hiciste cambios: genera los documentos otra vez' : 'Todo listo para generar',
+        text: total === 1 ? 'Revisa cómo se llamará tu documento y genéralo.' : 'Revisa cómo se llamarán tus documentos y genéralos.'
+    };
+}
+
+function guideDownload() {
+    if (isExpired()) {
+        return {
+            tone: 'warn', icon: 'bi-clock-history', title: 'Se acabó el tiempo para descargar',
+            text: 'Tus datos y conexiones siguen aquí. Solo tienes que generar los documentos otra vez.',
+            action: 'Volver a generar', run: generateDocuments
+        };
+    }
+    const until = new Date(state.result.expiresAt).toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' });
+    if (state.result.downloaded) {
+        return {
+            tone: 'ok', icon: 'bi-check-circle', title: 'La descarga empezó',
+            text: `Busca el ZIP en tu carpeta de descargas. Si lo necesitas otra vez, la hora límite es ${until}`,
+            action: 'Crear otro lote', run: askReset
+        };
+    }
+    const count = state.result.filenames.length;
+    return {
+        tone: 'ok', icon: 'bi-check-circle',
+        title: count === 1 ? 'Tu documento está listo' : `Tus ${count} documentos están listos`,
+        text: `Se borrarán del servidor. Hora límite para descargarlos: ${until}`,
+        action: 'Descargar todo en Word', run: () => downloadAll('docx')
+    };
+}
+
+function renderGuide() {
+    // Antes de cargar el Excel no hace falta: la zona de carga ya indica qué hacer
+    const isStart = state.step === 1 && !state.excel && !state.busy;
+    $('actionBar').hidden = isStart;
+    if (isStart) return;
+
+    const guide = getGuide();
+    $('actionBar').dataset.tone = guide.tone;
+    $('guideIcon').className = `guide-icon bi ${guide.icon}`;
+    // Solo se escribe lo que cambió, para que el lector de pantalla no lo repita
+    [['guideTitle', guide.title], ['guideText', guide.text], ['nextButton', guide.action]].forEach(([id, text]) => {
+        if ($(id).textContent !== text) $(id).textContent = text;
+    });
+    $('nextButton').disabled = !guide.run;
+    $('nextButton').onclick = guide.run || null;
+}
+
+// ===== PANTALLA =====
+function stepMeta(step) {
+    const { excel, word, result } = state;
+    switch (step) {
+        case 1: return excel ? plural(excel.rows.length, 'fila', 'filas') : 'Falta el Excel';
+        case 2: return word ? plural(word.tags.length, 'etiqueta', 'etiquetas') : 'Falta la plantilla';
+        case 3: return excel && word ? `${word.tags.length - pendingTags().length} de ${word.tags.length} conectados` : 'Une Excel y Word';
+        case 4: return result ? 'Nombres definidos' : 'Nombra los archivos';
+        default:
+            if (!result) return state.outdated ? 'Genera otra vez' : 'Word o PDF';
+            return isExpired() ? 'Tiempo agotado' : plural(result.filenames.length, 'listo', 'listos');
     }
 }
 
-async function downloadAllPdf() {
-    if (generatedFilenames.length === 0) {
-        showError('No hay documentos generados para descargar');
-        return;
-    }
+function renderNav() {
+    const done = {
+        1: Boolean(state.excel),
+        2: Boolean(state.word),
+        3: isMapped(),
+        4: Boolean(state.result),
+        5: Boolean(state.result?.downloaded)
+    };
 
-    const button = event.currentTarget || event.target.closest('button');
-    const originalHTML = button.innerHTML;
-    button.disabled = true;
-    button.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Convirtiendo a PDF...';
+    document.querySelectorAll('.step-link').forEach(link => {
+        const step = Number(link.dataset.step);
+        const current = step === state.step;
+        const locked = Boolean(lockReason(step));
+        const isDone = done[step] && !locked;
 
-    try {
-        const response = await fetch(`${API_BASE}/mapping/download-all-pdf`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ filenames: generatedFilenames })
-        });
+        link.classList.toggle('done', isDone);
+        link.parentElement.classList.toggle('reached', !locked);
+        link.setAttribute('aria-disabled', String(locked));
+        if (current) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
 
-        if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.error || 'Error creando PDF');
-        }
-
-        const result = await response.json();
-
-        if (result.downloadUrl) {
-            const link = document.createElement('a');
-            link.href = result.downloadUrl;
-            link.download = '';
-            link.style.display = 'none';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast(`✓ ZIP de ${generatedFilenames.length} documentos PDF listo para descarga`, 'success');
-        }
-    } catch (error) {
-        showError(error.message);
-    } finally {
-        button.disabled = false;
-        button.innerHTML = originalHTML;
-    }
+        const mark = link.querySelector('.step-mark');
+        if (isDone && !current) mark.replaceChildren(el('i', 'bi bi-check-lg'));
+        else mark.textContent = step;
+        link.querySelector('.step-meta').textContent = stepMeta(step);
+    });
 }
-// Inicializador
-showStep(1);
+
+function render() {
+    const { step, excel, word, busy, error } = state;
+
+    $('stageCount').textContent = `Paso ${step} de 5`;
+    $('stageTitle').textContent = STEPS[step].title;
+    $('stageLead').textContent = STEPS[step].lead;
+    for (let i = 1; i <= 5; i++) $(`step${i}`).hidden = i !== step;
+
+    $('stageError').hidden = !error;
+    $('stageError').textContent = error;
+    $('excelEmpty').hidden = Boolean(excel);
+    $('excelLoaded').hidden = !excel;
+    $('wordEmpty').hidden = Boolean(word);
+    $('wordLoaded').hidden = !word;
+
+    if (step === 2) fitWordPages();
+    if (step === 3) renderMapping();
+    if (step === 4) renderNames();
+    if (step === 5) renderResult();
+
+    // Nada cambia mientras hay una tarea en curso
+    $('stage').inert = Boolean(busy);
+    $('stage').setAttribute('aria-busy', String(Boolean(busy)));
+    $('busyLine').hidden = !busy;
+    $('backButton').hidden = step === 1;
+    $('backButton').disabled = Boolean(busy);
+    $('resetButton').disabled = Boolean(busy) || (!excel && !word);
+
+    renderNav();
+    renderGuide();
+}
+
+// ===== EMPEZAR DE NUEVO Y GUÍA =====
+function askReset() {
+    bootstrap.Modal.getOrCreateInstance($('resetModal')).show();
+}
+
+function resetApp() {
+    state = createState();
+    $('nameForm').reset();
+    $('filenameColumnSelect').replaceChildren();
+    $('monthSelect').value = MONTHS[new Date().getMonth()];
+    clearWordPreview();
+    $('mappingContainer').replaceChildren();
+    $('downloadList').replaceChildren();
+    $('fileFilter').value = '';
+    render();
+}
+
+function openHelp() {
+    document.querySelectorAll('.guide-step').forEach(item => {
+        item.open = Number(item.dataset.step) === state.step;
+    });
+    bootstrap.Offcanvas.getOrCreateInstance($('helpPanel')).show();
+}
+
+function loadGuideClips() {
+    document.querySelectorAll('.guide-clip').forEach(slot => {
+        const source = GUIDE_CLIPS[slot.dataset.clip];
+        if (!source) return;
+        const video = el('video');
+        video.src = source;
+        video.controls = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        slot.appendChild(video);
+    });
+}
+
+// ===== EVENTOS =====
+function connectFileInput(inputId, buttonIds, upload) {
+    const input = $(inputId);
+    buttonIds.forEach(id => $(id).addEventListener('click', () => input.click()));
+    input.addEventListener('change', () => {
+        const file = input.files[0];
+        input.value = ''; // permite volver a elegir el mismo archivo
+        if (file) upload(file);
+    });
+}
+
+connectFileInput('excelInput', ['excelDropArea', 'excelChange'], uploadExcel);
+connectFileInput('wordInput', ['wordDropArea', 'wordChange'], uploadWord);
+
+// Se puede soltar el archivo en cualquier parte de la ventana
+const hasFiles = event => event.dataTransfer?.types.includes('Files');
+
+window.addEventListener('dragover', event => {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    const canDrop = state.step <= 2 && !state.busy;
+    event.dataTransfer.dropEffect = canDrop ? 'copy' : 'none';
+    document.body.classList.toggle('dragging', canDrop);
+});
+window.addEventListener('dragleave', event => {
+    if (!event.relatedTarget) document.body.classList.remove('dragging');
+});
+window.addEventListener('drop', event => {
+    document.body.classList.remove('dragging');
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    if (state.step <= 2) receiveFiles(event.dataTransfer.files);
+});
+
+document.querySelectorAll('.step-link').forEach(link => {
+    link.addEventListener('click', () => goToStep(Number(link.dataset.step)));
+});
+window.addEventListener('resize', fitWordPages);
+$('backButton').addEventListener('click', () => goToStep(state.step - 1));
+$('previewPrev').addEventListener('click', () => movePreview(-1));
+$('previewNext').addEventListener('click', () => movePreview(1));
+$('nameForm').addEventListener('input', onNameChange);
+$('nameForm').addEventListener('submit', event => event.preventDefault());
+$('downloadDocx').addEventListener('click', () => downloadAll('docx'));
+$('downloadPdf').addEventListener('click', () => downloadAll('pdf'));
+$('fileFilter').addEventListener('input', renderFileList);
+$('helpButton').addEventListener('click', openHelp);
+$('resetButton').addEventListener('click', askReset);
+$('confirmReset').addEventListener('click', resetApp);
+// Al cerrar la confirmación, el foco vuelve a un lugar útil
+$('resetModal').addEventListener('hidden.bs.modal', () => $('stageTitle').focus({ preventScroll: true }));
+
+loadGuideClips();
+resetApp();

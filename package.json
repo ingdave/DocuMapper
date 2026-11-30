@@ -1,12 +1,13 @@
 {
   "name": "DocuMapper",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Mapea datos de Excel y genera documentos Word automáticamente",
   "type": "module",
   "main": "index.js",
   "scripts": {
     "dev": "node src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test": "node --test"
   },
   "keywords": [
     "excel",

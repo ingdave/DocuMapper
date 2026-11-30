@@ -50,7 +50,7 @@ Tienes un Excel con 50 vendedores y quieres generar 50 certificados de venta (un
 - **navegador web moderno** (Chrome, Firefox, Edge)
 
 ### Archivos necesarios:
-- Archivo Excel (.xlsx o .xls)
+- Archivo Excel (.xlsx)
 - Plantilla Word (.docx)
 ---
 
@@ -58,15 +58,26 @@ Tienes un Excel con 50 vendedores y quieres generar 50 certificados de venta (un
 
 Ingresa a https://documapper.onrender.com/
 
+## Interfaz Principal
+
+- **Panel de pasos**: muestra los 5 pasos y el avance de cada uno. En celular aparece arriba. Puedes volver a un paso anterior sin perder tus datos. Si un paso está bloqueado, haz clic en él para saber qué falta.
+- **Barra inferior**: aparece al cargar el Excel y dice qué hacer ahora. Su botón azul ejecuta la siguiente acción.
+- **Guía de uso**: se abre en la explicación del paso actual e incluye archivos de ejemplo con datos ficticios.
+- **Empezar de nuevo**: pide confirmación antes de quitar los archivos y las conexiones de la app.
+
+La app solo cambia de paso cuando tú lo decides o cuando termina de generar los documentos.
+
+---
+
 ## Paso 1: Cargar Excel
 
 ### ¿Qué es este paso?
 Cargas el archivo Excel que contiene los datos que se van a usar en los documentos.
 
 ### Requisitos del Excel:
-**Formato**: .xlsx o .xls
-**Estructura**: 
-- Primera fila = nombres de columnas (headers)
+**Formato**: .xlsx (si tienes un .xls, ábrelo en Excel y guárdalo como .xlsx)
+**Estructura**:
+- Primera fila = nombres de columnas, sin repetir
 - Filas siguientes = datos
 
 ### Ejemplo de Excel correcto:
@@ -79,15 +90,9 @@ Cargas el archivo Excel que contiene los datos que se van a usar en los document
 
 ### Cómo subir el Excel:
 
-**Opción 1: Drag & Drop**
-1. Haz clic en el área gris de carga
-2. Arrastra tu archivo Excel hacia allá
-3. Suéltalo
-
-**Opción 2: Seleccionar manualmente**
-1. Haz clic en el área gris
-2. Se abre un navegador de archivos
-3. Selecciona tu archivo Excel
+1. Haz clic en la zona de carga o arrastra el archivo a cualquier parte de la ventana
+2. Revisa las primeras filas en la tabla
+3. Haz clic en **Continuar a la plantilla**
 
 ### ¿Qué detecta docuMapper?
 - Nombres de columnas
@@ -102,12 +107,7 @@ Si en tu Excel tienes:
 - Columna "Comisión" con formato **Porcentaje (%)** → docuMapper lo detecta
 - Columna "Cantidad" con formato **Miles con separador** → docuMapper lo detecta
 
-**Resultado después de cargar**:
-```
-✓ 3 filas cargadas correctamente (4 columnas)
-↓
-Avanza al Paso 2
-```
+**Resultado después de cargar**: verás el nombre del archivo, la cantidad de filas y columnas, y una tabla con los primeros datos.
 
 ---
 
@@ -155,28 +155,25 @@ Autorizado por: _________________
 
 ### Características de los placeholders:
 
-- Pueden estar en cualquier parte del documento
-- Múltiples en el mismo párrafo: `{nombre} vendió {cantidad} unidades por ${monto}`
-- Insensibles a mayúsculas/minúsculas: `{Nombre}`, `{nombre}`, `{NOMBRE}` funcionan igual
-- Permiten espacios: `{ nombre }` es válido
-- Caracteres especiales: soportan acentos y ñ
+En la app, los placeholders se llaman **etiquetas**.
+
+- Deben estar en el cuerpo del documento, en texto o tablas. Si una etiqueta está solo en el encabezado o el pie de página, no se detecta y queda vacía
+- Puedes usar varias en el mismo párrafo: `{nombre} vendió {cantidad} unidades por {monto}`
+- Distinguen mayúsculas y minúsculas: `{Nombre}` y `{nombre}` son dos etiquetas distintas
+- Usan letras, números y guion bajo, sin espacios: `{nombre_completo}`. Si escribes `{ nombre }`, queda vacía
+- Admiten tildes y ñ
 
 ### Cómo subir la Plantilla:
 
-1. Haz clic en el área de carga
-2. Selecciona tu archivo `.docx`
-3. docuMapper extraerá automáticamente los placeholders
+1. Haz clic en **Elegir plantilla** o arrastra el archivo a cualquier parte de la ventana
+2. Revisa la lista de etiquetas y la vista previa, que muestra el formato de tu plantilla:
+   - **Azul**: la etiqueta se llenará con tus datos
+   - **Amarillo con subrayado ondulado**: la etiqueta no se llenará. Corrígela en Word y vuelve a cargar la plantilla
+3. Haz clic en **Continuar a la conexión**
 
-**Resultado después de cargar**:
-```
-✓ 4 placeholders encontrados:
-  - {nombre}
-  - {monto}
-  - {comision}
-  - {porcentaje}
-↓
-Avanza al Paso 3
-```
+La vista previa es aproximada: algunos detalles pueden verse distintos en Word. Se crea en tu navegador. Si no se puede mostrar, puedes continuar sin ella.
+
+Si la plantilla no tiene etiquetas, la app te explicará cómo agregarlas.
 
 ---
 
@@ -185,30 +182,13 @@ Avanza al Paso 3
 ### ¿Qué es este paso?
 **Mapeo** = conectar cada placeholder de Word con su columna correspondiente en Excel.
 
-### Interfaz de Mapeo:
-
-```
-┌─────────────────────────────────────────────────┐
-│ Placeholder: {nombre}  │  Columna Excel: [Nombre ▼] │  Formato: [Sin formato ▼] │
-│ Placeholder: {monto}   │  Columna Excel: [Monto ▼]  │  Formato: [Moneda ($) ▼]  │
-│ Placeholder: {comision}│  Columna Excel: [Monto ▼]  │  Formato: [% ▼]          │
-│ Placeholder: {fecha}   │  Columna Excel: [Fecha ▼]  │  Formato: [Sin formato ▼] │
-└─────────────────────────────────────────────────┘
-Mapeos completados: 4/4 ✓
-```
-
 ### Cómo mapear:
 
-**Para cada placeholder:**
+Cada etiqueta de Word aparece junto a una lista de columnas de Excel. Cuando las conectas, una línea las une.
 
-1. **Selecciona la columna Excel** que contiene los datos:
-   - Haz clic en `[Selecciona columna Excel]`
-   - Se despliega una lista con los nombres de columnas
-   - Elige la que corresponda
-
-2. **Selecciona el formato** (aparece automáticamente):
-   - Si la columna es numérica, aparecen opciones de formato
-   - Elige lo que necesites (moneda, porcentaje, etc.)
+1. **Revisa las sugerencias**: si una etiqueta y una columna tienen el mismo nombre, la app las conecta. No importan las tildes, las mayúsculas, los espacios ni los guiones bajos.
+2. **Conecta las pendientes**: haz clic en **Ir al campo pendiente** y elige la columna correspondiente.
+3. **Elige el formato**: esta opción aparece en las columnas con números.
 
 ### Opciones de Formato:
 
@@ -230,25 +210,13 @@ Mapeos completados: 4/4 ✓
 
 ### Vista Previa:
 
-Antes de continuar, puedes ver cómo quedará:
+La vista previa siempre está visible y se actualiza con cada cambio. Muestra los datos que llevará cada documento, no su diseño.
 
-1. Haz clic en **"Vista Previa"**
-2. Se abre una ventana mostrando los datos del primer registro con los formatos aplicados
-3. Verifica que todo se vea correcto
+1. Usa las flechas para revisar varios documentos
+2. Busca **Quedará en blanco** para encontrar celdas vacías
+3. Si todo está bien, haz clic en **Continuar a los nombres**
 
-### Ejemplo de Vista Previa:
-
-```
-Certifico que Juan Pérez
-obtuvo una calificación de 95,50%
-
-Monto: $ 50.000,00
-Comisión: $ 7.500,00
-```
-
-**Validaciones:**
-- No puedes avanzar si falta mapear algún placeholder
-- No puedes dejar campos en blanco
+**Validación:** debes conectar todas las etiquetas para continuar. Las celdas vacías están permitidas.
 
 ---
 
@@ -293,17 +261,13 @@ Ejemplos:
 - Facturas_ABR_Tech_Solutions.docx
 ```
 
-### Resumen antes de generar:
+### Antes de generar:
 
-```
-Vas a generar:
-   • 3 documentos
-   • Basados en: plantilla.docx
-   • Con 4 campos mapeados
-   • Formato de nombres: Certificado_MAR_[nombre]
+- Revisa los ejemplos de nombres de archivo.
+- La app elige la primera columna sin datos vacíos ni nombres repetidos. Puedes cambiarla.
+- **Si aparece un aviso de nombres repetidos, elige otra columna.** Si dos documentos tienen el mismo nombre, solo se conserva el último.
 
-[Generar Documentos]
-```
+Cuando todo esté bien, haz clic en **Generar**. Si después cambias algo, tendrás que generar los documentos otra vez. No hace falta volver a cargar los archivos.
 
 ---
 
@@ -312,42 +276,11 @@ Vas a generar:
 ### ¿Qué sucede aquí?
 Se muestran los documentos generados y tienes opciones para descargarlos.
 
-### Estados de Generación:
-
-```
-✓ 3 documentos generados exitosamente
-  - Certificado_MAR_Juan_Pérez.docx    [Descargar]
-  - Certificado_MAR_María_López.docx   [Descargar]
-  - Certificado_MAR_Carlos_López.docx  [Descargar]
-```
-
 ### Opciones de Descarga:
 
-#### 1. **Descargar individual**
-- Haz clic en `[Descargar]` junto a cada documento
-- Se descarga un archivo a tu carpeta de Descargas
-
-#### 2. **Zip de DOCX**
-- Se comprimen todos los documentos en un archivo .zip
-- Necesario para descargarlos todos a la vez
-
-#### 3. **Zip de PDF**
-- Convierte cada DOCX a PDF
-- Luego los comprime en un .zip
-- Útil si necesitas distribuir en formato PDF
-
-### Flujo de Descarga:
-
-```
-[Generar DOCX]
-    ↓
-[Vista de documentos generados]
-    ↓
-[Selecciona opción de descarga]
-    ├─ Descargar individual
-    ├─ Descargar ZIP DOCX
-    └─ Convertir a PDF y descargar ZIP
-```
+- **Todos en Word**: descarga un ZIP con los archivos .docx.
+- **Todos en PDF**: convierte los documentos y descarga un ZIP. Para hacerlo, se envían a ConvertAPI, un servicio externo.
+- **Descargar**: descarga un solo documento de Word. Si hay 8 o más, puedes buscarlo por nombre.
 
 ### Tiempo de descarga:
 
@@ -364,7 +297,7 @@ Los archivos se descargan a tu carpeta estándar de descargas:
 
 ### Limpieza automática:
 
-Los archivos en el servidor se borran automáticamente después de **15 minutos** si no los descargas.
+Los archivos se borran del servidor después de **15 minutos**, aunque ya los hayas descargado. La app muestra la hora límite. Si se acaba el tiempo, haz clic en **Volver a generar**.
 
 ---
 
@@ -383,7 +316,7 @@ Los archivos en el servidor se borran automáticamente después de **15 minutos*
 **R:** El sistema no te deja avanzar. Debes mapear todos los placeholders de la plantilla Word.
 
 ### P: ¿Puedo cambiar la plantilla Word a mitad del proceso?
-**R:** Sí, regresa a Paso 2 y carga una nueva plantilla. Se reiniciará el mapeo correspondiente.
+**R:** Sí, regresa al Paso 2 y haz clic en **Cambiar plantilla**. Se conservan las conexiones de las etiquetas que siguen existiendo.
 
 ### P: ¿Qué pasa si una celda Excel está vacía?
 **R:** El placeholder correspondiente quedará en blanco en el documento.
@@ -465,7 +398,6 @@ Verifica los placeholders en tu plantilla:
 Correcto:
    - {nombre}
    - {nombre_completo}
-   - { nombre }  (con espacios es OK)
 ```
 
 ---
@@ -700,6 +632,6 @@ Si experimentas problemas no cubiertos en este manual:
 
 ---
 
-**Versión**: 1.0  
-**Última actualización**: Marzo 2026  
+**Versión**: 2.0  
+**Última actualización**: Noviembre 2026  
 **Licencia**: Uso interno
