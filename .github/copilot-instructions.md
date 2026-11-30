@@ -1,58 +1,39 @@
-# Document Generator - Copilot Instructions
+# DocuMapper - Copilot Instructions
 
-This workspace contains a full-stack web application for mapping Excel data to Word templates.
+Web application that maps Excel data to Word templates and generates one document per row.
 
 ## Project Structure
 
-- **backend/**: Express.js + TypeScript API server
-- **frontend/**: Angular 16 web application
+- **src/server.js**: Express server, file uploads (multer), routes and download cleanup
+- **src/controllers/excelController.js**: Parses Excel files
+- **src/controllers/wordController.js**: Extracts placeholders from Word templates and stores templates temporarily
+- **src/controllers/mappingController.js**: Generates documents and the DOCX/PDF ZIP files
+- **public/**: Frontend in plain HTML, CSS and JavaScript, served by Express (no build step)
 
 ## Development Commands
 
-### Backend
+Requires Node.js 18.12+ and the pnpm version set in `packageManager` (`package.json`).
+
 ```bash
-cd backend
-npm install
-npm run dev      # Start with ts-node
-npm run build    # Compile TypeScript
-npm run start    # Run compiled version
+pnpm install --frozen-lockfile
+pnpm start       # http://localhost:3000 (or PORT)
+pnpm audit
 ```
 
-### Frontend
-```bash
-cd frontend
-npm install
-npm start        # Dev server on http://localhost:4200
-npm run build    # Production build
-```
+Use pnpm only: add packages with `pnpm add <package>`, commit `pnpm-lock.yaml`, and do not create `package-lock.json`.
 
 ## Key Technologies
 
-- **Backend**: Node.js, Express, TypeScript, exceljs, docxtemplater
-- **Frontend**: Angular 16, TypeScript, SCSS, RxJS
-- **Protocol**: REST API on port 3000
+- **Backend**: Node.js (JavaScript ES modules), Express, multer, exceljs, docxtemplater, pizzip, archiver
+- **PDF conversion**: ConvertAPI, configured with the `CONVERT_API_SECRET` environment variable (never commit it)
+- **Frontend**: HTML, CSS, JavaScript and Bootstrap (CDN)
 
-## Important Services
+## API
 
-- **ApiService** (`frontend/src/app/services/api.service.ts`) - HTTP calls to backend
-- **StateService** (`frontend/src/app/services/state.service.ts`) - Shared state management
-- **Excel Route** (`backend/src/routes/excel.ts`) - Parse Excel files
-- **Word Route** (`backend/src/routes/word.ts`) - Extract Word variables
-- **Mapping Route** (`backend/src/routes/mapping.ts`) - Generate final documents
-
-## Main Features to Implement
-
-1. **Excel Processing**: Use exceljs to properly parse Excel files
-2. **Word Variable Extraction**: Use docxtemplater to find placeholders
-3. **Drag-Drop Mapping**: Already implemented in MappingGridComponent
-4. **Document Generation**: Complete the generate endpoint
-
-## Common Tasks
-
-- To add a new component: Create file in `frontend/src/app/components/`
-- To add a new API endpoint: Create route file in `backend/src/routes/`
-- To modify styling: Edit SCSS in component files or `frontend/src/styles.scss`
-
-## Current Status
-
-All scaffold files created. Next: Install dependencies and test compilation.
+- `POST /api/excel/parse`
+- `POST /api/word/extract-variables`
+- `POST /api/mapping/generate`
+- `POST /api/mapping/download-all-docx`
+- `POST /api/mapping/download-all-pdf`
+- `GET /api/download/:filename`
+- `GET /api/health`
