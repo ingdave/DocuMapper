@@ -7,6 +7,7 @@
     <meta name="description" content="Generador automático de documentos Word desde datos de Excel. Mapea placeholders y genera documentos en lote. Descarga en ZIP (DOCX).">
     <meta name="keywords" content="generador documentos, Excel a Word, automatización documentos, mapeo word excel, descarga ZIP documentos">
     <meta name="author" content="DocuMapper">
+    <meta name="theme-color" content="#e7eeeb">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Mapeo de Datos Excel a Word automático">
@@ -33,362 +34,402 @@
     <title>DocuMapper App</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
     <link rel="canonical" href="https://documapper.onrender.com">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="icon" type="image/jpg" href="assets/images/LOGO.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="assets/images/LOGO.png" />
 </head>
 
-<body class="d-flex flex-column min-vh-100">
-    <div class="container-fluid flex-grow-1 py-2">
-        <header class="header text-white text-center mb-2 position-relative">
-            <div class="row align-items-center justify-content-center">
-                <div class="col-md-8">
-                    <h1 class="display-4 mb-2">
-                        <strong>DocuMapper</strong>
-                        <button class="btn btn-outline-light ms-2 border-2" data-bs-toggle="modal" data-bs-target="#helpModal" title="Manual de Usuario" style="vertical-align: middle;">
-                            <i class="bi bi-info-lg"></i>
+<body>
+    <a class="skip-link" href="#stageTitle">Ir al paso actual</a>
+
+    <div class="app">
+        <!-- Panel lateral: avance del lote -->
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="assets/images/LOGO.png" alt="" width="48" height="37">
+                <div>
+                    <p class="brand-name">DocuMapper</p>
+                    <p class="brand-tag">Migra Datos de Excel a Word, en lote</p>
+                </div>
+            </div>
+
+            <nav aria-label="Pasos para generar documentos">
+                <ol class="steps" id="stepNav">
+                    <li>
+                        <button type="button" class="step-link" data-step="1">
+                            <span class="step-mark" aria-hidden="true"></span>
+                            <span class="step-text"><span class="step-name">Datos</span> <span class="step-meta"></span></span>
                         </button>
-                    </h1>
-                    <p class="lead">Mapea datos de Excel y genera documentos Word automáticamente</p>
-                    <img src="assets/images/LOGO.png" alt="logo DocuMapper" class="img-fluid pb-2" style="max-width: 85px;">
+                    </li>
+                    <li>
+                        <button type="button" class="step-link" data-step="2">
+                            <span class="step-mark" aria-hidden="true"></span>
+                            <span class="step-text"><span class="step-name">Plantilla</span> <span class="step-meta"></span></span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="step-link" data-step="3">
+                            <span class="step-mark" aria-hidden="true"></span>
+                            <span class="step-text"><span class="step-name">Conexión</span> <span class="step-meta"></span></span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="step-link" data-step="4">
+                            <span class="step-mark" aria-hidden="true"></span>
+                            <span class="step-text"><span class="step-name">Nombres</span> <span class="step-meta"></span></span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="step-link" data-step="5">
+                            <span class="step-mark" aria-hidden="true"></span>
+                            <span class="step-text"><span class="step-name">Descarga</span> <span class="step-meta"></span></span>
+                        </button>
+                    </li>
+                </ol>
+            </nav>
+
+            <div class="sidebar-foot">
+                <button type="button" class="side-action" id="helpButton" aria-label="Guía de uso">
+                    <i class="bi bi-question-circle" aria-hidden="true"></i><span>Guía de uso</span>
+                </button>
+                <button type="button" class="side-action" id="resetButton" aria-label="Empezar de nuevo">
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Empezar de nuevo</span>
+                </button>
+                <div class="credit credit-side">
+                    <p>
+                        Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener">Ing David Tejada</a></strong>
+                        <br>
+                        © 2026 <strong>DocuMapper</strong> - Todos los derechos reservados.
+                    </p>
+                    <div class="sharebuttons">
+                        <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+                        <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+                    </div>
                 </div>
             </div>
-        </header>
+        </aside>
 
-        <!-- Menú de Navegación por Pasos -->
-        <nav class="step-navigation mb-2" id="stepNavigation">
-            <div class="d-flex justify-content-between step-nav">
-                <div class="step-nav-item active" data-step="1" onclick="navigateToStep(1)">
-                    <div class="step-label">Excel</div>
-                </div>
-                <div class="step-nav-item" data-step="2" onclick="navigateToStep(2)">
-                    <div class="step-label">Word</div>
-                </div>
-                <div class="step-nav-item" data-step="3" onclick="navigateToStep(3)">
-                    <div class="step-label">Mapeo</div>
-                </div>
-                <div class="step-nav-item" data-step="4" onclick="navigateToStep(4)">
-                    <div class="step-label">Generar</div>
-                </div>
-                <div class="step-nav-item" data-step="5" onclick="navigateToStep(5)">
-                    <div class="step-label">Listo</div>
+        <!-- Área de trabajo: una tarea a la vez -->
+        <main class="workspace">
+            <header class="stage-head">
+                <p class="stage-count" id="stageCount">Paso 1 de 5</p>
+                <h1 id="stageTitle" tabindex="-1">Carga tus datos</h1>
+                <p class="stage-lead" id="stageLead">Elige el Excel con tu información. Cada fila será un documento.</p>
+            </header>
+
+            <div class="stage" id="stage">
+                <div class="notice notice-error" id="stageError" role="alert" hidden></div>
+
+                <!-- Paso 1: Excel -->
+                <section id="step1" aria-labelledby="stageTitle">
+                    <div class="upload" id="excelEmpty">
+                        <button type="button" class="dropzone dropzone-excel" id="excelDropArea">
+                            <img src="assets/images/excellogo.png" alt="" width="56">
+                            <span class="dropzone-title"><span class="for-mouse">Arrastra aquí tu Excel</span><span class="for-touch">Toca para elegir tu Excel</span></span>
+                            <span class="dropzone-hint"><span class="for-mouse">o haz clic para buscarlo.</span> Debe ser .xlsx</span>
+                        </button>
+                        <div class="example">
+                            <h2>Así debe verse tu Excel</h2>
+                            <div class="mini-sheet" aria-hidden="true">
+                                <span class="corner"></span><span class="col">A</span><span class="col">B</span><span class="col">C</span>
+                                <span class="num">1</span><b>Nombre</b><b>Ciudad</b><b>Valor</b>
+                                <span class="num">2</span><span>Ana</span><span>Bogotá</span><span>850000</span>
+                                <span class="num">3</span><span>Bruno</span><span>Medellín</span><span>975000</span>
+                            </div>
+                            <div>
+                                <ul class="rules">
+                                    <li><strong>Fila 1:</strong> los nombres de las columnas.</li>
+                                    <li><strong>Desde la fila 2:</strong> un documento por cada fila.</li>
+                                    <li>Los datos deben estar en la <strong>primera hoja</strong>.</li>
+                                </ul>
+                                <a class="sample-link" href="assets/ejemplos/ejemplo-datos.xlsx" download><i class="bi bi-download" aria-hidden="true"></i> Descargar Excel de ejemplo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="excelLoaded" hidden>
+                        <div class="file-bar file-excel">
+                            <img src="assets/images/excellogo.png" alt="" width="36">
+                            <div class="file-text">
+                                <p class="file-name" id="excelName"></p>
+                                <p class="file-meta" id="excelMeta"></p>
+                            </div>
+                            <button type="button" class="btn btn-quiet" id="excelChange">Cambiar Excel</button>
+                        </div>
+                        <div class="notice notice-warn" id="excelWarning" hidden></div>
+                        <h2 class="block-title" id="excelTableTitle"></h2>
+                        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="excelTableTitle">
+                            <table class="data-table" id="excelTable"></table>
+                        </div>
+                    </div>
+                    <input type="file" id="excelInput" accept=".xlsx" aria-label="Archivo Excel" hidden>
+                </section>
+
+                <!-- Paso 2: Word -->
+                <section id="step2" aria-labelledby="stageTitle" hidden>
+                    <div class="upload" id="wordEmpty">
+                        <button type="button" class="dropzone dropzone-word" id="wordDropArea">
+                            <img src="assets/images/wordlogo.png" alt="" width="56">
+                            <span class="dropzone-title"><span class="for-mouse">Arrastra aquí tu plantilla Word</span><span class="for-touch">Toca para elegir tu plantilla Word</span></span>
+                            <span class="dropzone-hint"><span class="for-mouse">o haz clic para buscarla.</span> Debe ser .docx</span>
+                        </button>
+                        <div class="example">
+                            <h2>Así debe verse tu plantilla</h2>
+                            <div class="mini-doc" aria-hidden="true">
+                                <p>Hola, <code class="tag">{Nombre}</code>:</p>
+                                <p>El valor de tu servicio en <code class="tag">{Ciudad}</code> es <code class="tag">{Valor_Total}</code>.</p>
+                            </div>
+                            <div>
+                                <ul class="rules">
+                                    <li>Escribe cada etiqueta <strong>entre llaves</strong>.</li>
+                                    <li>Une las palabras con guion bajo: <code>{Valor_Total}</code>.</li>
+                                    <li>Ponlas en el <strong>cuerpo del documento</strong>, en texto o tablas.</li>
+                                </ul>
+                                <a class="sample-link" href="assets/ejemplos/ejemplo-plantilla.docx" download><i class="bi bi-download" aria-hidden="true"></i> Descargar plantilla de ejemplo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="wordLoaded" hidden>
+                        <div class="file-bar file-word">
+                            <img src="assets/images/wordlogo.png" alt="" width="36">
+                            <div class="file-text">
+                                <p class="file-name" id="wordName"></p>
+                                <p class="file-meta" id="wordMeta"></p>
+                            </div>
+                            <button type="button" class="btn btn-quiet" id="wordChange">Cambiar plantilla</button>
+                        </div>
+                        <div class="notice notice-warn" id="wordWarning" role="status" hidden></div>
+                        <div class="word-review">
+                            <div class="word-tags">
+                                <h2 class="block-title">Etiquetas encontradas</h2>
+                                <ul class="tag-list" id="wordTags"></ul>
+                                <p class="hint">¿Falta alguna? Revisa que esté en el cuerpo del documento, entre llaves y sin espacios. Guarda el Word y vuelve a cargarlo.</p>
+                            </div>
+                            <div class="word-preview">
+                                <h2 class="block-title" id="wordPreviewTitle">Vista previa de tu plantilla</h2>
+                                <p class="hint" id="wordPreviewStatus" role="status"></p>
+                                <div id="wordPreview" role="region" aria-labelledby="wordPreviewTitle" hidden>
+                                    <p class="preview-legend">
+                                        <span><span class="legend-mark" aria-hidden="true">{ }</span> Se llenará con tus datos</span>
+                                        <span id="legendInvalid" hidden><span class="legend-mark invalid" aria-hidden="true">{ }</span> No se llenará</span>
+                                    </p>
+                                    <div class="word-canvas"><div id="wordPages"></div></div>
+                                    <p class="hint">La vista previa es aproximada: algunos detalles pueden verse distintos en Word.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="file" id="wordInput" accept=".docx" aria-label="Plantilla Word" hidden>
+                </section>
+
+                <!-- Paso 3: conexión de campos -->
+                <section id="step3" aria-labelledby="stageTitle" hidden>
+                    <div class="split split-work">
+                        <div>
+                            <div class="map-progress">
+                                <p id="mapProgressText"></p>
+                                <div class="meter" aria-hidden="true"><span id="mapProgressFill"></span></div>
+                            </div>
+                            <div class="map-legend" aria-hidden="true">
+                                <span class="legend-word">Etiqueta de Word</span>
+                                <span class="legend-excel">Columna de Excel</span>
+                            </div>
+                            <ol class="map-list" id="mappingContainer"></ol>
+                        </div>
+                        <aside class="preview" aria-labelledby="previewTitle">
+                            <div class="preview-head">
+                                <h2 id="previewTitle" aria-live="polite"></h2>
+                                <div class="preview-nav">
+                                    <button type="button" class="icon-btn" id="previewPrev" aria-label="Ver el documento anterior"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+                                    <button type="button" class="icon-btn" id="previewNext" aria-label="Ver el documento siguiente"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                            <dl class="preview-data" id="previewData"></dl>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- Paso 4: nombres y generación -->
+                <section id="step4" aria-labelledby="stageTitle" hidden>
+                    <div class="split split-work">
+                        <form class="name-form" id="nameForm">
+                            <div>
+                                <label class="form-label" for="initialNameInput">¿Con qué texto empieza el nombre?</label>
+                                <input type="text" id="initialNameInput" class="form-control" maxlength="80" placeholder="Informe_supervision" aria-describedby="prefixHint" autocomplete="off">
+                                <p class="hint" id="prefixHint"></p>
+                            </div>
+                            <div>
+                                <label class="form-label" for="monthSelect">¿De qué mes son?</label>
+                                <select id="monthSelect" class="form-select">
+                                    <option value="ENE">Enero</option>
+                                    <option value="FEB">Febrero</option>
+                                    <option value="MAR">Marzo</option>
+                                    <option value="ABR">Abril</option>
+                                    <option value="MAY">Mayo</option>
+                                    <option value="JUN">Junio</option>
+                                    <option value="JUL">Julio</option>
+                                    <option value="AGO">Agosto</option>
+                                    <option value="SEP">Septiembre</option>
+                                    <option value="OCT">Octubre</option>
+                                    <option value="NOV">Noviembre</option>
+                                    <option value="DIC">Diciembre</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label" for="filenameColumnSelect">¿Qué columna distingue cada archivo?</label>
+                                <select id="filenameColumnSelect" class="form-select" aria-describedby="columnHint"></select>
+                                <p class="hint" id="columnHint">Elige un dato que no se repita, como un nombre o un código.</p>
+                            </div>
+                        </form>
+                        <aside class="preview" aria-labelledby="namesTitle">
+                            <h2 id="namesTitle">Así se llamarán</h2>
+                            <ul class="name-list" id="namePreview"></ul>
+                            <div class="notice notice-warn" id="nameWarning" hidden></div>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- Paso 5: descargas -->
+                <section id="step5" aria-labelledby="stageTitle" hidden>
+                    <div class="notice notice-warn" id="resultWarning" hidden></div>
+                    <div class="download-options">
+                        <button type="button" class="download-card card-word" id="downloadDocx">
+                            <i class="bi bi-file-earmark-word" aria-hidden="true"></i>
+                            <span><strong>Todos en Word</strong> <span>Un ZIP con archivos .docx que puedes editar</span></span>
+                        </button>
+                        <button type="button" class="download-card card-pdf" id="downloadPdf">
+                            <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+                            <span><strong>Todos en PDF</strong> <span>Un ZIP listo para enviar. La conversión usa un servicio externo (ConvertAPI)</span></span>
+                        </button>
+                    </div>
+                    <div class="list-head" id="listHead">
+                        <h2 class="block-title" id="fileListTitle">Documentos</h2>
+                        <input type="search" id="fileFilter" class="form-control" placeholder="Buscar por nombre" aria-label="Buscar un documento por nombre">
+                    </div>
+                    <ul class="file-list" id="downloadList"></ul>
+                    <p class="hint" id="filterEmpty" hidden>Ningún documento coincide con tu búsqueda.</p>
+                </section>
+
+                <!-- En celular, los créditos van al final del contenido -->
+                <div class="credit credit-stage">
+                    <p>
+                        Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener">Ing David Tejada</a></strong>
+                        <br>
+                        © 2026 <strong>DocuMapper</strong> - Todos los derechos reservados.
+                    </p>
+                    <div class="sharebuttons">
+                        <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+                        <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+                    </div>
                 </div>
             </div>
-        </nav>
 
-        <div class="content">
-            <!-- Paso 1: Cargar Excel -->
-            <section class="step card mb-4" id="step1">
-                <div class="card-header bg-white border-bottom">
-                    <div class="row align-items-center">
-                        <div class="col-auto">
-                            <span class="badge bg-dark p-3 fs-5">1</span>
-                        </div>
-                        <div class="col">
-                            <h2 class="h5 mb-0">Carga tu archivo Excel</h2>
-                        </div>
+            <!-- Barra guía: qué hacer ahora y el botón que lo hace -->
+            <footer class="action-bar" id="actionBar">
+                <div class="guide" role="status">
+                    <i class="guide-icon" id="guideIcon" aria-hidden="true"></i>
+                    <div>
+                        <p class="guide-title" id="guideTitle"></p>
+                        <p class="guide-text" id="guideText"></p>
                     </div>
                 </div>
-                <div class="card-body">
-                    <p class="p-2 text-success-emphasis bg-success-subtle border border-success-subtle rounded-3"><strong>Nota:</strong> La primera fila de la hoja de cálculo debe contener los encabezados de las columnas (ej.: Nombre, Empresa, etc.).</p>
-                    <div class="upload-area border-2 border-dashed rounded p-5 text-center" id="excelDropArea">
-                        <div class="mb-3">
-                            <img src="assets/images/excellogo.png" alt="" style="width: 40px;">
-                        </div>
-                        <p class="text-muted">Arrastra o Selecciona tu archivo aqui</p>
-                        <input type="file" id="excelInput" accept=".xlsx,.xls" hidden>
-                    </div>
-                    <div id="excelStatus" class="mt-3"></div>
+                <div class="actions">
+                    <button type="button" class="btn btn-quiet" id="backButton">Atrás</button>
+                    <button type="button" class="btn btn-main" id="nextButton"></button>
                 </div>
-            </section>
+            </footer>
+            <div class="busy-line" id="busyLine" hidden></div>
+        </main>
+    </div>
 
-            <!-- Paso 2: Cargar Plantilla Word -->
-            <section class="step card mb-4" id="step2" style="display: none;">
-                <div class="card-header bg-white border-bottom">
-                    <div class="row align-items-center">
-                        <div class="col-auto">
-                            <span class="badge bg-dark p-3 fs-5">2</span>
-                        </div>
-                        <div class="col">
-                            <h2 class="h5 mb-0">Carga tu plantilla Word</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <p class="p-2 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-3"><strong>Nota:</strong> La plantilla debe contener placeholders en formato {TEXTO} (ej: {Nombre}, {Empresa})</p>
-                    <div class="upload-area border-2 border-dashed rounded p-5 text-center" id="wordDropArea">
-                        <div class="mb-3">
-                            <img src="assets/images/wordlogo.png" alt="" style="width: 40px;">
-                        </div>
-                        <p class="text-muted">Arrastra tu plantilla Word aquí o haz click para seleccionar</p>
-                        <input type="file" id="wordInput" accept=".docx" hidden>
-                    </div>
-                    <div id="wordStatus" class="mt-3"></div>
-                </div>
-            </section>
+    <!-- Guía de uso: se abre en el paso actual -->
+    <div class="offcanvas offcanvas-end guide-panel" tabindex="-1" id="helpPanel" aria-labelledby="helpTitle">
+        <div class="offcanvas-header">
+            <h2 class="offcanvas-title" id="helpTitle">Guía de uso</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar la guía"></button>
+        </div>
+        <div class="offcanvas-body">
+            <p>DocuMapper toma cada fila de tu Excel y llena con ella una copia de tu plantilla Word. Sirve para cuentas de cobro, contratos, informes o cartas.</p>
 
-            <!-- Paso 3: Mapeo -->
-            <section class="step card mb-1" id="step3" style="display: none;">
-                <div class="card-header bg-white border-bottom">
-                    <div class="row align-items-center">
-                        <div class="col-auto">
-                            <span class="badge bg-dark p-3 fs-5">3</span>
-                        </div>
-                        <div class="col">
-                            <h2 class="h5 mb-0"> Mapea columnas con placeholders</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div id="mappingContainer" class="mb-0"></div>
-                    <button class="btn btn-outline-secondary" onclick="showPreview()"><i class="bi bi-eye"></i> Vista Previa</button>
-                </div>
-            </section>
+            <!-- Los videos se activan en GUIDE_CLIPS (app.js) -->
+            <details class="guide-step" data-step="1">
+                <summary>1. Carga tus datos</summary>
+                <div class="guide-clip" data-clip="cargar"></div>
+                <ul>
+                    <li>Guarda el archivo como <strong>.xlsx</strong>. Si es .xls, ábrelo en Excel y usa «Guardar como».</li>
+                    <li>Pon los nombres de las columnas en la fila 1, sin repetirlos ni combinar celdas.</li>
+                    <li>Revisa la tabla que aparece al cargarlo antes de continuar.</li>
+                </ul>
+            </details>
+            <details class="guide-step" data-step="2">
+                <summary>2. Carga tu plantilla</summary>
+                <div class="guide-clip" data-clip="cargar"></div>
+                <ul>
+                    <li>Escribe las etiquetas así: <code>{Nombre}</code>. Usa solo letras, números y guion bajo.</li>
+                    <li><code>{Nombre}</code> y <code>{nombre}</code> cuentan como dos etiquetas distintas.</li>
+                    <li>En la vista previa, las etiquetas en azul se llenarán con tus datos. Las amarillas no: corrígelas en Word y vuelve a cargar la plantilla.</li>
+                    <li>No dejes espacios dentro de las llaves: <code>{ Nombre }</code> queda vacía.</li>
+                    <li>Puedes usarlas en texto o tablas. Si una etiqueta está solo en el encabezado o el pie de página, no se detecta y queda vacía.</li>
+                </ul>
+            </details>
+            <details class="guide-step" data-step="3">
+                <summary>3. Conecta los campos</summary>
+                <div class="guide-clip" data-clip="conectar"></div>
+                <ul>
+                    <li>Elige la columna de Excel que llena cada etiqueta. Si tienen el mismo nombre, las conectamos por ti para que solo las revises.</li>
+                    <li>En las columnas con números puedes elegir moneda, miles o porcentaje.</li>
+                    <li>Usa las flechas de la vista previa para revisar los datos de varios documentos. Una celda vacía deja ese espacio en blanco.</li>
+                </ul>
+            </details>
+            <details class="guide-step" data-step="4">
+                <summary>4. Nombra y genera</summary>
+                <div class="guide-clip" data-clip="generar"></div>
+                <ul>
+                    <li>El nombre une tu texto inicial, el mes y el dato de una columna: <code>Carta_ENE_Ana.docx</code>.</li>
+                    <li>Elige una columna sin datos repetidos. Si dos archivos se llaman igual, solo se conserva el último.</li>
+                </ul>
+            </details>
+            <details class="guide-step" data-step="5">
+                <summary>5. Descarga tus documentos</summary>
+                <div class="guide-clip" data-clip="descargar"></div>
+                <ul>
+                    <li>Descarga todos en un ZIP, en Word o PDF, o solo los documentos de Word que necesites.</li>
+                    <li>Para crear los PDF, los documentos se envían a ConvertAPI, un servicio externo.</li>
+                    <li>Descárgalos antes de 15 minutos: después se borran del servidor.</li>
+                </ul>
+            </details>
 
-            <!-- Paso 4: Generar Documentos -->
-            <section class="step card mb-4" id="step4" style="display: none;">
-                <div class="card-header bg-white border-bottom">
-                    <div class="row align-items-center">
-                        <div class="col-auto">
-                            <span class="badge bg-dark p-3 fs-5">4</span>
-                        </div>
-                        <div class="col">
-                            <h2 class="h5 mb-0">Genera tus documentos de acuerdo al formato</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="alert alert-success mb-3">
-                        <p class="mb-0"><strong>Archivos a generar:</strong> <span id="filesToGenerate">0</span></p>
-                        <p class="mb-0"><strong>Placeholders mapeados:</strong> <span id="placeholdersMapped">0</span> de <span id="placeholdersTotal">0</span></p>
-                    </div>
-                    <p class="text-muted small mb-2 ">Formato para personalizar: <code> {PREFIJO}_{MES}_{DIFERENCIADOR}.docx</code><br></p>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Selecciona el prefijo:</label>
-                        <input type="text" id="initialNameInput" class="form-control" placeholder="Ej: Informe_supervision">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Selecciona el mes:</label>
-                        <select id="monthSelect" class="form-select">
-                            <option value="ENE">ENE</option>
-                            <option value="FEB">FEB</option>
-                            <option value="MAR">MAR</option>
-                            <option value="ABR">ABR</option>
-                            <option value="MAY">MAY</option>
-                            <option value="JUN">JUN</option>
-                            <option value="JUL">JUL</option>
-                            <option value="AGO">AGO</option>
-                            <option value="SEP">SEP</option>
-                            <option value="OCT">OCT</option>
-                            <option value="NOV">NOV</option>
-                            <option value="DIC">DIC</option>
-                        </select>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Selecciona el diferenciador:</label>
-                        <select id="filenameColumnSelect" class="form-select">
-                            <option value="">-- Selecciona valor del prefijo --</option>
-                        </select>
-                    </div>
-                    <button class="btn btn-success btn-lg w-50 mb-4 mx-auto d-block" onclick="generateAllDocuments()">Generar <i class="bi bi-stack-overflow"></i></button>
-                    <div id="generationProgress" style="display: none;">
-                        <div class="progress mb-3" style="height: 8px;">
-                            <div id="progressFill" class="progress-bar bg-primary" style="width: 0%"></div>
-                        </div>
-                        <p id="progressText">Generando documentos...</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Resultados -->
-            <section class="step card mb-4" id="step5" style="display: none;">
-                <div class="card-header bg-white border-bottom">
-                    <div class="row align-items-center">
-                        <div class="col-auto">
-                            <span class="badge bg-success rounded-circle p-3 fs-5"><i class="bi bi-check-circle-fill"></i></span>
-                        </div>
-                        <div class="col">
-                            <h2 class="h5 mb-0">Documentos generados</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="alert alert-success mb-2">
-                        Se generaron <span id="successCount">0</span> documentos exitosamente
-                    </div>
-                    <div id="downloadList" class="row g-1 mb-2 text-light"></div>
-
-                    <!-- Descarga en lote -->
-                    <div class="d-flex justify-content-center gap-2">
-                        <button class="btn btn-primary w-40" onclick="downloadAllDocx()">Descargar lote <i class="bi bi-filetype-docx fs-5"></i></button>
-                        <button class="btn btn-danger w-40" onclick="downloadAllPdf()">Descargar lote <i class="bi bi-filetype-pdf fs-5"></i></button>
-                    </div>
-                    <button class="btn btn-warning w-40 mt-2" onclick="resetForm()"><i class="bi bi-house-door-fill"></i></button>
-                </div>
-            </section>
+            <h3>Archivos para practicar</h3>
+            <p>Tienen datos ficticios, así que puedes probar sin usar los tuyos.</p>
+            <p class="sample-links">
+                <a class="sample-link" href="assets/ejemplos/ejemplo-datos.xlsx" download><i class="bi bi-download" aria-hidden="true"></i> Excel de ejemplo</a>
+                <a class="sample-link" href="assets/ejemplos/ejemplo-plantilla.docx" download><i class="bi bi-download" aria-hidden="true"></i> Plantilla de ejemplo</a>
+            </p>
         </div>
     </div>
 
-    <!-- Modal para vista previa -->
-    <div id="previewModal" class="modal fade" style="display: none;" tabindex="-1">
-        <div class="modal-dialog modal-lg">
+    <!-- Confirmación antes de borrar el avance -->
+    <div class="modal fade" id="resetModal" tabindex="-1" aria-labelledby="resetTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Vista Previa</h5>
-                    <button type="button" class="btn-close" onclick="closePreview()" aria-label="Close"></button>
-                </div>
                 <div class="modal-body">
-                    <div id="previewData"></div>
-                    <div id="previewLoading" style="display: none;">Generando vista previa...</div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" onclick="closePreview()"><i class="bi bi-x-lg"></i> Cerrar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title" id="helpModalLabel">
-                        <i class="bi bi-info-lg"></i>Guía Completa de Usuario - DocuMapper
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body text-dark">
-                    <!-- Introducción -->
-                    <section class="mb-4 alert alert-primary">
-                        <h6 class="fw-bold text-primary">¿Qué hace esta herramienta?</h6>
-                        <p>DocuMapper permite tomar una lista de datos en Excel y "rellenar" automáticamente una plantilla de Word para generar decenas o cientos de documentos personalizados en segundos. Ideal para cuentas de cobro, contratos, informes o cartas masivas.</p>
-                    </section>
-
-                    <hr>
-
-                    <!-- Preparación -->
-                    <section class="mb-4">
-                        <h6 class="fw-bold"><i class="bi bi-1-square-fill"></i> Preparación de Archivos</h6>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <div class="card h-100 bg-light border-0">
-                                    <div class="card-body">
-                                        <h7 class="fw-bold d-block mb-2"><img src="assets/images/excellogo.png" alt="logo excel" style="width: 20px;"> El Excel:</h7>
-                                        <ul class="small ps-3 mb-0">
-                                            <li>La <strong>primera fila</strong> debe tener los nombres de las columnas.</li>
-                                            <li>Evita celdas combinadas en los encabezados.</li>
-                                            <li>Cada fila debajo será un documento generado.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="card h-100 bg-light border-0">
-                                    <div class="card-body">
-                                        <h7 class="fw-bold d-block mb-2"><img src="assets/images/wordlogo.png" alt="logo word" style="width: 20px;"> El Word (Plantilla):</h7>
-                                        <ul class="small ps-3 mb-0">
-                                            <li>Escribe etiquetas entre llaves: <code>{Nombre}</code>, <code>{Identificacion}</code>.</li>
-                                            <li>Pueden estar en tablas, encabezados o pies de página.</li>
-                                            <li>Usa el mismo nombre para que sea fácil identificarlo.</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Pasos Detallados -->
-                    <section class="mb-4">
-                        <h6 class="fw-bold text-dark"><i class="bi bi-2-square-fill"></i> Proceso Paso a Paso</h6>
-                        <div class="accordion accordion-flush" id="stepsAccordion">
-                            <div class="accordion-item">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#stepExp1">
-                                        <strong>Paso 1 y 2:</strong> Carga de archivos
-                                    </button>
-                                </h2>
-                                <div id="stepExp1" class="accordion-collapse collapse" data-bs-parent="#stepsAccordion">
-                                    <div class="accordion-body small">
-                                        Arrastra el Excel primero y luego el Word, el sistema detectará automáticamente las columnas y las etiquetas de tu plantilla.
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#stepExp2">
-                                        <strong>Paso 3:</strong> Mapeo (Conexión)
-                                    </button>
-                                </h2>
-                                <div id="stepExp2" class="accordion-collapse collapse" data-bs-parent="#stepsAccordion">
-                                    <div class="accordion-body small">
-                                        Aquí el programa relaciona los datos de Excel con las etiquetas de Word. Por ejemplo: "Donde dice, ej: <code>{Nombre}</code> en Word, pone lo que hay en la columna, ej: <strong>'CLIENTE'</strong> de Excel". Debes mapear todas las etiquetas antes de continuar.
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <h2 class="accordion-header">
-                                    <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#stepExp3">
-                                        <strong>Paso 4:</strong> Personalización y Generación
-                                    </button>
-                                </h2>
-                                <div id="stepExp3" class="accordion-collapse collapse" data-bs-parent="#stepsAccordion">
-                                    <div class="accordion-body small">
-                                        Elige cómo se llamarán los archivos. Puedes agregar un prefijo (ej: "Cuenta_") y seleccionar una columna de Excel para diferenciar cada archivo (ej: nombre de la persona).
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Solución de Problemas -->
-                    <section class="mb-4">
-                        <h6 class="fw-bold text-danger"><i class="bi bi-3-square-fill"></i> Solución de Problemas Comunes</h6>
-                        <div class="bg-danger-subtle p-3 rounded-3 small border border-danger-subtle">
-                            <p class="mb-2"><strong>¿No aparecen mis etiquetas de Word?</strong><br>Asegúrate de que no tengan espacios internos como <code>{ Nombre }</code> (usa <code>{Nombre}</code>) y que el archivo sea formato <code>.docx</code>.</p>
-                            <p class="mb-2"><strong>¿Los números salen raros?</strong><br>En Excel, formatea las columnas de números o fechas como "Texto" si quieres que aparezcan exactamente como los ves.</p>
-                            <p class="mb-0"><strong>¿Un campo sale vacío?</strong><br>Si la celda en Excel está vacía, el programa dejará el espacio en blanco automáticamente.</p>
-                        </div>
-                    </section>
-
-                    <!-- Tips Finales -->
-                    <div class="alert alert-warning border-0 d-flex align-items-center mb-0" role="alert">
-                        <i class="bi bi-lightbulb fs-4 me-3"></i>
-                        <div class="small">
-                            <strong>Consejo:</strong> Usa siempre el botón <strong>"Vista Previa"</strong> antes de generar el lote completo para ahorrar tiempo y asegurarte de que todo encaje bien.
-                        </div>
+                    <h2 id="resetTitle">¿Empezar de nuevo?</h2>
+                    <p>Se quitarán de la app el Excel, la plantilla, las conexiones y la lista de descargas. Los archivos de tu equipo no cambian.</p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Seguir aquí</button>
+                        <button type="button" class="btn btn-main" id="confirmReset" data-bs-dismiss="modal">Empezar de nuevo</button>
                     </div>
                 </div>
-                <div class="modal-footer border-0">
-                    <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">¡Entendido, vamos a ello!</button>
-                </div>
             </div>
         </div>
     </div>
 
-    <footer class="container text-center py-1 mt-auto bg-footer">
-        <p class="mb-3 text-white">
-            Desarrollado por <strong> <a href="https://ingdave.github.io/Portafolio/" target="_blank" class="text-white text-decoration-none">Ing David Tejada</a></strong>
-            <br>
-            © 2026 <strong>DocuMapper</strong> - Todos los derechos reservados.
-        </p>
-        <div class="sharebuttons btn-group bg-light">
-            <a href="https://github.com/ingdave" class="btn btn-github border-2 border-white" target="_blank"><i class="bi bi-github px-1"></i><span>GitHub</span></a>
-            <a href="https://www.linkedin.com/in/datejad/" class="btn btn-linkedin border-2 border-white" target="_blank"><i class="bi bi-linkedin px-1"></i><span>LinkedIn</span></a>
-        </div>
-    </footer>
-
-    <!-- Toast Container -->
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="toast-header">
-                <i class="bi bi-info-circle me-2" id="toastIcon"></i>
-                <strong class="me-auto" id="toastTitle">Notificación</strong>
-                <small>Ahora</small>
-                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-            <div class="toast-body" id="toastMessage">
-                Mensaje de prueba.
-            </div>
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-body"><i id="toastIcon" aria-hidden="true"></i><span id="toastMessage"></span></div>
         </div>
     </div>
 
