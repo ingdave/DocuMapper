@@ -46,7 +46,7 @@ Tienes un Excel con 50 vendedores y quieres generar 50 certificados de venta (un
 - **500 MB espacio libre** en disco
 
 ### Software requerido:
-- **Node.js 16+** ([Descargar](https://nodejs.org/))
+- **Node.js 18.12+** ([Descargar](https://nodejs.org/))
 - **navegador web moderno** (Chrome, Firefox, Edge)
 
 ### Archivos necesarios:
@@ -521,7 +521,7 @@ selecciona exactamente "Nombre Completo" en el mapeo
 - Archivo Word corrupto
 
 **Solución:**
-1. Reinicia el servidor (Ctrl+C en terminal, luego `npm start`)
+1. Reinicia el servidor (Ctrl+C en terminal, luego `pnpm start`)
 2. Intenta con números menores de documentos
 3. Verifica que la plantilla Word se abre correctamente
 
