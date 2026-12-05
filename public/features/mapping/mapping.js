@@ -225,7 +225,7 @@ export function guideMapping() {
     const pending = pendingTags();
     // Sin mensaje: la barra fija de arriba ya dice cuántos faltan y marca cuando están todos
     if (pending.length) return { tone: 'plain', action: 'Ir al campo pendiente', run: focusNextPending };
-    return { tone: 'plain', action: 'Siguiente', run: () => goToStep(4) };
+    return { tone: 'plain', action: 'Siguiente', run: () => goToStep(4), ready: true };
 }
 
 export function resetMapping() {
