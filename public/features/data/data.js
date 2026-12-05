@@ -83,8 +83,8 @@ export function showExcel() {
 }
 
 export function guideExcel() {
-    // Sin mensaje: la tabla ya muestra los datos, solo queda el botón
-    return { tone: 'plain', action: 'Siguiente', run: () => goToStep(2) };
+    // Sin mensaje: la tabla ya muestra los datos, solo queda el botón (verde: se puede seguir)
+    return { tone: 'plain', action: 'Siguiente', run: () => goToStep(2), ready: true };
 }
 
 export function initData() {
