@@ -1,10 +1,13 @@
 const API_BASE = '/api';
 const DEFAULT_PREFIX = 'Informe_supervision';
 const MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-const PREVIEW_ROWS = 5;
 const SLOW_AFTER_MS = 8000;
 // El servidor borra los documentos generados después de 15 minutos
 const RESULT_LIFETIME_MS = 15 * 60 * 1000;
+// Tamaño máximo por archivo. Debe coincidir con MAX_ARCHIVO_MB en src/almacen.js
+const MAX_FILE_MB = 25;
+// Hojas de cálculo que se pueden cargar. Debe coincidir con SHEET_EXTENSIONS en excelController.js
+const SHEET_EXTENSIONS = ['.xlsx', '.xlsm', '.xlsb', '.xls', '.ods', '.numbers', '.csv', '.tsv'];
 
 // Videos de la guía. Para activar uno, escribe su ruta, por ejemplo:
 // cargar: 'assets/videos/cargar.mp4'
@@ -29,8 +32,10 @@ const PREVIEW_LIBS = [
 ];
 
 const STEPS = {
-    1: { title: 'Carga tus datos', lead: 'Elige el Excel con tu información. Cada fila será un documento.' },
-    2: { title: 'Carga tu plantilla', lead: 'Elige el documento de Word que quieres llenar con los datos de tu Excel.' },
+    // lead: texto bajo el título (opcional)
+    // info: aviso informativo debajo (opcional). plainInfo: el aviso va sobre fondo blanco
+    1: { title: 'Carga tus datos', info: 'Elige el Excel con tus datos y cada fila será un documento.', plainInfo: true },
+    2: { title: 'Carga tu plantilla', info: 'Elige tu plantilla de Word. Debe tener etiquetas entre llaves, como {Nombre}.', plainInfo: true },
     3: { title: 'Conecta los campos', lead: 'Elige qué columna de Excel llena cada etiqueta de Word.' },
     4: { title: 'Nombra y genera', lead: 'Decide cómo se llamarán los archivos y revisa los nombres antes de generarlos.' },
     5: { title: 'Descarga tus documentos', lead: 'Elige el formato y guarda los documentos en tu equipo.' }
@@ -45,12 +50,12 @@ function createState() {
         busy: null,        // { title, slow }
         error: '',
         excel: null,       // { name, headers, rows, formats, repeated }
-        word: null,        // { name, file, templateId, tags, invalid }
+        word: null,        // { name, file, tags, invalid }
         mappings: {},      // etiqueta -> columna
         formats: {},       // etiqueta -> formato
         suggested: new Set(),
         previewIndex: 0,
-        result: null,      // { filenames, failed, expiresAt, downloaded }
+        result: null,      // { lote, files: [{ archivo, filename }], failed, expiresAt, downloaded }
         outdated: false    // hubo cambios después de generar
     };
 }
@@ -76,9 +81,11 @@ function addOption(select, value, text) {
     select.appendChild(option);
 }
 
-function showToast(message, icon = 'bi-info-circle') {
-    $('toastMessage').textContent = message;
-    $('toastIcon').className = `bi ${icon}`;
+// tone: 'success' | 'warn' | 'error' | 'info'. Usa los mismos avisos .notice de la página.
+function showToast(message, tone = 'info') {
+    const body = $('toastMessage');
+    body.textContent = message;
+    body.className = `toast-body notice notice-${tone}`;
     bootstrap.Toast.getOrCreateInstance($('liveToast')).show();
 }
 
@@ -159,12 +166,12 @@ function lockReason(step) {
 
 function goToStep(step) {
     if (state.busy) {
-        showToast('Espera a que termine la tarea actual.', 'bi-hourglass-split');
+        showToast('Espera a que termine la tarea actual.', 'info');
         return;
     }
     const reason = lockReason(step);
     if (reason) {
-        showToast(reason, 'bi-lock');
+        showToast(reason, 'warn');
         return;
     }
     openStep(step);
@@ -188,13 +195,16 @@ function markOutdated() {
 }
 
 // ===== PASOS 1 Y 2: ARCHIVOS =====
+const isSheetFile = name => SHEET_EXTENSIONS.some(extension => name.toLowerCase().endsWith(extension));
+
+const isTooBig = file => file.size > MAX_FILE_MB * 1024 * 1024;
+const tooBigMessage = file => `«${file.name}» pesa más de ${MAX_FILE_MB} MB, el máximo permitido.`;
+
 function uploadExcel(file) {
-    if (/\.xls$/i.test(file.name)) {
-        return showError('Este Excel usa el formato antiguo .xls. Ábrelo en Excel, elige «Guardar como» y guárdalo como .xlsx.');
+    if (!isSheetFile(file.name)) {
+        return showError(`«${file.name}» no es una hoja de cálculo. Usa un archivo .xlsx, .xls, .ods o .csv.`);
     }
-    if (!/\.xlsx$/i.test(file.name)) {
-        return showError(`«${file.name}» no es un Excel .xlsx. Elige otro archivo.`);
-    }
+    if (isTooBig(file)) return showError(tooBigMessage(file));
 
     return runTask('Leyendo tu Excel', async () => {
         const data = await sendFile('/excel/parse', file);
@@ -225,6 +235,7 @@ function uploadWord(file) {
     if (!/\.docx$/i.test(file.name)) {
         return showError(`«${file.name}» no es un Word .docx. Si es .doc, ábrelo en Word y guárdalo como .docx.`);
     }
+    if (isTooBig(file)) return showError(tooBigMessage(file));
 
     return runTask('Buscando las etiquetas de tu plantilla', async () => {
         const data = await sendFile('/word/extract-variables', file);
@@ -232,7 +243,7 @@ function uploadWord(file) {
             throw new Error('No encontramos etiquetas en tu plantilla. Escríbelas entre llaves en el cuerpo del documento, por ejemplo {Nombre}, y vuelve a cargarla.');
         }
 
-        state.word = { name: file.name, file, templateId: data.templateId, tags: data.placeholders, invalid: [] };
+        state.word = { name: file.name, file, tags: data.placeholders, invalid: [] };
         markOutdated();
         reconcileMappings();
         renderWord();
@@ -250,8 +261,8 @@ function showError(message) {
 function receiveFiles(files) {
     if (state.busy || !files.length) return;
     const isExcelStep = state.step === 1;
-    const expected = isExcelStep ? /\.xlsx?$/i : /\.docx$/i;
-    const file = [...files].find(item => expected.test(item.name)) || files[0];
+    const isExpected = isExcelStep ? isSheetFile : name => /\.docx$/i.test(name);
+    const file = [...files].find(item => isExpected(item.name)) || files[0];
     if (isExcelStep) uploadExcel(file);
     else uploadWord(file);
 }
@@ -260,9 +271,7 @@ function renderExcel() {
     const { name, headers, rows, repeated } = state.excel;
     $('excelName').textContent = name;
     $('excelMeta').textContent = `${plural(rows.length, 'fila', 'filas')} y ${plural(headers.length, 'columna', 'columnas')}`;
-    $('excelTableTitle').textContent = rows.length > PREVIEW_ROWS
-        ? `Primeras ${PREVIEW_ROWS} filas de datos`
-        : 'Tus datos';
+    $('excelTableTitle').textContent = 'Tus datos';
 
     $('excelWarning').hidden = repeated.length === 0;
     $('excelWarning').textContent = `Hay columnas con el mismo nombre (${repeated.join(', ')}). Solo se usará la última de cada una. Si necesitas las demás, cámbiales el nombre y vuelve a cargar el Excel.`;
@@ -276,12 +285,21 @@ function renderExcel() {
     const head = el('thead');
     head.appendChild(headRow);
 
+    // Todas las filas: la tabla se desplaza por dentro (styles.css, .fill-table)
     const body = el('tbody');
-    rows.slice(0, PREVIEW_ROWS).forEach(row => {
+    rows.forEach(row => {
         const line = el('tr');
         headers.forEach(header => {
             const value = row[header];
-            line.appendChild(isEmpty(value) ? el('td', 'empty-value', 'Vacío') : el('td', '', String(value)));
+            if (isEmpty(value)) {
+                line.appendChild(el('td', 'empty-value', 'Vacío'));
+                return;
+            }
+            const text = String(value);
+            const cell = el('td', '', text);
+            // Las celdas largas se cortan con «…»: al pasar el mouse se ve el texto completo
+            if (text.length > 30) cell.title = text;
+            line.appendChild(cell);
         });
         body.appendChild(line);
     });
@@ -657,34 +675,28 @@ function generateDocuments() {
 
     return runTask(`Generando ${plural(rows.length, 'documento', 'documentos')}`, async () => {
         const startedAt = Date.now();
-        const generate = () => sendJson('/mapping/generate', {
-            templateId: state.word.templateId,
+        // El servidor no guarda la plantilla: viaja en cada generación y se borra al terminar
+        const body = new FormData();
+        body.append('plantilla', state.word.file);
+        body.append('datos', JSON.stringify({
             mappings: state.mappings,
             excelData: rows,
             filenameColumn: $('filenameColumnSelect').value,
             month: $('monthSelect').value,
             initialName: cleanPrefix($('initialNameInput').value) || DEFAULT_PREFIX,
             formatOptions: state.formats
-        });
+        }));
+        const data = await request('/mapping/generate', { body });
 
-        let data;
-        try {
-            data = await generate();
-        } catch (error) {
-            // El servidor borra la plantilla al terminar: se vuelve a enviar para otro lote
-            if (!/plantilla no encontrada/i.test(error.message)) throw error;
-            state.word.templateId = (await sendFile('/word/extract-variables', state.word.file)).templateId;
-            data = await generate();
-        }
-
-        const filenames = [...new Set(data.allFilenames || [])];
-        if (!filenames.length) {
+        const files = data.files || [];
+        if (!files.length) {
             throw new Error('No se pudo generar ningún documento. Abre la plantilla en Word, revisa las etiquetas y vuelve a cargarla.');
         }
 
         state.result = {
-            filenames,
-            failed: (data.files || []).filter(file => !file.filename).map(file => file.index),
+            lote: data.lote,
+            files,
+            failed: data.failed || [],
             expiresAt: startedAt + RESULT_LIFETIME_MS,
             downloaded: false
         };
@@ -703,12 +715,14 @@ function generateDocuments() {
 // ===== PASO 5: DESCARGAS =====
 function renderFileList() {
     const query = $('fileFilter').value.trim().toLowerCase();
-    const matches = state.result.filenames.filter(name => name.toLowerCase().includes(query));
+    const { lote, files } = state.result;
+    const matches = files.filter(file => file.filename.toLowerCase().includes(query));
 
-    $('downloadList').replaceChildren(...matches.map(filename => {
+    // La dirección lleva solo el lote y el número; el nombre real lo pone el servidor al descargar
+    $('downloadList').replaceChildren(...matches.map(({ archivo, filename }) => {
         const item = el('li');
         const link = el('a');
-        link.href = `${API_BASE}/download/${encodeURIComponent(filename)}`;
+        link.href = `${API_BASE}/download/${lote}/${archivo}`;
         link.download = filename;
         link.setAttribute('aria-label', `Descargar ${filename}`);
         const icon = el('i', 'bi bi-download');
@@ -721,16 +735,16 @@ function renderFileList() {
 }
 
 function renderResult() {
-    const { filenames, failed } = state.result;
+    const { files, failed } = state.result;
     const expired = isExpired();
-    $('fileListTitle').textContent = plural(filenames.length, 'documento', 'documentos');
-    $('fileFilter').hidden = filenames.length < 8;
+    $('fileListTitle').textContent = plural(files.length, 'documento', 'documentos');
+    $('fileFilter').hidden = files.length < 8;
     $('downloadDocx').disabled = $('downloadPdf').disabled = expired || Boolean(state.busy);
     $('listHead').hidden = $('downloadList').hidden = expired;
     if (expired) $('filterEmpty').hidden = true;
 
     const messages = [];
-    const lost = state.excel.rows.length - failed.length - filenames.length;
+    const lost = state.excel.rows.length - failed.length - files.length;
     if (failed.length) messages.push(`No se pudieron generar los documentos de estos registros: ${failed.join(', ')}. El registro 1 es la primera fila con datos de tu Excel.`);
     if (lost > 0) messages.push(`${plural(lost, 'documento se reemplazó', 'documentos se reemplazaron')} por tener el mismo nombre que otro.`);
     $('resultWarning').hidden = messages.length === 0;
@@ -743,8 +757,8 @@ function downloadAll(type) {
 
     return runTask(title, async () => {
         const { result } = state;
-        const total = result.filenames.length;
-        const data = await sendJson(`/mapping/download-all-${type}`, { filenames: result.filenames });
+        const total = result.files.length;
+        const data = await sendJson(`/mapping/download-all-${type}`, { lote: result.lote });
 
         const link = el('a');
         link.href = data.downloadUrl;
@@ -753,8 +767,7 @@ function downloadAll(type) {
         link.click();
         link.remove();
 
-        // El mensaje del servidor empieza con la cantidad de archivos incluidos en el ZIP
-        const included = parseInt(data.message, 10);
+        const included = data.incluidos;
         if (included < total) {
             throw new Error(`El ZIP incluye ${included} de ${total} documentos. Espera un momento e inténtalo de nuevo. Si faltan otra vez, vuelve a generarlos.`);
         }
@@ -783,22 +796,15 @@ function getGuide() {
 }
 
 function guideExcel() {
-    return {
-        tone: 'ok', icon: 'bi-check-circle', title: 'Tu Excel está listo',
-        text: 'Revisa que la tabla muestre tus datos. Si está bien, continúa.',
-        action: 'Continuar a la plantilla', run: () => goToStep(2)
-    };
+    // Sin mensaje: la tabla ya muestra los datos, solo queda el botón
+    return { tone: 'plain', action: 'Siguiente', run: () => goToStep(2) };
 }
 
 function guideWord() {
-    if (!state.word) {
-        return {
-            tone: 'todo', icon: 'bi-upload', title: 'Elige tu plantilla de Word',
-            text: 'Debe tener etiquetas entre llaves, como {Nombre}.',
-            action: 'Elegir plantilla', run: () => $('wordInput').click()
-        };
-    }
-    const guide = { action: 'Continuar a la conexión', run: () => goToStep(3) };
+    const guide = { action: 'Siguiente', run: () => goToStep(3) };
+    // Sin plantilla, el aviso de arriba ya explica qué hacer:
+    // solo quedan Atrás y Siguiente, desactivado hasta cargarla
+    if (!state.word) return { tone: 'plain', action: guide.action };
     if (state.word.invalid.length) {
         return {
             ...guide, tone: 'warn', icon: 'bi-exclamation-triangle', title: 'Hay etiquetas que no se llenarán',
@@ -806,7 +812,7 @@ function guideWord() {
         };
     }
     return {
-        ...guide, tone: 'ok', icon: 'bi-check-circle', title: 'Tu plantilla está lista',
+        ...guide, tone: 'success', icon: 'notice-success', title: 'Tu plantilla está lista',
         text: 'Revisa que las etiquetas sean correctas. Si todo está bien, continúa.'
     };
 }
@@ -824,7 +830,7 @@ function guideMapping() {
     return {
         tone: 'ok', icon: 'bi-check-circle', title: 'Todos los campos están conectados',
         text: 'Revisa los datos de algunos documentos en la vista previa y continúa.',
-        action: 'Continuar a los nombres', run: () => goToStep(4)
+        action: 'Siguiente', run: () => goToStep(4)
     };
 }
 
@@ -861,7 +867,7 @@ function guideDownload() {
             action: 'Crear otro lote', run: askReset
         };
     }
-    const count = state.result.filenames.length;
+    const count = state.result.files.length;
     return {
         tone: 'ok', icon: 'bi-check-circle',
         title: count === 1 ? 'Tu documento está listo' : `Tus ${count} documentos están listos`,
@@ -878,9 +884,13 @@ function renderGuide() {
 
     const guide = getGuide();
     $('actionBar').dataset.tone = guide.tone;
-    $('guideIcon').className = `guide-icon bi ${guide.icon}`;
+    // Sin título, la barra muestra solo los botones
+    $('guideBox').hidden = !guide.title;
+    // Los íconos «notice-*» son los de los avisos (.notice); los demás, de Bootstrap Icons
+    const icon = guide.icon || '';
+    $('guideIcon').className = `guide-icon ${icon.startsWith('notice-') ? `notice-icon ${icon}` : `bi ${icon}`}`;
     // Solo se escribe lo que cambió, para que el lector de pantalla no lo repita
-    [['guideTitle', guide.title], ['guideText', guide.text], ['nextButton', guide.action]].forEach(([id, text]) => {
+    [['guideTitle', guide.title || ''], ['guideText', guide.text || ''], ['nextButton', guide.action]].forEach(([id, text]) => {
         if ($(id).textContent !== text) $(id).textContent = text;
     });
     $('nextButton').disabled = !guide.run;
@@ -897,7 +907,7 @@ function stepMeta(step) {
         case 4: return result ? 'Nombres definidos' : 'Nombra los archivos';
         default:
             if (!result) return state.outdated ? 'Genera otra vez' : 'Word o PDF';
-            return isExpired() ? 'Tiempo agotado' : plural(result.filenames.length, 'listo', 'listos');
+            return isExpired() ? 'Tiempo agotado' : plural(result.files.length, 'listo', 'listos');
     }
 }
 
@@ -932,15 +942,21 @@ function renderNav() {
 function render() {
     const { step, excel, word, busy, error } = state;
 
-    $('stageCount').textContent = `Paso ${step} de 5`;
-    $('stageTitle').textContent = STEPS[step].title;
-    $('stageLead').textContent = STEPS[step].lead;
+    const { title, lead, info, plainInfo } = STEPS[step];
+    $('stageTitle').textContent = title;
+    $('stageLead').textContent = lead || '';
+    $('stageLead').hidden = !lead;
+    $('stageInfo').textContent = info || '';
+    $('stageInfo').hidden = !info;
+    $('stageInfo').classList.toggle('notice-plain', Boolean(plainInfo));
     for (let i = 1; i <= 5; i++) $(`step${i}`).hidden = i !== step;
 
     $('stageError').hidden = !error;
     $('stageError').textContent = error;
     $('excelEmpty').hidden = Boolean(excel);
     $('excelLoaded').hidden = !excel;
+    // Con los datos cargados, la tabla del paso 1 ocupa todo el espacio libre
+    $('stage').classList.toggle('fill-table', step === 1 && Boolean(excel));
     $('wordEmpty').hidden = Boolean(word);
     $('wordLoaded').hidden = !word;
 

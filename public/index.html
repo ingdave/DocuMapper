@@ -40,21 +40,31 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap">
     <link rel="stylesheet" href="styles.css">
+    <!-- Aplica el tema claro u oscuro antes de pintar la página -->
+    <script src="theme.js"></script>
     <link rel="icon" type="image/png" href="assets/images/LOGO.png" />
 </head>
 
 <body>
     <a class="skip-link" href="#stageTitle">Ir al paso actual</a>
 
+    <!-- Modo claro u oscuro: se arrastra a cualquier esquina (theme.js) -->
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+    </button>
+
     <div class="app">
         <!-- Panel lateral: avance del lote -->
         <aside class="sidebar">
             <div class="brand">
                 <img src="assets/images/LOGO.png" alt="" width="48" height="37">
-                <div>
-                    <p class="brand-name">DocuMapper</p>
-                    <p class="brand-tag">Migra Datos de Excel a Word, en lote</p>
-                </div>
+                <p class="brand-name">DocuMapper</p>
             </div>
 
             <nav aria-label="Pasos para generar documentos">
@@ -116,9 +126,9 @@
         <!-- Área de trabajo: una tarea a la vez -->
         <main class="workspace">
             <header class="stage-head">
-                <p class="stage-count" id="stageCount">Paso 1 de 5</p>
                 <h1 id="stageTitle" tabindex="-1">Carga tus datos</h1>
-                <p class="stage-lead" id="stageLead">Elige el Excel con tu información. Cada fila será un documento.</p>
+                <p class="stage-lead" id="stageLead" hidden></p>
+                <p class="notice notice-info notice-plain" id="stageInfo">Elige el Excel con tus datos y cada fila será un documento.</p>
             </header>
 
             <div class="stage" id="stage">
@@ -130,7 +140,7 @@
                         <button type="button" class="dropzone dropzone-excel" id="excelDropArea">
                             <img src="assets/images/excellogo.png" alt="" width="56">
                             <span class="dropzone-title"><span class="for-mouse">Arrastra aquí tu Excel</span><span class="for-touch">Toca para elegir tu Excel</span></span>
-                            <span class="dropzone-hint"><span class="for-mouse">o haz clic para buscarlo.</span> Debe ser .xlsx</span>
+                            <span class="dropzone-hint"><span class="for-mouse">o haz clic para buscarlo.</span> Puede ser .xlsx, .xls, .ods o .csv</span>
                         </button>
                         <div class="example">
                             <h2>Así debe verse tu Excel</h2>
@@ -165,7 +175,8 @@
                             <table class="data-table" id="excelTable"></table>
                         </div>
                     </div>
-                    <input type="file" id="excelInput" accept=".xlsx" aria-label="Archivo Excel" hidden>
+                    <!-- Debe coincidir con SHEET_EXTENSIONS en app.js -->
+                    <input type="file" id="excelInput" accept=".xlsx,.xlsm,.xlsb,.xls,.ods,.numbers,.csv,.tsv" aria-label="Hoja de cálculo" hidden>
                 </section>
 
                 <!-- Paso 2: Word -->
@@ -329,7 +340,7 @@
 
             <!-- Barra guía: qué hacer ahora y el botón que lo hace -->
             <footer class="action-bar" id="actionBar">
-                <div class="guide" role="status">
+                <div class="guide" id="guideBox" role="status">
                     <i class="guide-icon" id="guideIcon" aria-hidden="true"></i>
                     <div>
                         <p class="guide-title" id="guideTitle"></p>
@@ -359,7 +370,7 @@
                 <summary>1. Carga tus datos</summary>
                 <div class="guide-clip" data-clip="cargar"></div>
                 <ul>
-                    <li>Guarda el archivo como <strong>.xlsx</strong>. Si es .xls, ábrelo en Excel y usa «Guardar como».</li>
+                    <li>Puede ser de Excel (<strong>.xlsx</strong>, <strong>.xls</strong>), LibreOffice (<strong>.ods</strong>) o un <strong>.csv</strong>.</li>
                     <li>Pon los nombres de las columnas en la fila 1, sin repetirlos ni combinar celdas.</li>
                     <li>Revisa la tabla que aparece al cargarlo antes de continuar.</li>
                 </ul>
@@ -429,7 +440,7 @@
 
     <div class="toast-container position-fixed top-0 end-0 p-3">
         <div id="liveToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
-            <div class="toast-body"><i id="toastIcon" aria-hidden="true"></i><span id="toastMessage"></span></div>
+            <div class="toast-body notice notice-info" id="toastMessage"></div>
         </div>
     </div>
 
