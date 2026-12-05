@@ -61,12 +61,6 @@ export function renderNames() {
     $('namePreview').replaceChildren(...items);
     $('nameCount').textContent = plural(rows.length, 'elemento', 'elementos');
 
-    // Sin columna elegida no hay nombres repetidos que avisar
-    const lost = chosenColumn() ? rows.length - countUniqueNames() : 0;
-    $('nameWarning').hidden = lost === 0;
-    $('nameWarning').textContent = lost === 1
-        ? 'Un nombre se repite, así que se perdería 1 documento. Elige otra columna.'
-        : `Hay nombres repetidos, así que se perderían ${lost} documentos. Elige otra columna.`;
 }
 
 function onNameChange() {
@@ -101,15 +95,20 @@ export function guideNames() {
     // La columna es obligatoria: sin ella, «Generar» se ve pero está apagado (sin run)
     if (!chosenColumn()) {
         return {
-            ...guide, run: null, tone: 'todo', icon: 'bi-hand-index',
-            title: 'Elige la columna que distingue cada archivo',
-            text: 'Es la que da el nombre a cada documento. Después podrás generarlos.'
+            // Mensaje corto en rojo; el dedo brinca señalando arriba, hacia los campos
+            ...guide, run: null, tone: 'required', icon: 'bi-hand-index', bounce: true,
+            title: 'Rellena los campos obligatorios'
         };
     }
     if (unique < total) {
+        // El aviso de nombres repetidos va solo aquí, en la barra de abajo: título grande en amarillo.
+        // El texto sigue al título con un conector, en singular o plural según cuántos se pierden
+        const lost = total - unique;
+        const one = lost === 1;
         return {
-            ...guide, tone: 'warn', icon: 'bi-exclamation-triangle', title: 'Hay nombres de archivo repetidos',
-            text: `Con esta columna solo se conservarían ${unique} de ${total} documentos. Elige otra.`
+            ...guide, tone: 'repeated', icon: 'notice-warn guide-icon-mask',
+            title: one ? 'Hay un nombre de archivo repetido' : 'Hay nombres de archivo repetidos',
+            text: `Por eso se ${one ? 'perdería' : 'perderían'} ${lost} de tus ${total} documentos. Elige otra columna.`
         };
     }
     return {

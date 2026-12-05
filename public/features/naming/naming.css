@@ -31,7 +31,7 @@
     background: var(--panel);
     box-shadow: 0 .75rem 1.75rem -1rem var(--shadow), 0 1px 2px var(--shadow);
     overflow: hidden;
-    font-size: .8125rem;
+    font-size: var(--text-xs);
 }
 
 /* Carpeta amarilla de Windows 11: pestaña de atrás más oscura y frente claro */
@@ -56,7 +56,7 @@
     flex: 1;
     min-width: 0;
     overflow: hidden;
-    font-size: .75rem;
+    font-size: var(--text-2xs);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -214,7 +214,7 @@
     padding-block: .375rem;
     border-bottom: 1px solid var(--line);
     color: var(--ink-soft);
-    font-size: .75rem;
+    font-size: var(--text-2xs);
 }
 
 .explorer-head .explorer-type {
@@ -268,7 +268,7 @@
     border-top: 1px solid var(--line);
     background: var(--explorer-chrome);
     color: var(--ink-soft);
-    font-size: .75rem;
+    font-size: var(--text-2xs);
 }
 
 /* Ventana angosta: el Explorador oculta la columna Tipo */
