@@ -30,6 +30,7 @@ export function initThemeMotion() {
     function cleanUp() {
         const gsap = motion() || globalThis.gsap;
         gsap?.set([moon, sun, ...rays], { clearProps: 'all' });
+        gsap?.set(moonPath, { clearProps: 'fillOpacity' });
         rays.forEach(ray => ray.removeAttribute('transform'));
         moonPath.setAttribute('d', MOON);
         button.classList.remove('theme-morphing');
@@ -52,7 +53,8 @@ export function initThemeMotion() {
             gsap.set(moon, shown);
             gsap.set(sun, hidden);
             timeline
-                .to(moonPath, { morphSVG: SUN_CORE, duration: .35, ease: 'power2.inOut' })
+                // La luna es sólida y el centro del sol solo un trazo: el relleno se desvanece al deformarse
+                .to(moonPath, { morphSVG: SUN_CORE, fillOpacity: 0, duration: .35, ease: 'power2.inOut' })
                 .set(moon, hidden)
                 .set(sun, shown)
                 .fromTo(rays, { scale: 0, svgOrigin: '12 12' }, {
@@ -66,9 +68,10 @@ export function initThemeMotion() {
                 .to(rays, { scale: 0, svgOrigin: '12 12', duration: .2, ease: 'power2.in', stagger: { each: .02, from: 'end' } })
                 .to(sun, { rotation: 45, duration: .3, ease: 'power2.in' }, '<')
                 .set(sun, hidden)
-                .set(moonPath, { attr: { d: SUN_CORE } })
+                .set(moonPath, { attr: { d: SUN_CORE }, fillOpacity: 0 })
                 .set(moon, shown)
                 .to(moonPath, { morphSVG: MOON, duration: .55, ease: 'back.out(2)' })
+                .to(moonPath, { fillOpacity: 1, duration: .35, ease: 'power1.out' }, '<')
                 .fromTo(moon, { rotation: 40 }, { rotation: 0, duration: .6, ease: 'elastic.out(1, .5)' }, '<');
         }
     }
