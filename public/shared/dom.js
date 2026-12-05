@@ -13,4 +13,5 @@ export function addOption(select, value, text) {
     const option = el('option', '', text);
     option.value = value;
     select.appendChild(option);
+    return option;
 }
