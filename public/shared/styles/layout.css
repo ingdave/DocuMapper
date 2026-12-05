@@ -1,5 +1,8 @@
 /* ===== Estructura ===== */
 .app {
+    /* Compartidos por el título del paso y el logo, para que queden a la misma altura */
+    --title-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+    --head-top: 1.5rem;
     display: grid;
     grid-template-columns: 17rem minmax(0, 1fr);
     height: 100vh;
@@ -10,14 +13,18 @@
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    padding: 1.5rem 1rem 1rem;
+    /* Margen y borde de .workspace + espacio sobre el título */
+    padding: calc(.75rem + 1px + var(--head-top)) 1rem 1rem;
     overflow-y: auto;
 }
 
+/* Misma altura que la línea del título: el logo queda centrado con él */
 .brand {
     display: flex;
+    flex: none;
     align-items: center;
     gap: .75rem;
+    height: calc(var(--title-size) * 1.2);
     padding: 0 .5rem;
 }
 
@@ -42,11 +49,12 @@
 }
 
 .stage-head {
-    padding: 1.5rem var(--gutter) 1.25rem;
+    padding: var(--head-top) var(--gutter) 1.25rem;
 }
 
 .stage-head h1 {
-    font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+    font-size: var(--title-size);
+    line-height: 1.2;
     letter-spacing: -.02em;
 }
 
@@ -56,9 +64,12 @@
     color: var(--ink-soft);
 }
 
+/* La barra de desplazamiento ocupa parte del margen derecho (--scrollbar lo mide screen.js):
+   así el contenido termina en el mismo borde que los botones de abajo */
 .stage {
-    padding: .25rem var(--gutter) 2rem;
+    padding: .25rem max(0px, var(--gutter) - var(--scrollbar, 0px)) 2rem var(--gutter);
     overflow-y: auto;
+    scrollbar-gutter: stable;
     scrollbar-color: var(--line-strong) transparent;
 }
 
@@ -294,9 +305,12 @@
 }
 
 @media (max-height: 700px) and (min-width: 861px) {
+    .app {
+        --head-top: 1rem;
+    }
+
     .sidebar {
         gap: 1rem;
-        padding-top: 1rem;
     }
 
     .step-link {
@@ -304,7 +318,7 @@
     }
 
     .stage-head {
-        padding-block: 1rem;
+        padding-bottom: 1rem;
     }
 }
 
@@ -326,6 +340,7 @@
     }
 
     .brand {
+        height: auto;
         padding: 0;
     }
 
