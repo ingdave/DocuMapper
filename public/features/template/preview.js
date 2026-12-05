@@ -3,27 +3,16 @@ import { state } from '../../core/state.js';
 import { render } from '../../core/screen.js';
 import { $, el } from '../../shared/dom.js';
 
-// Librerías que dibujan la plantilla en el navegador. Se descargan con la primera plantilla.
-// Si cambias una versión, cambia también su código de integridad.
-const PREVIEW_LIBS = [
-    {
-        src: 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
-        integrity: 'sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG'
-    },
-    {
-        src: 'https://cdn.jsdelivr.net/npm/docx-preview@0.4.1/dist/docx-preview.min.js',
-        integrity: 'sha384-DifWB1GSGsQgwTegPEbGdEMnGZpmfhUsx9A3WuHv+rfQVCFXMhawW/v4AZcP1FzL'
-    }
-];
+// Librerías que dibujan la plantilla en el navegador. Se descargan con la primera plantilla,
+// desde este mismo sitio (public/vendor/preview, generado con pnpm run vendor).
+const PREVIEW_LIBS = ['vendor/preview/jszip.min.js', 'vendor/preview/docx-preview.min.js'];
 
 let previewLibs = null;
 
-function loadScript({ src, integrity }) {
+function loadScript(src) {
     return new Promise((resolve, reject) => {
         const script = el('script');
         script.src = src;
-        script.integrity = integrity;
-        script.crossOrigin = 'anonymous';
         script.onload = resolve;
         script.onerror = () => {
             script.remove();

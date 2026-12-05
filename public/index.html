@@ -32,13 +32,12 @@
     </script>
 
     <title>DocuMapper App</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="canonical" href="https://documapper.onrender.com">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap">
+    <!-- Bootstrap, sus íconos y las fuentes se sirven desde este sitio (public/vendor, generado con pnpm run vendor),
+         para que ningún CDN ni Google Fonts reciba la IP de quien abre la página -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="vendor/fonts/fonts.css">
     <!-- Estilos: primero los comunes (shared/styles) y después los de cada feature.
          El orden importa: a igual especificidad, gana la regla que se carga después. -->
     <link rel="stylesheet" href="shared/styles/tokens.css">
@@ -129,13 +128,13 @@
                 </button>
                 <div class="credit credit-side">
                     <p>
-                        Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener">Ing David Tejada</a></strong>
+                        Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener noreferrer">Ing David Tejada</a></strong>
                         <br>
                         © 2026 <strong>DocuMapper</strong> - Todos los derechos reservados.
                     </p>
                     <div class="sharebuttons">
-                        <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
-                        <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+                        <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+                        <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
                     </div>
                 </div>
             </div>
@@ -345,13 +344,13 @@
                 <!-- En celular, los créditos van al final del contenido -->
                 <div class="credit credit-stage">
                     <p>
-                        Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener">Ing David Tejada</a></strong>
+                        Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener noreferrer">Ing David Tejada</a></strong>
                         <br>
                         © 2026 <strong>DocuMapper</strong> - Todos los derechos reservados.
                     </p>
                     <div class="sharebuttons">
-                        <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
-                        <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+                        <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+                        <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
                     </div>
                 </div>
             </div>
@@ -483,7 +482,7 @@
     </div>
 
     <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
     <!-- Librerías que procesan los archivos en el navegador, servidas desde este mismo sitio -->
     <script type="importmap">
         {

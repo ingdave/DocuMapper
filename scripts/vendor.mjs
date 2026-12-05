@@ -1,6 +1,9 @@
-// Copia a public/vendor/ las librerías que el navegador usa para procesar los archivos,
-// como módulos ES servidos desde el propio dominio (sin CDN).
-// Ejecutar con `pnpm run vendor` después de actualizar xlsx, pizzip o docxtemplater.
+// Copia a public/vendor/ todo lo que la página usa de terceros, para servirlo desde el propio dominio.
+// Así ningún CDN ni Google Fonts recibe la IP de quien abre la página.
+// - Módulos ES que procesan los archivos: xlsx, pizzip y docxtemplater.
+// - Estilos, scripts y fuentes: Bootstrap, Bootstrap Icons, JSZip y docx-preview (vista previa)
+//   y las fuentes Bricolage Grotesque, Hanken Grotesk y Spline Sans Mono.
+// Ejecutar con `pnpm run vendor` después de actualizar cualquiera de esos paquetes.
 import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
@@ -60,6 +63,58 @@ fs.writeFileSync(path.join(destino, 'docxtemplater.mjs'), cabecera('docxtemplate
   `const window = { DOMParser: globalThis.DOMParser, XMLSerializer: globalThis.XMLSerializer, XMLDocument: globalThis.XMLDocument };\n` +
   `${docxtemplater}\nexport default window.docxtemplater;\n`);
 
-const versiones = Object.fromEntries(['xlsx', 'pizzip', 'docxtemplater'].map(p => [p, versionDe(p)]));
+// ===== Estilos, scripts y fuentes =====
+// Se quita el comentario sourceMappingURL: los .map no se copian
+const sinMapa = texto => texto.replace(/\n?\/[*/]# sourceMappingURL=\S+( \*\/)?\s*$/, '\n');
+
+function copiar(paquete, origen, archivo, transformar) {
+  const ruta = path.join(destino, archivo);
+  fs.mkdirSync(path.dirname(ruta), { recursive: true });
+  const contenido = fs.readFileSync(path.join(carpetaDe(paquete), origen));
+  fs.writeFileSync(ruta, transformar ? transformar(contenido.toString('utf8')) : contenido);
+}
+
+copiar('bootstrap', 'dist/css/bootstrap.min.css', 'bootstrap/bootstrap.min.css', sinMapa);
+copiar('bootstrap', 'dist/js/bootstrap.bundle.min.js', 'bootstrap/bootstrap.bundle.min.js', sinMapa);
+copiar('bootstrap-icons', 'font/bootstrap-icons.min.css', 'bootstrap-icons/bootstrap-icons.min.css');
+copiar('bootstrap-icons', 'font/fonts/bootstrap-icons.woff2', 'bootstrap-icons/fonts/bootstrap-icons.woff2');
+copiar('bootstrap-icons', 'font/fonts/bootstrap-icons.woff', 'bootstrap-icons/fonts/bootstrap-icons.woff');
+copiar('jszip', 'dist/jszip.min.js', 'preview/jszip.min.js', sinMapa);
+copiar('docx-preview', 'dist/docx-preview.min.js', 'preview/docx-preview.min.js', sinMapa);
+
+// Fuentes: solo el alfabeto latino básico (incluye tildes, ñ, ¿ y ¡), con los mismos nombres que usa tokens.css
+const LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
+const FUENTES = [
+  // Bricolage Grotesque variable, con eje de tamaño óptico (opsz) como la de Google Fonts
+  { paquete: '@fontsource-variable/bricolage-grotesque', archivo: 'bricolage-grotesque-latin-opsz-normal.woff2', familia: 'Bricolage Grotesque', peso: '200 800', formato: 'woff2-variations' },
+  ...[400, 500, 600, 700].map(peso => ({ paquete: '@fontsource/hanken-grotesk', archivo: `hanken-grotesk-latin-${peso}-normal.woff2`, familia: 'Hanken Grotesk', peso })),
+  { paquete: '@fontsource/spline-sans-mono', archivo: 'spline-sans-mono-latin-500-normal.woff2', familia: 'Spline Sans Mono', peso: 500 }
+];
+const reglas = FUENTES.map(({ paquete, archivo, familia, peso, formato = 'woff2' }) => {
+  copiar(paquete, `files/${archivo}`, `fonts/${archivo}`);
+  return `@font-face {
+  font-family: '${familia}';
+  font-style: normal;
+  font-display: swap;
+  font-weight: ${peso};
+  src: url(./${archivo}) format('${formato}');
+  unicode-range: ${LATIN};
+}
+`;
+});
+fs.writeFileSync(path.join(destino, 'fonts', 'fonts.css'),
+  '/* Fuentes con licencia SIL Open Font License 1.1. Archivo generado por scripts/vendor.mjs: no editar. */\n' + reglas.join('\n'));
+
+// Licencias de todo lo copiado
+const LICENCIAS = {
+  xlsx: 'LICENSE', pizzip: 'LICENSE.markdown', docxtemplater: 'LICENSE.md',
+  bootstrap: 'LICENSE', 'bootstrap-icons': 'LICENSE', jszip: 'LICENSE.markdown', 'docx-preview': 'LICENSE',
+  '@fontsource-variable/bricolage-grotesque': 'LICENSE', '@fontsource/hanken-grotesk': 'LICENSE', '@fontsource/spline-sans-mono': 'LICENSE'
+};
+for (const [paquete, archivo] of Object.entries(LICENCIAS)) {
+  copiar(paquete, archivo, `licencias/${paquete.replace('/', '__')}.txt`);
+}
+
+const versiones = Object.fromEntries(Object.keys(LICENCIAS).map(p => [p, versionDe(p)]));
 fs.writeFileSync(path.join(destino, 'versiones.json'), JSON.stringify(versiones, null, 2) + '\n');
 console.log('Librerías copiadas a public/vendor/:', versiones);
