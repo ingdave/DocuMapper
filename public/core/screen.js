@@ -6,6 +6,7 @@ import { renderGuide } from './guide-bar.js';
 import { scheduleSave } from './progress.js';
 import { $, el } from '../shared/dom.js';
 import { plural } from '../shared/utils.js';
+import { hop, jelly, pop } from '../shared/motion.js';
 
 function stepMeta(step) {
     const { excel, word, result } = state;
@@ -34,6 +35,7 @@ function renderNav() {
         const current = step === state.step;
         const locked = Boolean(lockReason(step));
         const isDone = done[step] && !locked;
+        const wasCurrent = link.hasAttribute('aria-current');
 
         link.classList.toggle('done', isDone);
         link.parentElement.classList.toggle('reached', !locked);
@@ -41,18 +43,32 @@ function renderNav() {
         if (current) link.setAttribute('aria-current', 'step');
         else link.removeAttribute('aria-current');
 
+        // El visto se crea solo la primera vez, para que su animación no se corte en el siguiente render
         const mark = link.querySelector('.step-mark');
-        if (isDone && !current) mark.replaceChildren(el('i', 'bi bi-check-lg'));
-        else mark.textContent = step;
+        const showCheck = isDone && !current;
+        const hasCheck = Boolean(mark.querySelector('.bi-check-lg'));
+        if (showCheck && !hasCheck) {
+            const check = el('i', 'bi bi-check-lg');
+            mark.replaceChildren(check);
+            // Paso completado: el círculo brinca y el visto entra girando
+            hop(mark, 6);
+            pop(check, { from: 0, rotation: -120 });
+        } else if (!showCheck && mark.textContent !== String(step)) {
+            mark.textContent = step;
+        }
+        // El paso al que se llega se deforma un instante, como si lo hubieran presionado
+        if (current && !wasCurrent) jelly(mark, .14);
         link.querySelector('.step-meta').textContent = stepMeta(step);
     });
 }
 
 // Ancho de la barra de desplazamiento del área de contenido (cambia con el zoom del navegador).
-// layout.css lo descuenta del margen derecho para alinear el contenido con los botones de abajo.
+// layout.css lo descuenta del margen derecho para alinear el contenido con los botones de abajo,
+// y guide-bar.css lo usa para que el degradado de la barra de abajo no tape la barra de desplazamiento.
+// Va en .workspace para que lo vean tanto el área de contenido como la barra de abajo.
 export function initStageScrollbar() {
     const stage = $('stage');
-    const measure = () => stage.style.setProperty('--scrollbar', `${stage.offsetWidth - stage.clientWidth}px`);
+    const measure = () => stage.parentElement.style.setProperty('--scrollbar', `${stage.offsetWidth - stage.clientWidth}px`);
     new ResizeObserver(measure).observe(stage);
 }
 
@@ -85,7 +101,9 @@ export function render() {
     $('busyLine').hidden = !busy;
     $('backButton').hidden = step === 1;
     $('backButton').disabled = Boolean(busy);
-    $('resetButton').disabled = Boolean(busy) || (!excel && !word);
+    // Botón flotante: aparece cuando hay algo cargado
+    $('resetButton').hidden = !excel && !word;
+    $('resetButton').disabled = Boolean(busy);
 
     renderNav();
     renderGuide();
