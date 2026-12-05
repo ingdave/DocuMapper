@@ -94,16 +94,68 @@
     grid-column: 1 / -1;
 }
 
+/* Excel: barra de fórmulas con la celda elegida y su contenido */
+.mini-xls-formula {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .3125rem .75rem;
+    background: var(--panel);
+}
+
+.mini-xls-formula .mini-app-field {
+    min-width: 3.5rem;
+}
+
+.mini-xls-fx {
+    padding-inline: .375rem;
+    border-inline: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+/* Pestañas de las hojas, con «Hoja1» elegida */
+.mini-xls-sheets {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    padding: 0 .5rem;
+    background: var(--panel-soft);
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.mini-xls-sheets i {
+    padding: .25rem;
+    font-size: .625rem;
+}
+
+.mini-xls-sheets span {
+    padding: .25rem .75rem;
+}
+
+.mini-xls-sheets .active {
+    border-bottom: 2px solid var(--app-brand);
+    background: var(--panel);
+    color: var(--app-brand);
+    font-weight: 600;
+}
+
+[data-theme="dark"] .mini-xls-sheets .active {
+    color: var(--excel);
+}
+
 .mini-sheet {
     display: grid;
-    grid-template-columns: 2rem repeat(3, minmax(0, 1fr));
-    border: 1px solid var(--line);
-    border-width: 1px 0 0 1px;
-    font-size: .875rem;
+    /* Datos en A, B y C; D y E quedan vacías */
+    grid-template-columns: 2rem repeat(3, minmax(0, 1fr)) repeat(2, minmax(0, .6fr));
+    border-top: 1px solid var(--line);
+    font-size: .8125rem;
 }
 
 .mini-sheet > * {
-    padding: .375rem .5rem;
+    padding: .25rem .5rem;
     border: 1px solid var(--line);
     border-width: 0 1px 1px 0;
     overflow: hidden;
@@ -119,16 +171,252 @@
     text-align: center;
 }
 
+/* Las celdas vacías mantienen el alto de la fila */
+.mini-sheet > :empty::before {
+    content: "\200b";
+}
+
+.mini-sheet > :nth-child(6n) {
+    border-right: 0;
+}
+
 .mini-sheet b {
     background: var(--excel);
     color: var(--on-accent);
 }
 
-.mini-doc {
-    padding: 1.25rem;
+/* Columna y fila de la celda elegida, resaltadas como en Excel */
+.mini-sheet .on {
+    box-shadow: inset 0 -2px var(--excel);
+    color: var(--excel);
+    font-weight: 600;
+}
+
+.mini-sheet .num.on {
+    box-shadow: inset -2px 0 var(--excel);
+}
+
+/* Celda elegida: borde grueso y el cuadrito de autorrelleno en la esquina */
+.mini-sheet .selected {
+    position: relative;
+    overflow: visible;
+    box-shadow: inset 0 0 0 2px var(--excel-deep), inset 0 0 0 3px #fff;
+}
+
+.mini-sheet .selected::after {
+    content: "";
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--panel);
+    background: var(--excel-deep);
+}
+
+/* Ventanas de ejemplo de Excel (paso 1) y Word (paso 2): barra de título del color
+   del programa, pestañas, cinta, contenido y barra de estado */
+.mini-app {
     border: 1px solid var(--line);
-    border-top: 4px solid var(--word);
+    border-radius: var(--radius-s);
+    background: var(--panel);
+    box-shadow: 0 .75rem 1.75rem -1rem var(--shadow), 0 1px 2px var(--shadow);
+    overflow: hidden;
+    font-size: .75rem;
+}
+
+.mini-doc {
+    --app-brand: #185abd;
+}
+
+.mini-xls {
+    --app-brand: #107c41;
+}
+
+.mini-app-title {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    height: 1.875rem;
+    padding-left: .625rem;
+    background: var(--app-brand);
+    color: #fff;
+}
+
+.mini-app-title > span:first-of-type {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mini-app-controls {
+    display: flex;
+    align-self: stretch;
+}
+
+.mini-app-controls i {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    font-size: .6875rem;
+}
+
+.mini-app-controls .bi-square {
+    font-size: .5625rem;
+}
+
+/* Pestañas de la cinta, con «Inicio» elegida */
+.mini-app-tabs {
+    display: flex;
+    gap: .875rem;
+    padding: .375rem .75rem 0;
+    background: var(--panel-soft);
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.mini-app-tabs span {
+    padding-bottom: .3125rem;
+}
+
+.mini-app-tabs .active {
+    border-bottom: 2px solid var(--app-brand);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* Herramientas: fuente, tamaño, negrita/cursiva/subrayado y alineación */
+.mini-app-ribbon {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .375rem .75rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-soft);
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.mini-app-ribbon > b,
+.mini-app-ribbon > i,
+.mini-app-ribbon > u {
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 4px;
+    font-family: Georgia, serif;
+    font-size: .8125rem;
+}
+
+.mini-app-ribbon > .bi {
+    font-family: bootstrap-icons;
+}
+
+.mini-app-field {
+    padding: .125rem .5rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--panel);
+}
+
+.mini-app-field:first-child {
+    min-width: 5rem;
+}
+
+.mini-app-sep {
+    width: 1px;
+    height: 1rem;
+    margin-inline: .25rem;
+    background: var(--line);
+}
+
+/* Word: la hoja sobre el fondo gris, con la regla arriba y a la izquierda */
+.mini-doc-canvas {
+    --page-x: 1.5rem; /* márgenes de la hoja: la regla los sombrea */
+    --page-y: 1.25rem;
+    display: grid;
+    grid-template-columns: .875rem minmax(0, 1fr);
+    grid-template-rows: .875rem auto;
+    gap: .375rem;
+    padding: .625rem 1rem 1rem .625rem;
+    background: var(--canvas);
+}
+
+.mini-doc-ruler {
+    --tick: var(--line-strong);
+    --margin: var(--panel-soft);
+    border: 1px solid var(--line);
+    background-color: var(--panel);
+    background-repeat: no-repeat;
+}
+
+/* Horizontal: marcas cortas cada .375rem, largas cada 1.5rem, márgenes sombreados */
+.mini-doc-ruler-h {
+    position: relative;
+    background-image:
+        repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px .375rem),
+        repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 1.5rem),
+        linear-gradient(90deg, var(--margin) var(--page-x), transparent 0 calc(100% - var(--page-x)), var(--margin) 0);
+    background-position: var(--page-x) 100%, var(--page-x) 100%, 0 0;
+    background-size: calc(100% - 2 * var(--page-x)) 25%, calc(100% - 2 * var(--page-x)) 55%, 100% 100%;
+}
+
+/* Marcador de sangría, en el margen izquierdo */
+.mini-doc-ruler-h::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: calc(var(--page-x) - .25rem);
+    border: .25rem solid transparent;
+    border-top: .3125rem solid var(--ink-soft);
+}
+
+.mini-doc-ruler-v {
+    background-image:
+        repeating-linear-gradient(180deg, var(--tick) 0 1px, transparent 1px .375rem),
+        repeating-linear-gradient(180deg, var(--tick) 0 1px, transparent 1px 1.5rem),
+        linear-gradient(180deg, var(--margin) var(--page-y), transparent 0 calc(100% - var(--page-y)), var(--margin) 0);
+    background-position: 100% var(--page-y), 100% var(--page-y), 0 0;
+    background-size: 25% calc(100% - 2 * var(--page-y)), 55% calc(100% - 2 * var(--page-y)), 100% 100%;
+}
+
+.mini-doc-page {
+    padding: var(--page-y) var(--page-x);
+    background: var(--panel);
+    box-shadow: 0 1px 4px var(--shadow);
+    font-size: .875rem;
     line-height: 1.9;
+}
+
+/* Firma: deja espacio en blanco debajo del texto y una línea sobre la etiqueta */
+.mini-doc-sign {
+    width: fit-content;
+    min-width: 10rem;
+    margin-top: 2.5rem;
+    padding-top: .375rem;
+    border-top: 1px solid var(--ink-soft);
+}
+
+.mini-app-status {
+    display: flex;
+    gap: 1rem;
+    padding: .25rem .75rem;
+    border-top: 1px solid var(--line);
+    background: var(--panel-soft);
+    color: var(--ink-soft);
+    font-size: .6875rem;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.mini-app-status span:last-child {
+    margin-left: auto;
 }
 
 .tag {
