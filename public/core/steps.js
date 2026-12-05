@@ -23,7 +23,7 @@ export const STEPS = {
         guide: guideMapping, render: renderMapping
     },
     4: {
-        title: 'Nombra y genera', lead: 'Decide cómo se llamarán los archivos y revisa los nombres antes de generarlos.',
+        title: 'Nombra y genera', info: 'Decide cómo se llamarán los archivos y revisa los nombres antes de generarlos.', plainInfo: true,
         guide: guideNames, render: renderNames
     },
     5: {
