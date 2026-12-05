@@ -22,25 +22,24 @@
     margin-top: 1.5rem;
 }
 
-/* Avisos breves: abajo a la izquierda, a la altura de la barra de botones y con su mismo
-   margen. 17rem es la barra lateral (.app); .75rem y 1px, el margen y el borde de .workspace */
+/* Avisos breves: arriba a la derecha, al lado izquierdo del botón «Empezar de nuevo»
+   y centrados con él. --inset es la misma distancia del botón al borde (theme.css):
+   margen de .workspace (.75rem) + su borde (1px) + .75rem; 2.75rem es el botón y .5rem el espacio */
 .toast-dock {
-    bottom: calc(.75rem + 1px);
-    left: calc(17rem + 1px + var(--gutter));
+    --inset: calc(.75rem + 1px + .75rem);
+    top: calc(var(--inset) + env(safe-area-inset-top, 0px));
+    right: calc(var(--inset) + 2.75rem + .5rem + env(safe-area-inset-right, 0px));
     display: flex;
     align-items: center;
-    min-height: 5.5rem;
+    /* Alto del botón: el aviso, más alto, sobresale igual arriba y abajo y queda centrado */
+    height: 2.75rem;
+    max-width: calc(100vw - var(--inset) - 3.25rem - 1rem);
 }
 
-/* En celular la barra de botones cambia de alto: el aviso va arriba */
+/* En celular el botón va más cerca del borde */
 @media (max-width: 860px) {
     .toast-dock {
-        top: 0;
-        right: 0;
-        bottom: auto;
-        left: auto;
-        min-height: 0;
-        padding: 1rem;
+        --inset: .5rem;
     }
 }
 
