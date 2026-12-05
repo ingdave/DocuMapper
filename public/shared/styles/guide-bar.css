@@ -17,12 +17,6 @@
     --tone-soft: var(--excel-soft);
 }
 
-/* Mismo fondo que .notice-success */
-.action-bar[data-tone="success"] {
-    --tone: var(--success-icon);
-    --tone-soft: var(--success-bg);
-}
-
 .action-bar[data-tone="warn"] {
     --tone: var(--warn);
     --tone-soft: var(--warn-soft);
@@ -51,15 +45,6 @@
     color: var(--tone);
     font-size: 1.625rem;
     line-height: 1;
-}
-
-/* Ícono de los avisos (.notice-success, .notice-warn…) en lugar de Bootstrap Icons */
-.guide-icon.notice-icon {
-    width: 1.625rem;
-    height: 1.625rem;
-    background: var(--notice-icon-color);
-    -webkit-mask: var(--notice-icon) center / contain no-repeat;
-    mask: var(--notice-icon) center / contain no-repeat;
 }
 
 .guide-title {
