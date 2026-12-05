@@ -50,7 +50,7 @@ Tienes un Excel con 50 vendedores y quieres generar 50 certificados de venta (un
 - **navegador web moderno** (Chrome, Firefox, Edge)
 
 ### Archivos necesarios:
-- Archivo Excel (.xlsx)
+- Hoja de cálculo: Excel (.xlsx, .xlsm, .xlsb, .xls), LibreOffice (.ods), Numbers (.numbers), CSV o TSV
 - Plantilla Word (.docx)
 ---
 
@@ -75,7 +75,7 @@ La app solo cambia de paso cuando tú lo decides o cuando termina de generar los
 Cargas el archivo Excel que contiene los datos que se van a usar en los documentos.
 
 ### Requisitos del Excel:
-**Formato**: .xlsx (si tienes un .xls, ábrelo en Excel y guárdalo como .xlsx)
+**Formato**: .xlsx, .xlsm, .xlsb, .xls, .ods, .numbers, .csv o .tsv. Se lee la primera hoja.
 **Estructura**:
 - Primera fila = nombres de columnas, sin repetir
 - Filas siguientes = datos
@@ -299,6 +299,8 @@ Los archivos se descargan a tu carpeta estándar de descargas:
 
 Los archivos se borran del servidor después de **15 minutos**, aunque ya los hayas descargado. La app muestra la hora límite. Si se acaba el tiempo, haz clic en **Volver a generar**.
 
+Tu Excel y tu plantilla se borran del servidor apenas se leen. La plantilla viaja de nuevo en cada generación y se borra al terminar, aunque haya errores. Cada archivo puede pesar hasta **25 MB**.
+
 ---
 
 ## Preguntas Frecuentes
@@ -349,11 +351,12 @@ Los archivos se borran del servidor después de **15 minutos**, aunque ya los ha
 
 **Causas:**
 - El archivo no es Excel válido
-- Formato no soportado (.csv, .xls antiguo)
+- Formato no soportado (por ejemplo, un PDF o una imagen)
+- El archivo está protegido con contraseña o dañado
 
 **Solución:**
-1. Abre el archivo en Excel
-2. Guarda como "Excel Workbook (.xlsx)"
+1. Abre el archivo en Excel o LibreOffice y quítale la contraseña si tiene
+2. Guárdalo como .xlsx, .ods o .csv
 3. Intenta cargar de nuevo
 
 ---
@@ -543,7 +546,7 @@ selecciona exactamente "Nombre Completo" en el mapeo
 
 **Para generar rápidamente:**
 1. Mantén Excel con datos limpios
-2. Evita archivos muy grandes (>10MB)
+2. Cada archivo puede pesar hasta 25 MB
 3. Genera en lotes pequeños (50-100) si es posible
 4. Ten suficiente espacio en disco
 
