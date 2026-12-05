@@ -22,6 +22,28 @@
     margin-top: 1.5rem;
 }
 
+/* Avisos breves: abajo a la izquierda, a la altura de la barra de botones y con su mismo
+   margen. 17rem es la barra lateral (.app); .75rem y 1px, el margen y el borde de .workspace */
+.toast-dock {
+    bottom: calc(.75rem + 1px);
+    left: calc(17rem + 1px + var(--gutter));
+    display: flex;
+    align-items: center;
+    min-height: 5.5rem;
+}
+
+/* En celular la barra de botones cambia de alto: el aviso va arriba */
+@media (max-width: 860px) {
+    .toast-dock {
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: auto;
+        min-height: 0;
+        padding: 1rem;
+    }
+}
+
 .toast {
     --bs-toast-bg: var(--panel);
     border: 0;
