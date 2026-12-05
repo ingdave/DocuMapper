@@ -1,15 +1,14 @@
 // Paso 5: descargar los documentos, uno a uno o todos en un ZIP (Word o PDF)
 import { state } from '../../core/state.js';
 import { runTask } from '../../core/tasks.js';
-import { askReset } from '../../core/workflow.js';
 import { $, el } from '../../shared/dom.js';
 import { plural } from '../../shared/utils.js';
 import { saveBlob } from '../../shared/files.js';
 import { crearZip } from '../../shared/zip.js';
 import { formatSize } from '../../shared/format.js';
-import { convertAllToPdf } from './pdf.js';
+import { convertAllToPdf, convertToPdf } from './pdf.js';
 import { openViewer, initViewer } from './viewer.js';
-import { motion, enterList, hop } from '../../shared/motion.js';
+import { motion, enterList, hop, pop } from '../../shared/motion.js';
 
 // Ícono de descarga (bandeja con flecha). Toma el color del texto
 const DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
@@ -39,11 +38,70 @@ function nudgeArrow(button) {
     gsap.to(arrow, { y: 3, duration: .2, ease: 'power1.inOut', yoyo: true, repeat: 1, onComplete: () => arrow.removeAttribute('transform') });
 }
 
+// Logo de PDF: hoja roja con la esquina doblada y la palabra PDF
+const PDF_LOGO = '<svg class="file-logo pdf-logo" viewBox="0 0 32 40" aria-hidden="true">'
+    + '<path fill="#c62828" d="M4 0h17l11 11v25a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z"/>'
+    + '<path fill="#8e1b1b" d="M21 0v7a4 4 0 0 0 4 4h7Z"/>'
+    + '<text x="16" y="31" fill="#fff" font-family="Arial, sans-serif" font-size="10" font-weight="700" text-anchor="middle">PDF</text>'
+    + '</svg>';
+
+// Nombre que tendrá el PDF: el mismo del Word con otra extensión
+const pdfName = file => file.nombre.replace(/\.docx$/i, '.pdf');
+
+// Botón de solo ícono, con su nombre para el lector de pantalla
+function iconButton(className, title, label, html) {
+    const button = el('button', className);
+    button.type = 'button';
+    button.title = title;
+    button.setAttribute('aria-label', label);
+    button.innerHTML = html;
+    return button;
+}
+
+// Cara PDF: «Sin convertir» y «Convertir a PDF», o el tamaño del PDF y «Descargar PDF»
+function renderPdfFace(back, file) {
+    const converted = Boolean(file.pdf);
+    back.querySelector('.file-size').textContent = converted ? `PDF · ${formatSize(file.pdf.blob.size)}` : 'Sin convertir';
+    const main = back.querySelector('.pdf-main');
+    main.innerHTML = converted ? DOWNLOAD_ICON : '<i class="bi bi-arrow-repeat" aria-hidden="true"></i>';
+    main.append(el('span', '', converted ? 'Descargar PDF' : 'Convertir a PDF'));
+    main.setAttribute('aria-label', `${converted ? 'Descargar' : 'Convertir a PDF'} ${pdfName(file)}`);
+}
+
+// Convierte solo este documento (después de confirmar el envío) y lo descarga
+function convertOne(file, back) {
+    return runTask(`Convirtiendo ${file.nombre} a PDF`, async () => {
+        const pdf = await convertToPdf(file);
+        saveBlob(pdf.blob, pdf.nombre);
+        renderPdfFace(back, file);
+        pop(back.querySelector('.pdf-logo'), { from: .5, rotation: -15 });
+    });
+}
+
 // Vista de la lista: 'list' o 'cards'. Se recuerda en este navegador
 const VIEW_KEY = 'documapper-file-view';
 
-// Logo, nombre, tamaño y descarga. Toda la fila (o tarjeta) abre la vista previa;
-// el botón de descarga queda encima y descarga
+// Cambio de cara con un brinco: el documento sube, cambia de cara arriba y cae aplastándose
+// un poco antes de quedar quieto. En la lista el brinco es más bajo, para no tapar las otras filas.
+// Sin GSAP o con «reducir movimiento», la cara cambia al instante
+function jumpSwap(item, swap) {
+    const gsap = motion();
+    if (!gsap) {
+        swap();
+        return;
+    }
+    const height = item.closest('[data-view="list"]') ? 5 : 10;
+    gsap.timeline({ defaults: { overwrite: 'auto' }, onComplete: () => gsap.set(item, { clearProps: 'transform' }) })
+        .to(item, { y: -height, scaleX: .97, scaleY: 1.04, duration: .16, ease: 'power2.out', transformOrigin: '50% 100%' })
+        .add(swap)
+        .to(item, { y: 0, scaleX: 1.04, scaleY: .94, duration: .14, ease: 'power2.in' })
+        .to(item, { scaleX: 1, scaleY: 1, duration: .5, ease: 'elastic.out(1.1, .35)' });
+}
+
+// Cada documento tiene dos caras que se cambian con un brinco:
+// - Word (frente): logo, nombre, tamaño, «Ver en PDF» y descarga. Toda la cara abre la vista previa;
+// - PDF (atrás, en rojo): logo, nombre .pdf, estado, «Convertir a PDF» o «Descargar PDF» y «Ver en Word».
+// La cara que no se ve queda inerte: no recibe el foco ni la lee el lector de pantalla
 function fileItem(file) {
     const icon = el('img', 'file-logo');
     icon.src = 'assets/images/wordlogo.png';
@@ -52,19 +110,56 @@ function fileItem(file) {
     open.type = 'button';
     open.title = 'Ver sin descargar';
     open.addEventListener('click', () => openViewer(file));
-    const download = el('button', 'file-download');
-    download.type = 'button';
-    download.title = 'Descargar';
-    download.setAttribute('aria-label', `Descargar ${file.nombre}`);
-    download.innerHTML = DOWNLOAD_ICON;
+    const download = iconButton('file-action file-download', 'Descargar', `Descargar ${file.nombre}`, DOWNLOAD_ICON);
     download.addEventListener('click', () => {
         saveBlob(file.blob, file.nombre);
         dropArrow(download);
     });
     download.addEventListener('pointerenter', () => nudgeArrow(download));
-    const size = el('span', 'file-size', formatSize(file.blob.size));
-    const item = el('li');
-    item.append(icon, open, size, download);
+    const toPdf = iconButton('file-action file-to-pdf', 'Ver en PDF', `Ver ${file.nombre} en PDF`, '<i class="bi bi-filetype-pdf" aria-hidden="true"></i>');
+    const frontActions = el('div', 'file-actions');
+    frontActions.append(toPdf, download);
+    const front = el('div', 'file-face file-front');
+    front.append(icon, open, el('span', 'file-size', formatSize(file.blob.size)), frontActions);
+
+    const logo = el('span', 'file-logo-wrap');
+    logo.innerHTML = PDF_LOGO;
+    const main = el('button', 'pdf-main');
+    main.type = 'button';
+    const toWord = iconButton('file-action file-to-word', 'Ver en Word', `Volver a ${file.nombre}`, '<i class="bi bi-file-earmark-word" aria-hidden="true"></i>');
+    const backActions = el('div', 'file-actions');
+    backActions.append(main, toWord);
+    const back = el('div', 'file-face file-back');
+    back.append(logo, el('span', 'file-title', pdfName(file)), el('span', 'file-size'), backActions);
+    renderPdfFace(back, file);
+
+    const flip = el('div', 'file-flip');
+    flip.append(front, back);
+    const item = el('li', 'file-item');
+    item.append(flip);
+
+    const showPdf = isPdf => {
+        item.classList.toggle('is-pdf', isPdf);
+        front.inert = isPdf;
+        back.inert = !isPdf;
+    };
+    showPdf(false);
+    toPdf.addEventListener('click', () => jumpSwap(item, () => {
+        showPdf(true);
+        main.focus({ preventScroll: true });
+    }));
+    toWord.addEventListener('click', () => jumpSwap(item, () => {
+        showPdf(false);
+        toPdf.focus({ preventScroll: true });
+    }));
+    // Ya convertido, descarga sin volver a enviarlo; si no, primero se confirma el envío
+    main.addEventListener('click', () => {
+        if (file.pdf) {
+            saveBlob(file.pdf.blob, file.pdf.nombre);
+            return;
+        }
+        askPdf(() => convertOne(file, back), main, '¿Enviar este documento para crear el PDF?');
+    });
     return item;
 }
 
@@ -105,8 +200,17 @@ export function renderResult() {
 }
 
 // Antes de cada envío a ConvertAPI se pide confirmación. Sin ella no sale ninguna petición.
-function askPdf() {
+// La misma ventana sirve para todos los documentos (ZIP en PDF) o para uno solo (su cara PDF):
+// action es lo que se hace al confirmar y returnTo, el botón que recupera el foco al cerrar
+const PDF_TITLE_ALL = '¿Enviar tus documentos para crear los PDF?';
+let pdfAction = null;
+let pdfReturnTo = null;
+
+function askPdf(action, returnTo, title = PDF_TITLE_ALL) {
     if (state.busy) return;
+    pdfAction = action;
+    pdfReturnTo = returnTo;
+    $('pdfTitle').textContent = title;
     bootstrap.Modal.getOrCreateInstance($('pdfModal')).show();
 }
 
@@ -123,7 +227,7 @@ function downloadAll(type) {
 }
 
 // «ZIP en Word» y «ZIP en PDF» descargan todo. Después de la primera descarga quedan en segundo plano
-// y el botón principal pasa a «Crear otro lote»
+// y el botón principal pasa a «Empezar de nuevo»
 export function guideDownload() {
     const guide = { tone: 'success', icon: 'notice-success guide-icon-mask', menu: 'download' };
     if (state.result.downloaded) {
@@ -131,7 +235,8 @@ export function guideDownload() {
         return {
             ...guide, tone: 'downloaded', big: true, title: 'La descarga empezó',
             text: 'Búscala en tu carpeta de Descargas. Además, puedes volver a descargarla mientras no cierres esta página.',
-            action: 'Crear otro lote', run: askReset
+            // «Empezar de nuevo» (barra de abajo) pasa a ser el botón principal
+            resetMain: true
         };
     }
     return { ...guide, title: 'Listos para descargar', big: true };
@@ -144,10 +249,17 @@ export function resetDownloads() {
 
 export function initDownload() {
     $('downloadDocx').addEventListener('click', () => downloadAll('docx'));
-    $('downloadPdf').addEventListener('click', askPdf);
-    $('confirmPdf').addEventListener('click', () => downloadAll('pdf'));
-    // Al cerrar la confirmación, el foco vuelve al botón del PDF
-    $('pdfModal').addEventListener('hidden.bs.modal', () => $('downloadPdf').focus({ preventScroll: true }));
+    $('downloadPdf').addEventListener('click', () => askPdf(() => downloadAll('pdf'), $('downloadPdf')));
+    $('confirmPdf').addEventListener('click', () => {
+        const action = pdfAction;
+        pdfAction = null;
+        action?.();
+    });
+    // Al cerrar la confirmación, el foco vuelve al botón que la abrió
+    $('pdfModal').addEventListener('hidden.bs.modal', () => {
+        pdfAction = null;
+        if (pdfReturnTo?.isConnected) pdfReturnTo.focus({ preventScroll: true });
+    });
     $('fileFilter').addEventListener('input', renderFileList);
     initViewer();
     // Al cambiar entre lista y tarjetas, el ícono del botón brinca y los documentos entran escalonados
