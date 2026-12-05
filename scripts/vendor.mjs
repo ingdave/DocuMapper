@@ -1,7 +1,8 @@
 // Copia a public/vendor/ todo lo que la página usa de terceros, para servirlo desde el propio dominio.
 // Así ningún CDN ni Google Fonts recibe la IP de quien abre la página.
 // - Módulos ES que procesan los archivos: xlsx, pizzip y docxtemplater.
-// - Estilos, scripts y fuentes: Bootstrap, Bootstrap Icons, JSZip y docx-preview (vista previa)
+// - Estilos, scripts y fuentes: Bootstrap, Bootstrap Icons, JSZip y docx-preview (vista previa),
+//   GSAP con MorphSVGPlugin (animaciones de los íconos)
 //   y las fuentes Bricolage Grotesque, Hanken Grotesk, Spline Sans Mono y Google Sans.
 // Ejecutar con `pnpm run vendor` después de actualizar cualquiera de esos paquetes.
 import fs from 'fs';
@@ -81,6 +82,9 @@ copiar('bootstrap-icons', 'font/fonts/bootstrap-icons.woff2', 'bootstrap-icons/f
 copiar('bootstrap-icons', 'font/fonts/bootstrap-icons.woff', 'bootstrap-icons/fonts/bootstrap-icons.woff');
 copiar('jszip', 'dist/jszip.min.js', 'preview/jszip.min.js', sinMapa);
 copiar('docx-preview', 'dist/docx-preview.min.js', 'preview/docx-preview.min.js', sinMapa);
+// GSAP y MorphSVGPlugin: scripts clásicos que crean window.gsap y registran el plugin solos
+copiar('gsap', 'dist/gsap.min.js', 'gsap/gsap.min.js', sinMapa);
+copiar('gsap', 'dist/MorphSVGPlugin.min.js', 'gsap/MorphSVGPlugin.min.js', sinMapa);
 
 // Fuentes: solo el alfabeto latino básico (incluye tildes, ñ, ¿ y ¡), con los mismos nombres que usa tokens.css
 const LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
@@ -112,8 +116,9 @@ const LICENCIAS = {
   xlsx: 'LICENSE', pizzip: 'LICENSE.markdown', docxtemplater: 'LICENSE.md',
   bootstrap: 'LICENSE', 'bootstrap-icons': 'LICENSE', jszip: 'LICENSE.markdown', 'docx-preview': 'LICENSE',
   '@fontsource-variable/bricolage-grotesque': 'LICENSE', '@fontsource/hanken-grotesk': 'LICENSE', '@fontsource/spline-sans-mono': 'LICENSE',
-  '@fontsource-variable/google-sans': 'LICENSE'
+  '@fontsource-variable/google-sans': 'LICENSE', gsap: 'README.md'
 };
+// GSAP no trae archivo LICENSE: su README enlaza la licencia estándar sin costo (https://gsap.com/standard-license)
 for (const [paquete, archivo] of Object.entries(LICENCIAS)) {
   copiar(paquete, archivo, `licencias/${paquete.replace('/', '__')}.txt`);
 }
