@@ -456,6 +456,26 @@
         </div>
     </div>
 
+    <!-- Confirmación antes de cada envío a ConvertAPI para crear los PDF -->
+    <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfTitle" aria-describedby="pdfText" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h2 id="pdfTitle">¿Enviar tus documentos para crear los PDF?</h2>
+                    <div id="pdfText">
+                        <p>Para convertirlos, cada documento se envía a ConvertAPI, un servicio externo fuera de Colombia. Viaja sin su nombre real y, según ConvertAPI, lo convierte en memoria sin guardarlo. Nuestro servidor no conserva copias.</p>
+                        <p>Si prefieres que no salgan de tu equipo, descárgalos en Word.</p>
+                    </div>
+                    <p class="hint"><a href="https://www.convertapi.com/static/docs/compliance/CONVERTAPI_PRIVACY_POLICY_AND_DATA_PROCESSING_TERMS.pdf" target="_blank" rel="noopener noreferrer">Política de privacidad de ConvertAPI</a> (en inglés)</p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-main" id="confirmPdf" data-bs-dismiss="modal">Enviar y convertir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="toast-container position-fixed top-0 end-0 p-3">
         <div id="liveToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
             <div class="toast-body notice notice-info" id="toastMessage"></div>

@@ -19,7 +19,6 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "convertapi": "^1.15.0",
     "docxtemplater": "^3.30.6",
     "dotenv": "^17.3.1",
     "express": "^4.18.2",

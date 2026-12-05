@@ -50,12 +50,15 @@ export function renderResult() {
     $('resultWarning').textContent = messages.join(' ');
 }
 
+// Antes de cada envío a ConvertAPI se pide confirmación. Sin ella no sale ninguna petición.
+function askPdf() {
+    if (state.busy) return;
+    bootstrap.Modal.getOrCreateInstance($('pdfModal')).show();
+}
+
 function downloadAll(type) {
     const isPdf = type === 'pdf';
     const { result } = state;
-    if (isPdf && !confirm('Para crear los PDF, tus documentos se envían a ConvertAPI, un servicio externo fuera de Colombia. Viajan sin sus nombres y no se guardan en nuestro servidor. ¿Quieres continuar?')) {
-        return;
-    }
     const title = isPdf ? 'Convirtiendo tus documentos a PDF' : 'Preparando el ZIP con tus documentos';
 
     return runTask(title, async () => {
@@ -89,6 +92,9 @@ export function resetDownloads() {
 
 export function initDownload() {
     $('downloadDocx').addEventListener('click', () => downloadAll('docx'));
-    $('downloadPdf').addEventListener('click', () => downloadAll('pdf'));
+    $('downloadPdf').addEventListener('click', askPdf);
+    $('confirmPdf').addEventListener('click', () => downloadAll('pdf'));
+    // Al cerrar la confirmación, el foco vuelve al botón del PDF
+    $('pdfModal').addEventListener('hidden.bs.modal', () => $('downloadPdf').focus({ preventScroll: true }));
     $('fileFilter').addEventListener('input', renderFileList);
 }
