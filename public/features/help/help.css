@@ -6,12 +6,12 @@
 }
 
 .guide-panel h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-3xl);
 }
 
 .guide-panel h3 {
     margin: 2rem 0 .25rem;
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
 }
 
 .guide-step {
