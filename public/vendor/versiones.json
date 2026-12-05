@@ -1,0 +1,13 @@
+{
+  "xlsx": "0.20.3",
+  "pizzip": "3.2.0",
+  "docxtemplater": "3.68.3",
+  "bootstrap": "5.3.0",
+  "bootstrap-icons": "1.13.1",
+  "jszip": "3.10.1",
+  "docx-preview": "0.4.1",
+  "@fontsource-variable/bricolage-grotesque": "5.3.0",
+  "@fontsource/hanken-grotesk": "5.3.0",
+  "@fontsource/spline-sans-mono": "5.3.0",
+  "@fontsource-variable/google-sans": "5.3.2"
+}

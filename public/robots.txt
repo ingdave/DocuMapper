@@ -1,0 +1,7 @@
+# DocuMapper. Ver docs/seo.md
+User-agent: *
+Allow: /
+# La API no tiene páginas: solo convierte a PDF cuando el usuario lo pide
+Disallow: /api/
+
+Sitemap: https://documapper.onrender.com/sitemap.xml

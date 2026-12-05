@@ -1,0 +1,64 @@
+/* ===== Botón de tema =====
+   Flota en una esquina. Se arrastra a otra o se mueve con las flechas (theme.js).
+   La esquina va en <html data-toggle-corner>, así se ubica antes de pintar la página. */
+.theme-toggle {
+    --inset: 1rem;
+    position: fixed;
+    z-index: 1030;
+    top: calc(var(--inset) + env(safe-area-inset-top, 0px));
+    right: calc(var(--inset) + env(safe-area-inset-right, 0px));
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: 0 6px 18px var(--shadow);
+    cursor: grab;
+    /* En pantallas táctiles, arrastrar el botón no desplaza la página */
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+[data-toggle-corner$="left"] .theme-toggle {
+    right: auto;
+    left: calc(var(--inset) + env(safe-area-inset-left, 0px));
+}
+
+[data-toggle-corner^="bottom"] .theme-toggle {
+    top: auto;
+    bottom: calc(var(--inset) + env(safe-area-inset-bottom, 0px));
+}
+
+.theme-toggle:hover {
+    border-color: var(--line-strong);
+}
+
+.theme-toggle.dragging {
+    cursor: grabbing;
+    box-shadow: 0 14px 32px var(--shadow);
+}
+
+/* Luna en modo claro (lleva al oscuro) y sol en modo oscuro (lleva al claro) */
+.theme-toggle svg {
+    grid-area: 1 / 1;
+    width: 1.25rem;
+    height: 1.25rem;
+    transition: transform .35s var(--ease), opacity .2s;
+}
+
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(.5);
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+    opacity: 1;
+    transform: none;
+}

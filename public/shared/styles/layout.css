@@ -1,0 +1,452 @@
+/* ===== Estructura ===== */
+.app {
+    /* Compartidos por el título del paso y el logo, para que queden a la misma altura */
+    --title-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+    --head-top: 1.5rem;
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    /* Margen y borde de .workspace + espacio sobre el título */
+    padding: calc(.75rem + 1px + var(--head-top)) 1rem 1rem;
+    overflow-y: auto;
+}
+
+/* Misma altura que la línea del título: el logo queda centrado con él */
+.brand {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: .75rem;
+    height: calc(var(--title-size) * 1.2);
+    padding: 0 .5rem;
+}
+
+.brand-name {
+    color: var(--brand);
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.workspace {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-width: 0;
+    margin: .75rem .75rem .75rem 0;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.stage-head {
+    padding: var(--head-top) var(--gutter) 1.25rem;
+}
+
+.stage-head h1 {
+    font-size: var(--title-size);
+    line-height: 1.2;
+    letter-spacing: -.02em;
+}
+
+.stage-lead {
+    max-width: 65ch;
+    margin-top: .25rem;
+    color: var(--ink-soft);
+}
+
+/* La barra de desplazamiento ocupa parte del margen derecho (--scrollbar lo mide screen.js):
+   así el contenido termina en el mismo borde que los botones de abajo */
+.stage {
+    padding: .25rem max(0px, var(--gutter) - var(--scrollbar, 0px)) 2rem var(--gutter);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--line-strong) transparent;
+}
+
+.stage > section {
+    animation: enter .25s var(--ease);
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.split-work {
+    align-items: start;
+}
+
+.block-title {
+    margin: 1.5rem 0 .75rem;
+}
+
+.hint {
+    margin-top: .5rem;
+    color: var(--ink-soft);
+    font-size: .875rem;
+    max-width: 65ch;
+}
+
+/* ===== Pasos: la línea pasa de verde Excel a azul Word ===== */
+.steps li {
+    position: relative;
+}
+
+.steps li + li::before {
+    content: "";
+    position: absolute;
+    top: -.875rem;
+    left: 1.5rem;
+    width: 2px;
+    height: 1.75rem;
+    background: var(--line-strong);
+    opacity: .5;
+}
+
+.steps li.reached::before {
+    background: linear-gradient(var(--excel), var(--word));
+    opacity: 1;
+}
+
+.step-link {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    min-height: 4rem;
+    padding: .5rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--ink);
+    text-align: left;
+    transition: background-color .2s;
+}
+
+.step-link:hover {
+    background: var(--hover);
+}
+
+.step-link[aria-current] {
+    background: var(--panel);
+}
+
+.step-mark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border: 2px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--canvas);
+    font-size: .9375rem;
+    font-weight: 700;
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.step-link.done .step-mark {
+    border-color: var(--excel);
+    background: var(--excel);
+    color: var(--on-accent);
+}
+
+.step-link[aria-current] .step-mark {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-accent);
+}
+
+.step-link[aria-disabled="true"] .step-mark {
+    border-style: dashed;
+    color: var(--ink-soft);
+}
+
+.step-text {
+    min-width: 0;
+}
+
+.step-name,
+.step-meta {
+    display: block;
+    line-height: 1.3;
+}
+
+.step-name {
+    font-weight: 600;
+}
+
+.step-link[aria-disabled="true"] .step-name {
+    color: var(--ink-soft);
+}
+
+.step-meta {
+    color: var(--ink-soft);
+    font-size: .8125rem;
+}
+
+.sidebar-foot {
+    margin-top: auto;
+}
+
+.side-action {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .5rem .875rem;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+    color: var(--ink);
+    font-weight: 500;
+    text-align: left;
+}
+
+.side-action:hover:not(:disabled) {
+    background: var(--hover);
+}
+
+.side-action:disabled {
+    color: var(--ink-soft);
+    opacity: .6;
+}
+
+/* ===== Créditos ===== */
+.credit {
+    margin-top: .75rem;
+    padding: .875rem .875rem 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: .75rem;
+    text-align: left;
+}
+
+.credit p a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.credit p a:hover {
+    text-decoration: underline;
+}
+
+.credit-stage {
+    display: none;
+}
+
+.sharebuttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    margin-top: .75rem;
+}
+
+.sharebuttons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .375rem;
+    min-height: 2.75rem;
+    border-radius: var(--radius-s);
+    background: var(--panel);
+    color: var(--ink);
+    font-size: .8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .2s, color .2s, transform .2s, box-shadow .2s;
+}
+
+.sharebuttons a:hover {
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgb(0 0 0 / .15);
+}
+
+.sharebuttons .btn-github:hover {
+    background: #24292e;
+}
+
+.sharebuttons .btn-linkedin:hover {
+    background: #0a66c2;
+}
+
+/* ===== Pantallas medianas ===== */
+
+@media (max-width: 1100px) {
+    .app {
+        grid-template-columns: 14rem minmax(0, 1fr);
+    }
+
+    .split-work {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-height: 700px) and (min-width: 861px) {
+    .app {
+        --head-top: 1rem;
+    }
+
+    .sidebar {
+        gap: 1rem;
+    }
+
+    .step-link {
+        min-height: 3.5rem;
+    }
+
+    .stage-head {
+        padding-bottom: 1rem;
+    }
+}
+
+/* ===== Celular y tableta vertical ===== */
+
+@media (max-width: 860px) {
+    .app {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: .5rem;
+        padding: .5rem .75rem;
+        overflow: visible;
+    }
+
+    .brand {
+        height: auto;
+        padding: 0;
+    }
+
+    .brand img {
+        width: 40px;
+        height: auto;
+    }
+
+    .credit-side,
+    .side-action span {
+        display: none;
+    }
+
+    .sidebar nav {
+        grid-row: 2;
+        grid-column: 1 / -1;
+    }
+
+    .sidebar-foot {
+        display: flex;
+        margin: 0;
+    }
+
+    .side-action {
+        justify-content: center;
+        width: 2.75rem;
+        padding: 0;
+        font-size: 1.25rem;
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .steps li + li::before {
+        top: 1.1875rem;
+        left: calc(-50% + 1.125rem);
+        width: calc(100% - 2.25rem);
+        height: 2px;
+    }
+
+    .steps li.reached::before {
+        background: linear-gradient(90deg, var(--excel), var(--word));
+    }
+
+    .step-link {
+        flex-direction: column;
+        gap: .125rem;
+        min-height: 3.5rem;
+        padding: .25rem 0;
+        text-align: center;
+    }
+
+    .step-link[aria-current] {
+        background: none;
+    }
+
+    .step-link[aria-current] .step-name {
+        color: var(--brand);
+        font-weight: 700;
+    }
+
+    .step-mark {
+        width: 1.875rem;
+        height: 1.875rem;
+        font-size: .8125rem;
+    }
+
+    .step-name {
+        font-size: .75rem;
+    }
+
+    .step-meta {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .workspace {
+        margin: 0;
+        border-width: 1px 0 0;
+        border-radius: 18px 18px 0 0;
+    }
+
+    .stage-head {
+        padding-block: 1rem .75rem;
+    }
+
+    .split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .credit-stage {
+        display: block;
+        margin-top: 2.5rem;
+        padding-inline: 0;
+    }
+
+    .credit-stage .sharebuttons {
+        max-width: 20rem;
+    }
+
+    .credit-stage .sharebuttons a {
+        border: 1px solid var(--line-strong);
+    }
+}

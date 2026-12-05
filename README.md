@@ -50,7 +50,7 @@ Tienes un Excel con 50 vendedores y quieres generar 50 certificados de venta (un
 - **navegador web moderno** (Chrome, Firefox, Edge)
 
 ### Archivos necesarios:
-- Archivo Excel (.xlsx)
+- Hoja de cálculo: Excel (.xlsx, .xlsm, .xlsb, .xls), LibreOffice (.ods), Numbers (.numbers), CSV o TSV
 - Plantilla Word (.docx)
 ---
 
@@ -75,7 +75,7 @@ La app solo cambia de paso cuando tú lo decides o cuando termina de generar los
 Cargas el archivo Excel que contiene los datos que se van a usar en los documentos.
 
 ### Requisitos del Excel:
-**Formato**: .xlsx (si tienes un .xls, ábrelo en Excel y guárdalo como .xlsx)
+**Formato**: .xlsx, .xlsm, .xlsb, .xls, .ods, .numbers, .csv o .tsv. Se lee la primera hoja.
 **Estructura**:
 - Primera fila = nombres de columnas, sin repetir
 - Filas siguientes = datos
@@ -295,9 +295,19 @@ Los archivos se descargan a tu carpeta estándar de descargas:
 - macOS: `/Users/[TuUsuario]/Downloads/`
 - Linux: `~/Downloads/`
 
-### Limpieza automática:
+### Tus archivos no salen de tu equipo:
 
-Los archivos se borran del servidor después de **15 minutos**, aunque ya los hayas descargado. La app muestra la hora límite. Si se acaba el tiempo, haz clic en **Volver a generar**.
+docuMapper lee tu hoja de cálculo y tu plantilla, genera los documentos y arma el ZIP **en tu navegador**. Para los documentos de Word no se envía ningún archivo al servidor, y nada queda guardado cuando cierras la página.
+
+La única excepción es el PDF: para crearlo, cada documento se envía a ConvertAPI, un servicio externo fuera de Colombia, sin su nombre real. Antes de cada envío, la app te pide confirmación. ConvertAPI lo convierte sin guardarlo, según su documentación, y nuestro servidor no conserva copias.
+
+Antes de cargar tu primer archivo, la app te muestra el **aviso de privacidad** y te pide aceptarlo con una casilla. Tu aceptación se guarda solo en tu navegador, y puedes leer el aviso o retirarla desde el enlace del paso 1.
+
+Si en el aviso marcas la casilla opcional **Guardar mi avance**, tu navegador recuerda la hoja de cálculo, la plantilla, las conexiones y los nombres hasta por 8 horas: si recargas o cierras la página, retomas donde ibas. Los documentos generados no se guardan; se vuelven a generar en segundos. El avance se borra con **Empezar de nuevo** o al desmarcar la casilla. La [política de tratamiento de datos](https://documapper.onrender.com/privacidad.html) completa está en la barra lateral, en los créditos (en celular) y en la guía de uso, y se abre en otra pestaña para no perder tu trabajo.
+
+La página tampoco descarga nada de otros sitios: estilos, íconos, fuentes y librerías se sirven desde DocuMapper, así que ningún proveedor externo recibe tu IP solo por abrirla.
+
+Cada archivo puede pesar hasta **25 MB**.
 
 ---
 
@@ -349,11 +359,12 @@ Los archivos se borran del servidor después de **15 minutos**, aunque ya los ha
 
 **Causas:**
 - El archivo no es Excel válido
-- Formato no soportado (.csv, .xls antiguo)
+- Formato no soportado (por ejemplo, un PDF o una imagen)
+- El archivo está protegido con contraseña o dañado
 
 **Solución:**
-1. Abre el archivo en Excel
-2. Guarda como "Excel Workbook (.xlsx)"
+1. Abre el archivo en Excel o LibreOffice y quítale la contraseña si tiene
+2. Guárdalo como .xlsx, .ods o .csv
 3. Intenta cargar de nuevo
 
 ---
@@ -448,12 +459,11 @@ selecciona exactamente "Nombre Completo" en el mapeo
 ### Problema: "Error al generar documentos"
 
 **Causas:**
-- Falta espacio en disco
-- Error de conexión con el servidor
+- Poca memoria disponible en el equipo o el celular
 - Archivo Word corrupto
 
 **Solución:**
-1. Reinicia el servidor (Ctrl+C en terminal, luego `pnpm start`)
+1. Cierra otras pestañas y vuelve a generar
 2. Intenta con números menores de documentos
 3. Verifica que la plantilla Word se abre correctamente
 
@@ -462,13 +472,12 @@ selecciona exactamente "Nombre Completo" en el mapeo
 ### Problema: Los PDFs no se descargan
 
 **Causas:**
-- API de ConvertAPI no está configurada
-- Los DOCX fueron eliminados antes de convertir
+- API de ConvertAPI no está configurada en el servidor (`CONVERT_API_SECRET`)
+- No hay conexión a internet
 
 **Solución:**
-1. Genera nuevamente los DOCX
-2. Descarga los PDF inmediatamente después
-3. Los archivos se borran después de 15 minutos
+1. Revisa tu conexión y vuelve a intentarlo
+2. Si sigue fallando, descarga los documentos en Word
 
 ---
 
@@ -543,7 +552,7 @@ selecciona exactamente "Nombre Completo" en el mapeo
 
 **Para generar rápidamente:**
 1. Mantén Excel con datos limpios
-2. Evita archivos muy grandes (>10MB)
+2. Cada archivo puede pesar hasta 25 MB
 3. Genera en lotes pequeños (50-100) si es posible
 4. Ten suficiente espacio en disco
 

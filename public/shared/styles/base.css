@@ -1,0 +1,98 @@
+/* Base: elementos HTML, foco y accesibilidad */
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background: var(--canvas);
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+h1,
+h2,
+h3 {
+    margin: 0;
+    padding: 0;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 1.125rem;
+}
+
+code {
+    color: var(--word-deep);
+    font-family: var(--mono);
+    font-size: .9em;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid var(--word);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+#stageTitle:focus {
+    outline: none;
+}
+
+.skip-link {
+    position: fixed;
+    top: -6rem;
+    left: 1rem;
+    z-index: 50;
+    padding: .75rem 1rem;
+    border-radius: var(--radius-s);
+    background: var(--ink);
+    color: var(--panel);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Valor vacío: tabla del paso 1 y vista previa del paso 3 */
+
+.empty-value {
+    color: var(--warn);
+    font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

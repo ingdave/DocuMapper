@@ -1,0 +1,117 @@
+/* DocuMapper
+   Verde = datos de Excel. Azul = plantilla de Word y acción principal.
+   Ámbar = requiere atención. Rojo = error.
+   Modo oscuro: theme.js pone data-theme="dark" en <html> y aquí solo cambian los colores. */
+
+:root {
+    --excel: #107c41;
+    --excel-deep: #185c37;
+    --excel-soft: #e3f3ea;
+    --word: #1550b5;
+    --word-deep: #0b3688;
+    --word-soft: #e6eefb;
+    --ink: #13251e;
+    --ink-soft: #4a5c55;
+    --line: #cfdbd6;
+    --line-strong: #7c8f87;
+    --canvas: #e7eeeb;
+    --panel: #ffffff;
+    --panel-soft: #f5f8f7;
+    --warn: #7a4a00;
+    --warn-soft: #fff2d6;
+    --error: #a3221b;
+    --error-soft: #fdebe9;
+
+    /* Azul de marca: nombre DocuMapper, paso actual y botón principal */
+    --brand: #062f82;
+    --brand-deep: #04215e;
+
+    /* Texto sobre un relleno de color (botón principal, encabezados verdes) */
+    --on-accent: #ffffff;
+    --hover: rgb(255 255 255 / .6);
+    --shadow: rgb(19 37 30 / .18);
+    /* Líneas de fondo de las zonas de carga: hoja de cálculo y documento */
+    --grid-excel: #e6efea;
+    --grid-word: #e4ebf6;
+
+    /* Avisos: fondo, texto e ícono de cada tipo */
+    --success-bg: #e9f5e4;
+    --success-text: #005524;
+    --success-icon: #005524;
+    --warn-bg: #fff6dc;
+    /* Más oscuro que el ícono para que el texto se lea bien */
+    --warn-text: #8a6a00;
+    --warn-icon: #b48a00;
+    --error-bg: #ffe9e9;
+    --error-text: #d90000;
+    --error-icon: #d90000;
+    --info-bg: #e6effa;
+    --info-text: #001631;
+    --info-icon: #001631;
+
+    /* Resaltado de las etiquetas en la vista previa (azul claro de Word) */
+    --mark: #e6eefb;
+    --mark-invalid: rgb(255 176 0 / .38);
+    --mark-invalid-line: #b86e00;
+
+    --display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    --body: "Hanken Grotesk", "Segoe UI", sans-serif;
+    --mono: "Spline Sans Mono", Consolas, monospace;
+
+    --radius: 12px;
+    --radius-s: 8px;
+    --gutter: clamp(1rem, 3vw, 2.5rem);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+
+    --bs-body-font-family: var(--body);
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--panel);
+    --bs-border-color: var(--line);
+}
+
+/* Modo oscuro: los rellenos de color se aclaran y el texto sobre ellos pasa a oscuro.
+   La vista previa de la plantilla sigue en papel blanco, por eso --mark no cambia. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --excel: #45b980;
+    --excel-deep: #8fdcb2;
+    --excel-soft: #143022;
+    --word: #7aa7ff;
+    --word-deep: #a9c6ff;
+    --word-soft: #172645;
+    --ink: #e3ebe7;
+    --ink-soft: #9fb0a9;
+    --line: #2c3934;
+    --line-strong: #5d6f68;
+    --canvas: #0f1513;
+    --panel: #171f1c;
+    --panel-soft: #1d2723;
+    --warn: #f0b955;
+    --warn-soft: #362a10;
+    --error: #ff8a80;
+    --error-soft: #3b1714;
+
+    /* El azul de marca es casi negro sobre fondo oscuro: aquí se aclara */
+    --brand: #8fb3ff;
+    --brand-deep: #b5ceff;
+
+    --on-accent: #0d1512;
+    --hover: rgb(255 255 255 / .06);
+    --shadow: rgb(0 0 0 / .5);
+    --grid-excel: #1f2a25;
+    --grid-word: #1d2637;
+
+    --success-bg: #12301e;
+    --success-text: #84dca5;
+    --success-icon: #84dca5;
+    --warn-bg: #33290c;
+    --warn-text: #f2c94c;
+    --warn-icon: #f2c94c;
+    --error-bg: #3d1515;
+    --error-text: #ff9a9a;
+    --error-icon: #ff9a9a;
+    --info-bg: #15233a;
+    --info-text: #d3e2ff;
+    --info-icon: #9cc0ff;
+}

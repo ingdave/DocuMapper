@@ -1,0 +1,65 @@
+/* ===== Botones ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: .5rem 1.125rem;
+    border-radius: var(--radius-s);
+    font-weight: 600;
+}
+
+.btn-main {
+    --bs-btn-color: var(--on-accent);
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-color: var(--on-accent);
+    --bs-btn-hover-bg: var(--brand-deep);
+    --bs-btn-hover-border-color: var(--brand-deep);
+    --bs-btn-active-color: var(--on-accent);
+    --bs-btn-active-bg: var(--brand-deep);
+    --bs-btn-active-border-color: var(--brand-deep);
+    --bs-btn-disabled-color: var(--on-accent);
+    --bs-btn-disabled-bg: var(--brand);
+    --bs-btn-disabled-border-color: var(--brand);
+}
+
+.btn-quiet {
+    --bs-btn-color: var(--ink);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--line-strong);
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-hover-bg: var(--panel-soft);
+    --bs-btn-hover-border-color: var(--ink);
+    --bs-btn-active-color: var(--ink);
+    --bs-btn-active-bg: var(--canvas);
+    --bs-btn-active-border-color: var(--ink);
+}
+
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+    outline: 3px solid var(--word);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    background: var(--panel);
+    color: var(--ink);
+}
+
+.icon-btn:hover:not(:disabled) {
+    border-color: var(--ink);
+}
+
+.icon-btn:disabled {
+    opacity: .45;
+}

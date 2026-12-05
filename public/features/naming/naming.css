@@ -1,0 +1,23 @@
+/* ===== Paso 4: nombres ===== */
+.name-form {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 34rem;
+}
+
+.name-list {
+    margin: .75rem 0 0;
+}
+
+.name-list li {
+    padding: .625rem 0;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+}
+
+.name-list .more {
+    color: var(--ink-soft);
+    font-family: var(--body);
+}

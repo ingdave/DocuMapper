@@ -4,25 +4,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Generador automático de documentos Word desde datos de Excel. Mapea placeholders y genera documentos en lote. Descarga en ZIP (DOCX).">
-    <meta name="keywords" content="generador documentos, Excel a Word, automatización documentos, mapeo word excel, descarga ZIP documentos">
+    <!-- SEO: ver docs/seo.md. El dominio publicado es https://documapper.onrender.com/ -->
+    <title>DocuMapper: genera documentos Word y PDF desde Excel</title>
+    <meta name="description" content="Genera cientos de documentos Word o PDF desde tu Excel con una plantilla. Gratis, sin registro y tus archivos se procesan en tu navegador.">
+    <meta name="robots" content="index, follow">
     <meta name="author" content="DocuMapper">
     <meta name="theme-color" content="#e7eeeb">
+    <link rel="canonical" href="https://documapper.onrender.com/">
 
+    <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, Facebook, X) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Mapeo de Datos Excel a Word automático">
-    <meta property="og:description" content="Mapea datos de Excel y genera documentos Word automáticamente. Descarga en ZIP.">
-    <meta property="og:url" content="https://doc-generator.onrender.com">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="DocuMapper">
+    <meta property="og:title" content="DocuMapper: genera documentos Word y PDF desde Excel">
+    <meta property="og:description" content="Une tu Excel con una plantilla de Word y descarga un documento por cada fila. Gratis y sin registro.">
+    <meta property="og:url" content="https://documapper.onrender.com/">
+    <meta property="og:image" content="https://documapper.onrender.com/assets/images/LOGO.png">
+    <meta property="og:image:width" content="1310">
+    <meta property="og:image:height" content="991">
+    <meta property="og:image:alt" content="Logo de DocuMapper">
+    <meta name="twitter:card" content="summary">
 
-    <!-- Structured Data-->
+    <!-- Datos estructurados para Google (schema.org). No se ejecutan: la CSP los permite por su hash -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Generador de Documentos",
-        "description": "Mapea datos de Excel y genera documentos Word automáticamente",
-        "url": "https://doc-generator.onrender.com",
+        "name": "DocuMapper",
+        "url": "https://documapper.onrender.com/",
+        "description": "Genera documentos Word o PDF en lote desde una hoja de cálculo y una plantilla de Word. Los archivos se procesan en el navegador.",
+        "image": "https://documapper.onrender.com/assets/images/LOGO.png",
+        "inLanguage": "es",
         "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cualquiera con un navegador web moderno",
+        "browserRequirements": "Requiere JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+            "Lee Excel, LibreOffice, Numbers, CSV y TSV",
+            "Reemplaza las etiquetas de una plantilla de Word con los datos de cada fila",
+            "Conserva los formatos de moneda, porcentaje y miles",
+            "Descarga los documentos en un ZIP, en Word o en PDF"
+        ],
         "offers": {
             "@type": "Offer",
             "price": "0",
@@ -30,31 +52,56 @@
         }
     }
     </script>
-
-    <title>DocuMapper App</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="canonical" href="https://documapper.onrender.com">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap">
-    <link rel="stylesheet" href="styles.css">
+    <!-- Bootstrap, sus íconos y las fuentes se sirven desde este sitio (public/vendor, generado con pnpm run vendor),
+         para que ningún CDN ni Google Fonts reciba la IP de quien abre la página -->
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="vendor/fonts/fonts.css">
+    <!-- Estilos: primero los comunes (shared/styles) y después los de cada feature.
+         El orden importa: a igual especificidad, gana la regla que se carga después. -->
+    <link rel="stylesheet" href="shared/styles/tokens.css">
+    <link rel="stylesheet" href="shared/styles/base.css">
+    <link rel="stylesheet" href="shared/styles/layout.css">
+    <link rel="stylesheet" href="shared/styles/buttons.css">
+    <link rel="stylesheet" href="shared/styles/forms.css">
+    <link rel="stylesheet" href="shared/styles/notices.css">
+    <link rel="stylesheet" href="shared/styles/upload.css">
+    <link rel="stylesheet" href="shared/styles/side-panel.css">
+    <link rel="stylesheet" href="shared/styles/guide-bar.css">
+    <link rel="stylesheet" href="shared/styles/overlays.css">
+    <link rel="stylesheet" href="features/data/data.css">
+    <link rel="stylesheet" href="features/template/template.css">
+    <link rel="stylesheet" href="features/mapping/mapping.css">
+    <link rel="stylesheet" href="features/naming/naming.css">
+    <link rel="stylesheet" href="features/download/download.css">
+    <link rel="stylesheet" href="features/help/help.css">
+    <link rel="stylesheet" href="features/theme/theme.css">
+    <link rel="stylesheet" href="features/privacy/privacy.css">
+    <!-- Aplica el tema claro u oscuro antes de pintar la página -->
+    <script src="features/theme/theme.js"></script>
     <link rel="icon" type="image/png" href="assets/images/LOGO.png" />
 </head>
 
 <body>
     <a class="skip-link" href="#stageTitle">Ir al paso actual</a>
 
+    <!-- Modo claro u oscuro: se arrastra a cualquier esquina (features/theme/theme.js) -->
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+    </button>
+
     <div class="app">
         <!-- Panel lateral: avance del lote -->
         <aside class="sidebar">
             <div class="brand">
-                <img src="assets/images/LOGO.png" alt="" width="48" height="37">
-                <div>
-                    <p class="brand-name">DocuMapper</p>
-                    <p class="brand-tag">Migra Datos de Excel a Word, en lote</p>
-                </div>
+                <img src="assets/images/LOGO.png" alt="" width="64" height="48">
+                <p class="brand-name">DocuMapper</p>
             </div>
 
             <nav aria-label="Pasos para generar documentos">
@@ -99,15 +146,19 @@
                 <button type="button" class="side-action" id="resetButton" aria-label="Empezar de nuevo">
                     <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Empezar de nuevo</span>
                 </button>
+                <!-- Se abre en otra pestaña para no perder el trabajo cargado -->
+                <a class="side-action" href="privacidad.html" target="_blank" rel="noopener" aria-label="Política de privacidad (se abre en otra pestaña)">
+                    <i class="bi bi-shield-lock" aria-hidden="true"></i><span>Política de privacidad</span>
+                </a>
                 <div class="credit credit-side">
                     <p>
-                        Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener">Ing David Tejada</a></strong>
+                        Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener noreferrer">Ing David Tejada</a></strong>
                         <br>
                         © 2026 <strong>DocuMapper</strong> - Todos los derechos reservados.
                     </p>
                     <div class="sharebuttons">
-                        <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
-                        <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+                        <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+                        <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
                     </div>
                 </div>
             </div>
@@ -116,9 +167,9 @@
         <!-- Área de trabajo: una tarea a la vez -->
         <main class="workspace">
             <header class="stage-head">
-                <p class="stage-count" id="stageCount">Paso 1 de 5</p>
                 <h1 id="stageTitle" tabindex="-1">Carga tus datos</h1>
-                <p class="stage-lead" id="stageLead">Elige el Excel con tu información. Cada fila será un documento.</p>
+                <p class="stage-lead" id="stageLead" hidden></p>
+                <p class="notice notice-info notice-plain" id="stageInfo">Elige el Excel con tus datos y cada fila será un documento.</p>
             </header>
 
             <div class="stage" id="stage">
@@ -130,7 +181,7 @@
                         <button type="button" class="dropzone dropzone-excel" id="excelDropArea">
                             <img src="assets/images/excellogo.png" alt="" width="56">
                             <span class="dropzone-title"><span class="for-mouse">Arrastra aquí tu Excel</span><span class="for-touch">Toca para elegir tu Excel</span></span>
-                            <span class="dropzone-hint"><span class="for-mouse">o haz clic para buscarlo.</span> Debe ser .xlsx</span>
+                            <span class="dropzone-hint"><span class="for-mouse">o haz clic para buscarlo.</span> Puede ser .xlsx, .xls, .ods o .csv</span>
                         </button>
                         <div class="example">
                             <h2>Así debe verse tu Excel</h2>
@@ -149,6 +200,11 @@
                                 <a class="sample-link" href="assets/ejemplos/ejemplo-datos.xlsx" download><i class="bi bi-download" aria-hidden="true"></i> Descargar Excel de ejemplo</a>
                             </div>
                         </div>
+                        <p class="privacy-note">
+                            <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                            <span>Tus archivos se procesan en tu equipo y no se envían a ningún servidor. Antes de cargar el primero, te pediremos aceptar el aviso de privacidad.
+                                <button type="button" class="link-button" id="privacyOpen">Leer el aviso de privacidad</button></span>
+                        </p>
                     </div>
                     <div id="excelLoaded" hidden>
                         <div class="file-bar file-excel">
@@ -165,7 +221,8 @@
                             <table class="data-table" id="excelTable"></table>
                         </div>
                     </div>
-                    <input type="file" id="excelInput" accept=".xlsx" aria-label="Archivo Excel" hidden>
+                    <!-- Debe coincidir con SHEET_EXTENSIONS en features/data/sheet-formats.js -->
+                    <input type="file" id="excelInput" accept=".xlsx,.xlsm,.xlsb,.xls,.ods,.numbers,.csv,.tsv" aria-label="Hoja de cálculo" hidden>
                 </section>
 
                 <!-- Paso 2: Word -->
@@ -203,22 +260,14 @@
                         </div>
                         <div class="notice notice-warn" id="wordWarning" role="status" hidden></div>
                         <div class="word-review">
-                            <div class="word-tags">
-                                <h2 class="block-title">Etiquetas encontradas</h2>
-                                <ul class="tag-list" id="wordTags"></ul>
-                                <p class="hint">¿Falta alguna? Revisa que esté en el cuerpo del documento, entre llaves y sin espacios. Guarda el Word y vuelve a cargarlo.</p>
-                            </div>
-                            <div class="word-preview">
-                                <h2 class="block-title" id="wordPreviewTitle">Vista previa de tu plantilla</h2>
-                                <p class="hint" id="wordPreviewStatus" role="status"></p>
-                                <div id="wordPreview" role="region" aria-labelledby="wordPreviewTitle" hidden>
-                                    <p class="preview-legend">
-                                        <span><span class="legend-mark" aria-hidden="true">{ }</span> Se llenará con tus datos</span>
-                                        <span id="legendInvalid" hidden><span class="legend-mark invalid" aria-hidden="true">{ }</span> No se llenará</span>
-                                    </p>
-                                    <div class="word-canvas"><div id="wordPages"></div></div>
-                                    <p class="hint">La vista previa es aproximada: algunos detalles pueden verse distintos en Word.</p>
-                                </div>
+                            <h2 class="block-title" id="wordPreviewTitle">Etiquetas encontradas</h2>
+                            <p class="word-intro">Estas son las etiquetas que encontramos. En el documento las verás resaltadas en color, así: <span class="legend-mark" id="wordTagSample"></span>. </p>
+                            <p class="hint" id="wordPreviewStatus" role="status"></p>
+                            <ul class="tag-list" id="wordTags" hidden></ul>
+                            <div id="wordPreview" role="region" aria-labelledby="wordPreviewTitle" hidden>
+                                <p class="preview-legend" id="legendInvalid" hidden><span class="legend-mark invalid" aria-hidden="true">{ }</span> No se llenará</p>
+                                <div class="word-canvas" tabindex="0" aria-label="Documento de la plantilla"><div id="wordPages"></div></div>
+                                <p class="hint">La vista previa es aproximada: algunos detalles pueden verse distintos en Word.</p>
                             </div>
                         </div>
                     </div>
@@ -229,17 +278,20 @@
                 <section id="step3" aria-labelledby="stageTitle" hidden>
                     <div class="split split-work">
                         <div>
-                            <div class="map-progress">
-                                <p id="mapProgressText"></p>
-                                <div class="meter" aria-hidden="true"><span id="mapProgressFill"></span></div>
-                            </div>
-                            <div class="map-legend" aria-hidden="true">
-                                <span class="legend-word">Etiqueta de Word</span>
-                                <span class="legend-excel">Columna de Excel</span>
+                            <div class="map-head">
+                                <div class="map-progress">
+                                    <p id="mapProgressText"></p>
+                                    <div class="meter" aria-hidden="true"><span id="mapProgressFill"></span></div>
+                                    <span class="map-done notice-success" id="mapDone" aria-hidden="true" hidden></span>
+                                </div>
+                                <div class="map-legend" aria-hidden="true">
+                                    <span class="legend-word">Etiqueta de Word</span>
+                                    <span class="legend-excel">Columna de Excel</span>
+                                </div>
                             </div>
                             <ol class="map-list" id="mappingContainer"></ol>
                         </div>
-                        <aside class="preview" aria-labelledby="previewTitle">
+                        <aside class="preview map-preview" aria-labelledby="previewTitle">
                             <div class="preview-head">
                                 <h2 id="previewTitle" aria-live="polite"></h2>
                                 <div class="preview-nav">
@@ -247,6 +299,8 @@
                                     <button type="button" class="icon-btn" id="previewNext" aria-label="Ver el documento siguiente"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
                                 </div>
                             </div>
+                            <div class="map-doc" id="mapDoc" tabindex="0" aria-label="Plantilla con los datos de este documento" hidden><div id="mapPages"></div></div>
+                            <!-- Solo si la plantilla no se pudo dibujar -->
                             <dl class="preview-data" id="previewData"></dl>
                         </aside>
                     </div>
@@ -316,20 +370,22 @@
                 <!-- En celular, los créditos van al final del contenido -->
                 <div class="credit credit-stage">
                     <p>
-                        Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener">Ing David Tejada</a></strong>
+                        Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener noreferrer">Ing David Tejada</a></strong>
                         <br>
                         © 2026 <strong>DocuMapper</strong> - Todos los derechos reservados.
+                        <br>
+                        <a href="privacidad.html" target="_blank" rel="noopener">Política de tratamiento de datos</a>
                     </p>
                     <div class="sharebuttons">
-                        <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
-                        <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+                        <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+                        <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
                     </div>
                 </div>
             </div>
 
             <!-- Barra guía: qué hacer ahora y el botón que lo hace -->
             <footer class="action-bar" id="actionBar">
-                <div class="guide" role="status">
+                <div class="guide" id="guideBox" role="status">
                     <i class="guide-icon" id="guideIcon" aria-hidden="true"></i>
                     <div>
                         <p class="guide-title" id="guideTitle"></p>
@@ -354,12 +410,12 @@
         <div class="offcanvas-body">
             <p>DocuMapper toma cada fila de tu Excel y llena con ella una copia de tu plantilla Word. Sirve para cuentas de cobro, contratos, informes o cartas.</p>
 
-            <!-- Los videos se activan en GUIDE_CLIPS (app.js) -->
+            <!-- Los videos se activan en GUIDE_CLIPS (features/help/help.js) -->
             <details class="guide-step" data-step="1">
                 <summary>1. Carga tus datos</summary>
                 <div class="guide-clip" data-clip="cargar"></div>
                 <ul>
-                    <li>Guarda el archivo como <strong>.xlsx</strong>. Si es .xls, ábrelo en Excel y usa «Guardar como».</li>
+                    <li>Puede ser de Excel (<strong>.xlsx</strong>, <strong>.xls</strong>), LibreOffice (<strong>.ods</strong>) o un <strong>.csv</strong>.</li>
                     <li>Pon los nombres de las columnas en la fila 1, sin repetirlos ni combinar celdas.</li>
                     <li>Revisa la tabla que aparece al cargarlo antes de continuar.</li>
                 </ul>
@@ -398,7 +454,7 @@
                 <ul>
                     <li>Descarga todos en un ZIP, en Word o PDF, o solo los documentos de Word que necesites.</li>
                     <li>Para crear los PDF, los documentos se envían a ConvertAPI, un servicio externo.</li>
-                    <li>Descárgalos antes de 15 minutos: después se borran del servidor.</li>
+                    <li>Se crean en tu equipo y no se envían a ningún servidor. Descárgalos antes de cerrar la página.</li>
                 </ul>
             </details>
 
@@ -408,6 +464,9 @@
                 <a class="sample-link" href="assets/ejemplos/ejemplo-datos.xlsx" download><i class="bi bi-download" aria-hidden="true"></i> Excel de ejemplo</a>
                 <a class="sample-link" href="assets/ejemplos/ejemplo-plantilla.docx" download><i class="bi bi-download" aria-hidden="true"></i> Plantilla de ejemplo</a>
             </p>
+
+            <h3>Privacidad</h3>
+            <p>Tus archivos se procesan en tu equipo. Solo salen si pides PDF y lo confirmas. Si lo autorizas en el aviso de privacidad, tu avance se guarda en este navegador hasta por 8 horas. Lee la <a href="privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos</a>.</p>
         </div>
     </div>
 
@@ -427,15 +486,132 @@
         </div>
     </div>
 
-    <div class="toast-container position-fixed top-0 end-0 p-3">
+    <!-- Aviso de privacidad y autorización (Ley 1581 de 2012). Se abre antes de cargar el primer archivo.
+         Si cambias el texto, cambia POLITICA_VERSION en shared/consent.js y politicaVersion en src/config/config.js -->
+    <div class="modal fade privacy-modal" id="privacyModal" tabindex="-1" aria-labelledby="privacyTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h2 id="privacyTitle">Aviso de privacidad y autorización para el tratamiento de datos</h2>
+                        <p class="privacy-lead">Antes de cargar tus archivos, lee este aviso. Para continuar debes marcar la casilla de aceptación al final.</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body privacy-text" tabindex="0">
+                    <section>
+                        <h3>1. Quién opera DocuMapper</h3>
+                        <p>El responsable del tratamiento es:</p>
+                        <dl class="privacy-owner">
+                            <dt>Nombre</dt><dd><span class="pending-data">Dato pendiente</span></dd>
+                            <dt>Identificación</dt><dd><span class="pending-data">Dato pendiente</span></dd>
+                            <dt>Domicilio</dt><dd><span class="pending-data">Dato pendiente</span></dd>
+                            <dt>Correo</dt><dd><span class="pending-data">Dato pendiente</span></dd>
+                            <dt>Teléfono</dt><dd><span class="pending-data">Dato pendiente</span></dd>
+                        </dl>
+                    </section>
+                    <section>
+                        <h3>2. Qué pasa con tus archivos</h3>
+                        <p>DocuMapper lee tu hoja de cálculo y tu plantilla, genera los documentos y arma el ZIP <strong>en tu propio equipo</strong>, dentro del navegador. Para crear documentos de Word, tus archivos no se envían a ningún servidor y no quedan guardados cuando cierras la página.</p>
+                    </section>
+                    <section>
+                        <h3>3. Cuándo salen de tu equipo</h3>
+                        <p>Solo si pides los documentos en PDF. En ese caso, cada documento se envía a ConvertAPI, un servicio externo ubicado fuera de Colombia, que lo convierte y lo devuelve. Viaja sin su nombre real y, según ConvertAPI, lo convierte en memoria sin guardarlo. Nuestro servidor no conserva copias. Antes de cada envío te pediremos confirmación.</p>
+                        <p>Consulta la <a href="https://www.convertapi.com/static/docs/compliance/CONVERTAPI_PRIVACY_POLICY_AND_DATA_PROCESSING_TERMS.pdf" target="_blank" rel="noopener noreferrer">política de privacidad de ConvertAPI</a> (en inglés).</p>
+                    </section>
+                    <section>
+                        <h3>4. Quién responde por los datos de tus archivos</h3>
+                        <p>Los datos de la hoja de cálculo pertenecen a las personas que aparecen en ella (los titulares). La organización que carga el listado es la responsable de esos datos ante sus titulares y debe contar con su autorización para usarlos. DocuMapper no recibe el contenido de tus archivos, salvo en la conversión a PDF descrita arriba.</p>
+                    </section>
+                    <section>
+                        <h3>5. Datos sensibles y de menores de edad</h3>
+                        <p>No cargues datos sensibles, como los de salud, origen étnico, orientación política o religiosa o datos biométricos, ni datos de niños, niñas y adolescentes, si no cuentas con la autorización especial que exige la ley para tratarlos.</p>
+                    </section>
+                    <section>
+                        <h3>6. Qué datos técnicos se tratan</h3>
+                        <p>Como cualquier sitio web, el servidor que entrega la página (Render) recibe la dirección IP y el tipo de navegador de quien la abre. DocuMapper no usa cookies, analítica ni publicidad. En tu navegador se guardan solo tus preferencias, como el modo claro u oscuro, y esta aceptación. Si marcas la casilla opcional de abajo, también tu avance (la hoja de cálculo, la plantilla, las conexiones y los nombres), solo en este navegador y hasta por 8 horas.</p>
+                    </section>
+                    <section>
+                        <h3>7. Para qué se usan</h3>
+                        <p>Con una sola finalidad: generar los documentos que tú pides. Los datos no se venden, no se ceden y no se usan para ningún otro fin.</p>
+                    </section>
+                    <section>
+                        <h3>8. Tus derechos como titular</h3>
+                        <p>Puedes conocer, actualizar y rectificar tus datos, pedir prueba de la autorización, saber cómo se han usado, revocar la autorización o pedir que se supriman, y presentar quejas ante la Superintendencia de Industria y Comercio. Puedes ejercerlos escribiendo al correo del responsable (<span class="pending-data">dato pendiente</span>). Si tus datos los cargó otra organización, también puedes acudir a ella.</p>
+                    </section>
+                    <section>
+                        <h3>9. Marco legal</h3>
+                        <p>Artículo 15 de la Constitución Política de Colombia, Ley 1581 de 2012 y Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015.</p>
+                        <p>Lee la <a href="privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos</a> completa. Se abre en otra pestaña, así no pierdes tu trabajo.</p>
+                        <p class="privacy-version">Versión del aviso: <span id="privacyVersion"></span>.</p>
+                    </section>
+                </div>
+                <div class="modal-footer privacy-footer">
+                    <div class="privacy-consent" id="privacyConsent">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="privacyAccept">
+                            <label class="form-check-label" for="privacyAccept">Acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos</a> y declaro que mi organización tiene autorización de los titulares para tratar los datos personales de los archivos que cargue.</label>
+                        </div>
+                    </div>
+                    <p class="privacy-accepted" id="privacyAccepted" hidden>
+                        <i class="bi bi-check-circle" aria-hidden="true"></i>
+                        <span>Aceptaste este aviso el <span id="privacyAcceptedDate"></span></span>
+                    </p>
+                    <!-- Casilla opcional del avance guardado. Con el aviso ya aceptado, se aplica al instante -->
+                    <div class="form-check privacy-keep">
+                        <input class="form-check-input" type="checkbox" id="privacyKeep" aria-describedby="privacyKeepHint">
+                        <label class="form-check-label" for="privacyKeep">Guardar mi avance solo en este navegador, hasta por 8 horas. Es opcional.</label>
+                        <p class="privacy-keep-hint" id="privacyKeepHint">Si recargas o cierras la página, recuperarás tus archivos, conexiones y nombres. Se borra a las 8 horas del último cambio, con «Empezar de nuevo» o al desmarcar esta casilla.</p>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-quiet" id="privacyRevoke" hidden>Retirar mi aceptación</button>
+                        <button type="button" class="btn btn-quiet" data-bs-dismiss="modal" id="privacyCancel">Cancelar</button>
+                        <button type="button" class="btn btn-main" id="privacyContinue" disabled>Aceptar y continuar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmación antes de cada envío a ConvertAPI para crear los PDF -->
+    <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfTitle" aria-describedby="pdfText" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h2 id="pdfTitle">¿Enviar tus documentos para crear los PDF?</h2>
+                    <div id="pdfText">
+                        <p>Para convertirlos, cada documento se envía a ConvertAPI, un servicio externo fuera de Colombia. Viaja sin su nombre real y, según ConvertAPI, lo convierte en memoria sin guardarlo. Nuestro servidor no conserva copias.</p>
+                        <p>Si prefieres que no salgan de tu equipo, descárgalos en Word.</p>
+                    </div>
+                    <p class="hint"><a href="privacidad.html" target="_blank" rel="noopener">Nuestra política de tratamiento de datos</a> · <a href="https://www.convertapi.com/static/docs/compliance/CONVERTAPI_PRIVACY_POLICY_AND_DATA_PROCESSING_TERMS.pdf" target="_blank" rel="noopener noreferrer">Política de privacidad de ConvertAPI</a> (en inglés)</p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-main" id="confirmPdf" data-bs-dismiss="modal">Enviar y convertir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container toast-dock position-fixed">
         <div id="liveToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
-            <div class="toast-body"><i id="toastIcon" aria-hidden="true"></i><span id="toastMessage"></span></div>
+            <div class="toast-body notice notice-info" id="toastMessage"></div>
         </div>
     </div>
 
     <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="app.js"></script>
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <!-- Librerías que procesan los archivos en el navegador, servidas desde este mismo sitio -->
+    <script type="importmap">
+        {
+            "imports": {
+                "xlsx": "/vendor/xlsx.mjs",
+                "pizzip": "/vendor/pizzip.mjs",
+                "docxtemplater": "/vendor/docxtemplater.mjs"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,60 @@
+/* ===== Confirmación y avisos breves ===== */
+
+.modal-content {
+    border: 0;
+    border-radius: var(--radius);
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-body h2 {
+    margin-bottom: .5rem;
+    font-size: 1.375rem;
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+
+/* Avisos breves: abajo a la izquierda, a la altura de la barra de botones y con su mismo
+   margen. 17rem es la barra lateral (.app); .75rem y 1px, el margen y el borde de .workspace */
+.toast-dock {
+    bottom: calc(.75rem + 1px);
+    left: calc(17rem + 1px + var(--gutter));
+    display: flex;
+    align-items: center;
+    min-height: 5.5rem;
+}
+
+/* En celular la barra de botones cambia de alto: el aviso va arriba */
+@media (max-width: 860px) {
+    .toast-dock {
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: auto;
+        min-height: 0;
+        padding: 1rem;
+    }
+}
+
+.toast {
+    --bs-toast-bg: var(--panel);
+    border: 0;
+    border-radius: var(--radius-s);
+}
+
+/* El cuerpo del toast es un aviso (.notice): toma su color e ícono según el tipo */
+.toast-body.notice {
+    width: 100%;
+    margin: 0;
+    padding: 1rem;
+    border-radius: inherit;
+    font-size: .9375rem;
+}

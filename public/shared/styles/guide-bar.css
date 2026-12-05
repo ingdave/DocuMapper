@@ -1,0 +1,122 @@
+/* ===== Barra guía ===== */
+.action-bar {
+    --tone: var(--word);
+    --tone-soft: var(--word-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 5.5rem;
+    padding: .875rem var(--gutter);
+    background: var(--tone-soft);
+    transition: background-color .25s;
+}
+
+.action-bar[data-tone="ok"] {
+    --tone: var(--excel);
+    --tone-soft: var(--excel-soft);
+}
+
+.action-bar[data-tone="warn"] {
+    --tone: var(--warn);
+    --tone-soft: var(--warn-soft);
+}
+
+.action-bar[data-tone="error"] {
+    --tone: var(--error);
+    --tone-soft: var(--error-soft);
+}
+
+/* Solo botones, sin mensaje: fondo blanco y botones a la derecha */
+.action-bar[data-tone="plain"] {
+    --tone-soft: var(--panel);
+    justify-content: flex-end;
+}
+
+.guide {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    min-width: 0;
+}
+
+.guide-icon {
+    flex: none;
+    color: var(--tone);
+    font-size: 1.625rem;
+    line-height: 1;
+}
+
+.guide-title {
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.guide-text {
+    color: var(--ink-soft);
+    font-size: .9375rem;
+    line-height: 1.4;
+}
+
+.actions {
+    display: flex;
+    flex: none;
+    gap: .75rem;
+}
+
+.action-bar .btn-quiet {
+    --bs-btn-hover-bg: var(--panel);
+}
+
+.busy-line {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: var(--word-soft);
+    overflow: hidden;
+}
+
+.busy-line::after {
+    content: "";
+    display: block;
+    width: 35%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--excel), var(--word));
+    animation: travel 1.3s linear infinite;
+}
+
+@keyframes travel {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(300%);
+    }
+}
+
+@media (max-width: 860px) {
+
+    .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .75rem;
+        min-height: 0;
+        padding-bottom: max(.875rem, env(safe-area-inset-bottom));
+    }
+
+    .actions .btn-main {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .busy-line::after {
+        width: 100%;
+        transform: none;
+        animation: none;
+    }
+}

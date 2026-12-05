@@ -1,0 +1,301 @@
+/* ===== Paso 3: conexión ===== */
+/* Distancia del borde de .map-head a los títulos de columna:
+   padding (.5rem) + barra de avance (1.5rem) + su margen (1rem) */
+#step3 {
+    --legend-top: 3rem;
+}
+
+/* Avance y títulos de columna: quedan fijos debajo de «Elige qué columna…»
+   y las filas pasan por debajo, separadas por la línea */
+.map-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-top: .5rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    /* Rellena también el espacio de arriba (el padding de .stage), por donde se asomaban las filas */
+    box-shadow: 0 -1rem 0 var(--panel);
+}
+
+.map-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* Ícono de éxito de los avisos (.notice-success), al completar todos los campos */
+.map-done {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: var(--notice-icon-color);
+    -webkit-mask: var(--notice-icon) center / contain no-repeat;
+    mask: var(--notice-icon) center / contain no-repeat;
+    animation: map-done .3s var(--ease);
+}
+
+@keyframes map-done {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-done {
+        animation: none;
+    }
+}
+
+/* El panel de la derecha empieza a la altura de los títulos de columna, también al desplazarse */
+.map-preview {
+    top: var(--legend-top);
+    margin-top: var(--legend-top);
+}
+
+/* Lista más angosta que en otros pasos: el panel de la derecha muestra textos largos */
+@media (min-width: 1101px) {
+    #step3 .split-work {
+        grid-template-columns: minmax(0, 1fr) minmax(22rem, 1.5fr);
+    }
+}
+
+@media (max-width: 1100px) {
+    .map-preview {
+        margin-top: 0;
+    }
+}
+
+.map-progress p {
+    flex: none;
+}
+
+.meter {
+    flex: 1;
+    height: .5rem;
+    border-radius: 1rem;
+    background: var(--canvas);
+    overflow: hidden;
+}
+
+.meter span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--word), var(--excel));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s var(--ease);
+}
+
+.map-legend,
+.map-row {
+    display: grid;
+    /* Etiqueta y columna del mismo ancho */
+    grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr);
+}
+
+.map-legend {
+    padding-bottom: .5rem;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.legend-word {
+    color: var(--word);
+}
+
+.legend-excel {
+    grid-column: 3;
+    color: var(--excel);
+}
+
+.map-row {
+    align-items: center;
+    padding: .75rem 0;
+    border-top: 1px solid var(--line);
+}
+
+/* La línea del encabezado ya separa la primera fila */
+.map-row:first-child {
+    border-top: 0;
+}
+
+.map-tag {
+    padding: .5rem .75rem;
+    border-radius: var(--radius-s);
+    background: var(--word-soft);
+    color: var(--word-deep);
+    font-family: var(--mono);
+    font-size: .75rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* El cable se dibuja al conectar una etiqueta con su columna */
+.map-wire {
+    position: relative;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 8px);
+}
+
+.map-wire::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--word), var(--excel));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s var(--ease);
+}
+
+.map-row.connected .map-wire::after {
+    transform: scaleX(1);
+}
+
+.map-row .form-select {
+    min-height: 2.75rem;
+    border-color: var(--line-strong);
+    font-size: .8125rem;
+}
+
+.map-row.connected .map-column {
+    border-color: var(--excel);
+    background-color: var(--excel-soft);
+}
+
+.map-detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    grid-column: 3;
+    gap: .5rem;
+    margin-top: .5rem;
+    font-size: .875rem;
+}
+
+.map-detail label {
+    color: var(--ink-soft);
+}
+
+.map-detail .form-select {
+    flex: 1;
+    min-width: 10rem;
+}
+
+.map-note {
+    grid-column: 3;
+    margin-top: .375rem;
+    color: var(--ink-soft);
+    font-size: .875rem;
+}
+
+.map-note:empty {
+    display: none;
+}
+
+.map-note.warn {
+    color: var(--warn);
+}
+
+/* Vista previa de un documento con sus datos */
+
+.preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.preview-nav {
+    display: flex;
+    flex: none;
+    gap: .5rem;
+}
+
+/* La plantilla con los datos del documento: se desplaza por dentro para ver todas las hojas.
+   La altura deja a la vista el encabezado del panel y la barra de abajo */
+.map-doc {
+    max-height: max(18rem, 100dvh - 24rem);
+    margin-top: 1rem;
+    border-radius: var(--radius-s);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--line-strong) transparent;
+}
+
+.map-doc:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+#mapPages {
+    overflow: hidden;
+}
+
+.preview-data {
+    max-height: 50vh;
+    margin-top: 1rem;
+    overflow-y: auto;
+}
+
+.preview-data > div {
+    padding: .625rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.preview-data dt {
+    color: var(--word-deep);
+    font-family: var(--mono);
+    font-size: .8125rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.preview-data dd {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.preview-data .pending {
+    color: var(--ink-soft);
+    font-weight: 400;
+}
+
+@media (max-width: 560px) {
+
+    .map-legend {
+        display: none;
+    }
+
+    .map-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .map-wire {
+        width: 3px;
+        height: 1rem;
+        margin-left: 1.25rem;
+        background: repeating-linear-gradient(var(--line-strong) 0 4px, transparent 4px 8px);
+    }
+
+    .map-wire::after {
+        background: linear-gradient(var(--word), var(--excel));
+        transform: scaleY(0);
+        transform-origin: bottom;
+    }
+
+    .map-row.connected .map-wire::after {
+        transform: scaleY(1);
+    }
+
+    .map-detail,
+    .map-note {
+        grid-column: 1;
+    }
+}
