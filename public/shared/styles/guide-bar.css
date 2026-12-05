@@ -36,6 +36,69 @@
     --tone-soft: var(--excel-soft);
 }
 
+/* Falta un campo obligatorio (paso 4 sin columna elegida): título e ícono en rojo,
+   sobre el fondo del panel */
+.action-bar[data-tone="required"] {
+    --tone: var(--error-text);
+    --tone-soft: var(--panel);
+}
+
+.action-bar[data-tone="required"] .guide-title {
+    color: var(--tone);
+    font-size: var(--text-xl);
+    line-height: 1.25;
+}
+
+/* La descarga empezó (paso 5): degradado verde que se desvanece hacia la derecha,
+   ícono de éxito y texto en verde */
+.action-bar[data-tone="downloaded"] {
+    --tone: var(--success-icon);
+    --tone-soft: var(--panel);
+    background: linear-gradient(90deg, var(--success-bg) 0%, var(--panel) 75%);
+}
+
+.action-bar[data-tone="downloaded"] .guide-text {
+    color: var(--success-text);
+}
+
+/* Nombres repetidos (paso 4): escudo y título grande en amarillo, sobre el fondo del panel */
+.action-bar[data-tone="repeated"] {
+    --tone: var(--warn-icon);
+    --tone-soft: var(--panel);
+}
+
+/* Título y texto en una sola línea, alineados por la base de las letras.
+   Si no caben (pantallas angostas), el texto pasa a la línea de abajo */
+.action-bar[data-tone="repeated"] .guide > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: .5rem;
+}
+
+.action-bar[data-tone="repeated"] .guide-text {
+    color: var(--warn-text);
+}
+
+.action-bar[data-tone="repeated"] .guide-title {
+    color: var(--warn-text);
+    font-size: var(--text-xl);
+    line-height: 1.25;
+}
+
+/* El mismo asterisco rojo de las preguntas obligatorias, un poco más grande */
+.action-bar[data-tone="required"] .guide-title::after {
+    content: "";
+    display: inline-block;
+    width: .75rem;
+    height: .75rem;
+    margin-left: .25rem;
+    vertical-align: .45em;
+    background: var(--error-icon);
+    -webkit-mask: var(--required-icon) center / contain no-repeat;
+    mask: var(--required-icon) center / contain no-repeat;
+}
+
 /* Ícono del color de los avisos .notice-success, sobre el fondo del panel */
 .action-bar[data-tone="success"] {
     --tone: var(--success-icon);
@@ -47,9 +110,15 @@
     --tone-soft: var(--warn-soft);
 }
 
+/* Error: el ícono de los avisos .notice-error y el texto en rojo */
 .action-bar[data-tone="error"] {
-    --tone: var(--error);
+    --tone: var(--error-icon);
     --tone-soft: var(--error-soft);
+}
+
+.action-bar[data-tone="error"] .guide-title,
+.action-bar[data-tone="error"] .guide-text {
+    color: var(--error-text);
 }
 
 /* Solo botones, sin mensaje: fondo blanco y botones a la derecha */
@@ -161,7 +230,7 @@
 /* Mensaje corto y destacado: «Todo listo para generar» y «Listos para descargar» */
 .guide-title-big {
     color: #005524;
-    font-size: 1.5rem;
+    font-size: var(--text-3xl);
     line-height: 1.2;
 }
 
@@ -172,7 +241,7 @@
 
 .guide-text {
     color: var(--ink-soft);
-    font-size: .9375rem;
+    font-size: var(--text-md);
     line-height: 1.4;
 }
 
