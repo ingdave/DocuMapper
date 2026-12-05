@@ -5,6 +5,7 @@ import { goToStep } from '../../core/navigation.js';
 import { $, el, addOption } from '../../shared/dom.js';
 import { plural, isEmpty } from '../../shared/utils.js';
 import { formatValue } from '../../shared/format.js';
+import { copyPages, fitPages } from '../../shared/pages.js';
 
 // Sin tildes, sin mayúsculas y sin signos: «Fecha Inicio» y «fechainicio» coinciden
 const normalizeName = text => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -138,15 +139,63 @@ export function renderMapping() {
     const connected = total - pendingTags().length;
     $('mapProgressText').textContent = `${connected} de ${plural(total, 'campo conectado', 'campos conectados')}`;
     $('mapProgressFill').style.transform = `scaleX(${connected / total})`;
+    $('mapDone').hidden = connected < total;
 
     const { rows } = state.excel;
     $('previewTitle').textContent = `Documento ${state.previewIndex + 1} de ${rows.length}`;
     $('previewPrev').disabled = state.previewIndex === 0;
     $('previewNext').disabled = state.previewIndex === rows.length - 1;
 
+    const hasTemplate = showTemplate();
+    $('mapDoc').hidden = !hasTemplate;
+    $('previewData').hidden = hasTemplate;
+    if (hasTemplate) {
+        fillTemplate(rows[state.previewIndex]);
+        fitPages($('mapPages'));
+    } else {
+        renderDataList(rows[state.previewIndex]);
+    }
+}
+
+// Copia la plantilla dibujada en el paso 2 (#wordPages) una sola vez por plantilla;
+// luego solo se cambian los datos
+let copiedFor = null;
+
+function showTemplate() {
+    if (copiedFor === state.word) return true;
+    if (!copyPages($('wordPages'), $('mapPages'))) {
+        $('mapPages').shadowRoot?.replaceChildren();
+        copiedFor = null;
+        return false;
+    }
+    $('mapPages').shadowRoot.appendChild(el('style', '', `
+        mark[data-tag].empty:not([data-rest])::before { content: 'en blanco'; color: #6b7280; font-style: italic; }
+    `));
+    copiedFor = state.word;
+    return true;
+}
+
+// Cada etiqueta conectada muestra el dato del documento; las demás siguen como {etiqueta}
+function fillTemplate(row) {
+    $('mapPages').shadowRoot.querySelectorAll('mark[data-tag]').forEach(mark => {
+        mark.dataset.original ??= mark.textContent;
+        const column = state.mappings[mark.dataset.tag];
+        if (!column) {
+            mark.className = '';
+            mark.textContent = mark.dataset.original;
+            return;
+        }
+        const value = formatValue(row[column], state.formats[mark.dataset.tag]);
+        mark.className = value === '' ? 'empty' : 'filled';
+        mark.textContent = 'rest' in mark.dataset ? '' : value;
+    });
+}
+
+// Respaldo sin plantilla: la lista de etiquetas con su dato
+function renderDataList(row) {
     $('previewData').replaceChildren(...state.word.tags.map(tag => {
         const column = state.mappings[tag];
-        const value = column ? formatValue(rows[state.previewIndex][column], state.formats[tag]) : '';
+        const value = column ? formatValue(row[column], state.formats[tag]) : '';
         const item = el('div');
         item.appendChild(el('dt', '', `{${tag}}`));
         if (!column) item.appendChild(el('dd', 'pending', 'Sin conectar'));
@@ -164,26 +213,19 @@ function movePreview(change) {
 
 export function guideMapping() {
     const pending = pendingTags();
-    if (pending.length) {
-        return {
-            tone: 'todo', icon: 'bi-link-45deg',
-            title: pending.length === 1 ? 'Te falta conectar 1 campo' : `Te falta conectar ${pending.length} campos`,
-            text: `Sigue con {${pending[0]}}: elige la columna que tiene ese dato.`,
-            action: 'Ir al campo pendiente', run: focusNextPending
-        };
-    }
-    return {
-        tone: 'ok', icon: 'bi-check-circle', title: 'Todos los campos están conectados',
-        text: 'Revisa los datos de algunos documentos en la vista previa y continúa.',
-        action: 'Siguiente', run: () => goToStep(4)
-    };
+    // Sin mensaje: la barra fija de arriba ya dice cuántos faltan y marca cuando están todos
+    if (pending.length) return { tone: 'plain', action: 'Ir al campo pendiente', run: focusNextPending };
+    return { tone: 'plain', action: 'Siguiente', run: () => goToStep(4) };
 }
 
 export function resetMapping() {
     $('mappingContainer').replaceChildren();
+    $('mapPages').shadowRoot?.replaceChildren();
+    copiedFor = null;
 }
 
 export function initMapping() {
     $('previewPrev').addEventListener('click', () => movePreview(-1));
     $('previewNext').addEventListener('click', () => movePreview(1));
+    window.addEventListener('resize', () => fitPages($('mapPages')));
 }

@@ -1,10 +1,73 @@
 /* ===== Paso 3: conexión ===== */
+/* Distancia del borde de .map-head a los títulos de columna:
+   padding (.5rem) + barra de avance (1.5rem) + su margen (1rem) */
+#step3 {
+    --legend-top: 3rem;
+}
+
+/* Avance y títulos de columna: quedan fijos debajo de «Elige qué columna…»
+   y las filas pasan por debajo, separadas por la línea */
+.map-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-top: .5rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    /* Rellena también el espacio de arriba (el padding de .stage), por donde se asomaban las filas */
+    box-shadow: 0 -1rem 0 var(--panel);
+}
+
 .map-progress {
     display: flex;
     align-items: center;
     gap: 1rem;
+    height: 1.5rem;
     margin-bottom: 1rem;
     font-weight: 600;
+}
+
+/* Ícono de éxito de los avisos (.notice-success), al completar todos los campos */
+.map-done {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: var(--notice-icon-color);
+    -webkit-mask: var(--notice-icon) center / contain no-repeat;
+    mask: var(--notice-icon) center / contain no-repeat;
+    animation: map-done .3s var(--ease);
+}
+
+@keyframes map-done {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-done {
+        animation: none;
+    }
+}
+
+/* El panel de la derecha empieza a la altura de los títulos de columna, también al desplazarse */
+.map-preview {
+    top: var(--legend-top);
+    margin-top: var(--legend-top);
+}
+
+/* Lista más angosta que en otros pasos: el panel de la derecha muestra textos largos */
+@media (min-width: 1101px) {
+    #step3 .split-work {
+        grid-template-columns: minmax(0, 1fr) minmax(22rem, 1.5fr);
+    }
+}
+
+@media (max-width: 1100px) {
+    .map-preview {
+        margin-top: 0;
+    }
 }
 
 .map-progress p {
@@ -32,7 +95,8 @@
 .map-legend,
 .map-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1.25fr);
+    /* Etiqueta y columna del mismo ancho */
+    grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr);
 }
 
 .map-legend {
@@ -56,13 +120,18 @@
     border-top: 1px solid var(--line);
 }
 
+/* La línea del encabezado ya separa la primera fila */
+.map-row:first-child {
+    border-top: 0;
+}
+
 .map-tag {
     padding: .5rem .75rem;
     border-radius: var(--radius-s);
     background: var(--word-soft);
     color: var(--word-deep);
     font-family: var(--mono);
-    font-size: .875rem;
+    font-size: .75rem;
     font-weight: 500;
     overflow-wrap: anywhere;
 }
@@ -91,6 +160,7 @@
 .map-row .form-select {
     min-height: 2.75rem;
     border-color: var(--line-strong);
+    font-size: .8125rem;
 }
 
 .map-row.connected .map-column {
@@ -145,6 +215,27 @@
     display: flex;
     flex: none;
     gap: .5rem;
+}
+
+/* La plantilla con los datos del documento: se desplaza por dentro para ver todas las hojas.
+   La altura deja a la vista el encabezado del panel y la barra de abajo */
+.map-doc {
+    max-height: max(18rem, 100dvh - 24rem);
+    margin-top: 1rem;
+    border-radius: var(--radius-s);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--line-strong) transparent;
+}
+
+.map-doc:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+#mapPages {
+    overflow: hidden;
 }
 
 .preview-data {
