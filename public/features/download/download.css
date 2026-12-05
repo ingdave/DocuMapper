@@ -103,7 +103,7 @@
 .file-size {
     flex: none;
     color: var(--ink-soft);
-    font-size: .8125rem;
+    font-size: var(--text-xs);
     white-space: nowrap;
 }
 
@@ -177,7 +177,7 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--panel-soft);
-    font-size: .875rem;
+    font-size: var(--text-sm);
     font-weight: 500;
     transition: border-color .2s;
 }

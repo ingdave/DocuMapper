@@ -127,9 +127,10 @@ function downloadAll(type) {
 export function guideDownload() {
     const guide = { tone: 'success', icon: 'notice-success guide-icon-mask', menu: 'download' };
     if (state.result.downloaded) {
+        // Fondo con degradado verde, título grande y texto en verde
         return {
-            ...guide, title: 'La descarga empezó',
-            text: 'Busca el ZIP en tu carpeta de descargas. Puedes descargarlo otra vez mientras no cierres esta página.',
+            ...guide, tone: 'downloaded', big: true, title: 'La descarga empezó',
+            text: 'Búscala en tu carpeta de Descargas. Además, puedes volver a descargarla mientras no cierres esta página.',
             action: 'Crear otro lote', run: askReset
         };
     }
