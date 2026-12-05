@@ -2,7 +2,7 @@
 import { state } from './state.js';
 import { STEPS } from './steps.js';
 import { $ } from '../shared/dom.js';
-import { pop } from '../shared/motion.js';
+import { pop, motion } from '../shared/motion.js';
 
 function getGuide() {
     if (state.busy) {
@@ -16,7 +16,7 @@ function getGuide() {
 
     const guide = STEPS[state.step].guide();
     if (state.error) {
-        return { ...guide, tone: 'error', icon: 'bi-exclamation-circle', title: 'Hay un problema por resolver', text: 'Arriba te explicamos cómo solucionarlo.' };
+        return { ...guide, tone: 'error', icon: 'notice-error guide-icon-mask', title: 'Hay un problema por resolver', text: 'Arriba te explicamos cómo solucionarlo.' };
     }
     return guide;
 }
@@ -40,11 +40,34 @@ function renderBusy() {
     }
 }
 
+// bounce: el ícono brinca hacia arriba sin parar, para señalar algo de arriba (paso 4).
+// Se crea una vez y se detiene cuando la barra deja de pedirlo. El rebote de entrada (pop)
+// cancela las animaciones del ícono: entonces el brinco se vuelve a crear y espera a que termine.
+let bouncing = null;
+
+function renderBounce(shouldBounce, delay = 0) {
+    const icon = $('guideIcon');
+    const gsap = motion();
+    const isAlive = bouncing?.getChildren().length > 0;
+    if (shouldBounce && gsap && !isAlive) {
+        bouncing = gsap.timeline({ repeat: -1, repeatDelay: .5, delay })
+            .to(icon, { y: -7, duration: .28, ease: 'power2.out' })
+            .to(icon, { y: 0, duration: .5, ease: 'bounce.out' });
+    } else if (!shouldBounce && bouncing) {
+        bouncing.kill();
+        bouncing = null;
+        globalThis.gsap?.set(icon, { clearProps: 'transform' });
+    }
+}
+
 export function renderGuide() {
     // Antes de cargar el Excel no hace falta: la zona de carga ya indica qué hacer
     const isStart = state.step === 1 && !state.excel && !state.busy;
     $('actionBar').hidden = isStart;
-    if (isStart) return;
+    if (isStart) {
+        renderBounce(false);
+        return;
+    }
 
     const guide = getGuide();
     $('actionBar').dataset.tone = guide.tone;
@@ -64,6 +87,8 @@ export function renderGuide() {
     // Un mensaje nuevo se anuncia con un rebote del ícono; el título grande también entra rebotando
     if (!state.busy && (isNewIcon || isNewTitle)) pop($('guideIcon'));
     if (!state.busy && isNewTitle && guide.big) pop($('guideTitle'), { from: .7, rotation: 0, origin: 'left center' });
+    // Después del rebote de entrada (.55 s), si hubo uno
+    renderBounce(Boolean(guide.bounce), !state.busy && (isNewIcon || isNewTitle) ? .6 : 0);
     // button: 'generate' pinta el botón de verde (paso 4)
     $('nextButton').classList.toggle('btn-generate', guide.button === 'generate');
     // menu: 'download' muestra «ZIP en Word» y «ZIP en PDF» (paso 5). Si además hay action,
