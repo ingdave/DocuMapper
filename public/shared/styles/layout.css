@@ -224,6 +224,13 @@
     text-align: left;
 }
 
+/* Íconos SVG propios de la barra lateral (guía, privacidad): toman el color del texto */
+.side-icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+}
+
 .side-action:hover:not(:disabled) {
     background: var(--hover);
 }
@@ -304,17 +311,38 @@
     }
 }
 
-@media (max-height: 700px) and (min-width: 861px) {
+/* Pantallas bajas, como un portátil de 1366 × 768 (unos 630 px visibles en el navegador):
+   el panel lateral cabe completo sin barra de desplazamiento */
+@media (max-height: 800px) and (min-width: 861px) {
     .app {
         --head-top: 1rem;
     }
 
     .sidebar {
-        gap: 1rem;
+        gap: .75rem;
+        padding-bottom: .75rem;
     }
 
     .step-link {
-        min-height: 3.5rem;
+        min-height: 3rem;
+        padding-block: .375rem;
+    }
+
+    .side-action {
+        min-height: 2.375rem;
+    }
+
+    .credit {
+        margin-top: .5rem;
+        padding-top: .625rem;
+    }
+
+    .sharebuttons {
+        margin-top: .5rem;
+    }
+
+    .sharebuttons a {
+        min-height: 2.25rem;
     }
 
     .stage-head {
