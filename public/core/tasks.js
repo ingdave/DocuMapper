@@ -1,8 +1,7 @@
-// Tareas largas (leer, generar, convertir) y errores que se muestran en el paso
+// Tareas largas (leer, generar, convertir) y errores, que se muestran en la barra de abajo
 import { state } from './state.js';
 import { render } from './screen.js';
 import { renderGuide } from './guide-bar.js';
-import { $ } from '../shared/dom.js';
 import { hideToast } from '../shared/toast.js';
 
 const SLOW_AFTER_MS = 8000;
@@ -31,17 +30,14 @@ export async function runTask(title, task) {
         }
     }, SLOW_AFTER_MS);
 
-    let failed = false;
     try {
         await task();
     } catch (error) {
-        failed = true;
         state.error = error.message;
     } finally {
         clearTimeout(slowTimer);
         state.busy = null;
         render();
-        if (failed) $('stage').scrollTop = 0;
     }
 }
 
@@ -49,5 +45,4 @@ export function showError(message) {
     if (state.busy) return;
     state.error = message;
     render();
-    $('stage').scrollTop = 0;
 }
