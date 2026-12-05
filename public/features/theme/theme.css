@@ -44,21 +44,104 @@
     box-shadow: 0 14px 32px var(--shadow);
 }
 
-/* Luna en modo claro (lleva al oscuro) y sol en modo oscuro (lleva al claro) */
-.theme-toggle svg {
+/* Luna en modo claro (lleva al oscuro) y sol en modo oscuro (lleva al claro).
+   Sirve para el botón flotante y para el de la barra lateral */
+#themeToggle svg {
     grid-area: 1 / 1;
     width: 1.25rem;
     height: 1.25rem;
     transition: transform .35s var(--ease), opacity .2s;
 }
 
-.theme-toggle .icon-sun,
-[data-theme="dark"] .theme-toggle .icon-moon {
+#themeToggle .icon-sun,
+[data-theme="dark"] #themeToggle .icon-moon {
     opacity: 0;
     transform: rotate(-90deg) scale(.5);
 }
 
-[data-theme="dark"] .theme-toggle .icon-sun {
+[data-theme="dark"] #themeToggle .icon-sun {
     opacity: 1;
     transform: none;
+}
+
+/* Mientras GSAP deforma la luna en sol (theme-motion.js), sin las transiciones de arriba */
+#themeToggle.theme-morphing svg {
+    transition: none;
+}
+
+/* En la barra lateral: los dos íconos ocupan el mismo lugar, del tamaño de los demás */
+.theme-icons {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+}
+
+#themeToggle .theme-icons svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* ===== Botón «Empezar de nuevo» =====
+   Fijo dentro de la esquina redondeada de arriba a la derecha del área de trabajo:
+   margen del área (.75rem) + su borde (1px) + .75rem de aire hasta el botón */
+.reset-float {
+    --inset: calc(.75rem + 1px + .75rem);
+    position: fixed;
+    z-index: 1030;
+    top: calc(var(--inset) + env(safe-area-inset-top, 0px));
+    right: calc(var(--inset) + env(safe-area-inset-right, 0px));
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    transition: opacity .2s;
+}
+
+.reset-float[hidden] {
+    display: none;
+}
+
+.reset-float svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    transition: transform .35s var(--ease);
+}
+
+/* Al pasar el puntero, la flecha gira hacia atrás */
+.reset-float:hover:not(:disabled) svg {
+    transform: rotate(-60deg);
+}
+
+.reset-float:disabled {
+    opacity: .5;
+}
+
+.reset-float:focus-visible {
+    outline: 3px solid var(--word);
+    outline-offset: 2px;
+}
+
+/* En celular el área de trabajo no tiene margen: el botón va en la barra de arriba,
+   que le deja libre su esquina */
+@media (max-width: 860px) {
+    .reset-float {
+        --inset: .5rem;
+    }
+
+    .sidebar-foot {
+        margin-right: 3.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reset-float svg {
+        transition: none;
+    }
 }
