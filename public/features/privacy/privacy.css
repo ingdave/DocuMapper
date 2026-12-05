@@ -37,12 +37,12 @@
 .privacy-lead {
     margin: 0;
     color: var(--ink-soft);
-    font-size: .9375rem;
+    font-size: var(--text-md);
 }
 
 .privacy-text {
     padding: 1.5rem 2rem;
-    font-size: .9375rem;
+    font-size: var(--text-md);
     line-height: 1.6;
 }
 
@@ -58,7 +58,7 @@
 .privacy-text h3 {
     margin: 0 0 .5rem;
     font-family: var(--privacy-font);
-    font-size: 1.25rem;
+    font-size: var(--text-xl);
     font-weight: 500;
     letter-spacing: 0;
 }
@@ -98,7 +98,7 @@
 
 .privacy-version {
     color: var(--ink-soft);
-    font-size: .875rem;
+    font-size: var(--text-sm);
 }
 
 .privacy-footer {
@@ -123,7 +123,7 @@
 .privacy-keep-hint {
     margin: .125rem 0 0;
     color: var(--ink-soft);
-    font-size: .8125rem;
+    font-size: var(--text-xs);
 }
 
 .privacy-accepted {
@@ -145,7 +145,7 @@
     gap: .5rem;
     margin: 0;
     color: var(--ink-soft);
-    font-size: .875rem;
+    font-size: var(--text-sm);
 }
 
 .privacy-note .bi {
