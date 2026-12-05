@@ -58,8 +58,8 @@ export function guideWord() {
             text: 'Corrige en Word las que están en amarillo y vuelve a cargar la plantilla.'
         };
     }
-    // Sin mensaje, como en el paso 1: la vista previa ya muestra las etiquetas
-    return { ...guide, tone: 'plain' };
+    // Sin mensaje, como en el paso 1: la vista previa ya muestra las etiquetas (verde: se puede seguir)
+    return { ...guide, tone: 'plain', ready: true };
 }
 
 export function initTemplate() {

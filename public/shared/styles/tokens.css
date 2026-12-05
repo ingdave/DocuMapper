@@ -63,7 +63,23 @@
     --gutter: clamp(1rem, 3vw, 2.5rem);
     --ease: cubic-bezier(.2, .7, .2, 1);
 
+    /* Escala de texto fluida: cada tamaño crece de su mínimo (768 px de ancho) a su máximo (1440 px).
+       Así ningún texto se pega ni se sale en las ventanas intermedias. Los íconos y los campos
+       de formulario (1rem, para que el celular no amplíe la página al escribir) no la usan */
+    --text-3xs: clamp(.625rem, .5536rem + .1488vw, .6875rem);
+    --text-2xs: clamp(.6875rem, .6161rem + .1488vw, .75rem);
+    --text-xs: clamp(.75rem, .6786rem + .1488vw, .8125rem);
+    --text-sm: clamp(.8125rem, .7411rem + .1488vw, .875rem);
+    --text-md: clamp(.875rem, .8036rem + .1488vw, .9375rem);
+    --text-base: clamp(.9375rem, .8661rem + .1488vw, 1rem);
+    --text-lg: clamp(1rem, .8571rem + .2976vw, 1.125rem);
+    --text-xl: clamp(1.0625rem, .8482rem + .4464vw, 1.25rem);
+    --text-2xl: clamp(1.1875rem, .9732rem + .4464vw, 1.375rem);
+    --text-3xl: clamp(1.25rem, .9643rem + .5952vw, 1.5rem);
+
     --bs-body-font-family: var(--body);
+    /* Texto general de la página y de Bootstrap, también fluido */
+    --bs-body-font-size: var(--text-base);
     --bs-body-color: var(--ink);
     --bs-body-bg: var(--panel);
     --bs-border-color: var(--line);

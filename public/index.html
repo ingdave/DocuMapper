@@ -85,17 +85,6 @@
 <body>
     <a class="skip-link" href="#stageTitle">Ir al paso actual</a>
 
-    <!-- Modo claro u oscuro: se arrastra a cualquier esquina (features/theme/theme.js) -->
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
-        </svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.5"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-        </svg>
-    </button>
-
     <div class="app">
         <!-- Panel lateral: avance del lote -->
         <aside class="sidebar">
@@ -140,15 +129,28 @@
             </nav>
 
             <div class="sidebar-foot">
-                <button type="button" class="side-action" id="helpButton" aria-label="Guía de uso">
-                    <i class="bi bi-question-circle" aria-hidden="true"></i><span>Guía de uso</span>
+                <!-- Modo claro u oscuro (features/theme/theme.js): luna en claro, sol en oscuro -->
+                <button type="button" class="side-action" id="themeToggle" aria-label="Cambiar a modo oscuro">
+                    <i class="theme-icons" aria-hidden="true">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+                        </svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="4.5"/>
+                            <!-- Un rayo por trazo: al cambiar de tema salen uno tras otro (features/theme/theme-motion.js) -->
+                            <g class="sun-rays">
+                                <path d="M12 2v2"/><path d="M17.66 6.34l1.41-1.41"/><path d="M20 12h2"/><path d="M17.66 17.66l1.41 1.41"/>
+                                <path d="M12 20v2"/><path d="M4.93 19.07l1.41-1.41"/><path d="M2 12h2"/><path d="M4.93 4.93l1.41 1.41"/>
+                            </g>
+                        </svg>
+                    </i><span id="themeLabel">Modo oscuro</span>
                 </button>
-                <button type="button" class="side-action" id="resetButton" aria-label="Empezar de nuevo">
-                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Empezar de nuevo</span>
+                <button type="button" class="side-action" id="helpButton" aria-label="Guía de uso">
+                    <svg class="side-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2 2.16267C21.6299 1.68703 20.9611 1.34431 20.242 1.15941C19.523 0.9745 18.7718 0.952043 18.043 1.09367L16.279 1.52567C15.3584 1.69436 14.5262 2.1805 13.9271 2.89949C13.3279 3.61847 12.9999 4.52478 13 5.46067V20.9277C12.3369 21.0247 11.6631 21.0247 11 20.9277V5.46067C11.0033 4.53341 10.6828 3.63408 10.0939 2.91787C9.50493 2.20167 8.68444 1.71352 7.774 1.53767L5.9 1.08167C5.17916 0.949761 4.43813 0.977917 3.72938 1.16414C3.02062 1.35037 2.36147 1.69011 1.79857 2.15932C1.23567 2.62853 0.782786 3.21574 0.471982 3.87937C0.161178 4.54301 4.88125e-05 5.26686 0 5.99967L0 16.7927C5.74559e-05 17.9635 0.410977 19.0971 1.16113 19.996C1.91129 20.8949 2.95311 21.5021 4.105 21.7117L10.391 22.8547C11.455 23.048 12.545 23.048 13.609 22.8547L19.9 21.7117C21.051 21.5011 22.0916 20.8934 22.8408 19.9946C23.5899 19.0958 24.0002 17.9628 24 16.7927V5.99967C24.0005 5.26711 23.8394 4.54347 23.5283 3.88026C23.2171 3.21705 22.7636 2.6306 22.2 2.16267Z"/></svg><span>Guía de uso</span>
                 </button>
                 <!-- Se abre en otra pestaña para no perder el trabajo cargado -->
                 <a class="side-action" href="privacidad.html" target="_blank" rel="noopener" aria-label="Política de privacidad (se abre en otra pestaña)">
-                    <i class="bi bi-shield-lock" aria-hidden="true"></i><span>Política de privacidad</span>
+                    <svg class="side-icon" viewBox="0 0 24 29" fill="currentColor" aria-hidden="true"><path d="M22.8675 4.78472C22.1325 3.75377 21.0964 2.98359 19.8976 2.58334L12.3795 0.066606C12.1325 -0.0182957 11.8675 -0.0182957 11.6205 0.066606L4.10241 2.5894C2.90964 2.98965 1.86747 3.75983 1.13253 4.79078C0.39759 5.81567 0 7.0528 0 8.32027V14.4999C0 23.639 11.0422 28.6845 11.512 28.8968C11.6687 28.9635 11.8313 28.9999 12 28.9999C12.1687 28.9999 12.3373 28.9635 12.488 28.8968C12.9578 28.6845 24 23.639 24 14.4999V8.32027C24 7.0528 23.6084 5.81567 22.8675 4.79078V4.78472ZM15.5723 13.7297C15.3012 14.2088 14.9157 14.6212 14.4458 14.9305C14.4458 14.9305 14.4398 14.9365 14.4337 14.9365C14.4217 14.9365 14.4157 14.9547 14.4036 14.9608C14.253 15.0578 13.759 15.4278 13.759 15.9129C13.759 16.204 13.9337 16.5436 14.4759 16.8893C14.7952 17.1015 14.988 17.3623 14.988 17.6473C14.988 18.0051 14.6747 18.3326 14.1807 18.5631L12.4699 19.4666L10.8976 18.6601C10.2711 18.4296 9.86145 18.0597 9.86145 17.6473C9.86145 17.3502 10.0723 17.0712 10.4217 16.859C10.4217 16.859 11.9277 15.925 10.3554 14.9123C9.43374 14.2876 8.83133 13.2688 8.83133 12.1105C8.83133 11.0735 9.30723 10.1517 10.0602 9.52102H10.0663C10.3614 9.27238 10.6988 9.07225 11.0663 8.93277L12.4639 8.11408L13.8434 8.96309C15.1084 9.4907 16 10.6975 16 12.1105C16 12.6988 15.8434 13.2446 15.5723 13.7297Z"/></svg><span>Política de privacidad</span>
                 </a>
                 <div class="credit credit-side">
                     <p>
@@ -173,7 +175,6 @@
             </header>
 
             <div class="stage" id="stage">
-                <div class="notice notice-error" id="stageError" role="alert" hidden></div>
 
                 <!-- Paso 1: Excel -->
                 <section id="step1" aria-labelledby="stageTitle">
@@ -185,11 +186,36 @@
                         </button>
                         <div class="example">
                             <h2>Así debe verse tu Excel</h2>
-                            <div class="mini-sheet" aria-hidden="true">
-                                <span class="corner"></span><span class="col">A</span><span class="col">B</span><span class="col">C</span>
-                                <span class="num">1</span><b>Nombre</b><b>Ciudad</b><b>Valor</b>
-                                <span class="num">2</span><span>Ana</span><span>Bogotá</span><span>850000</span>
-                                <span class="num">3</span><span>Bruno</span><span>Medellín</span><span>975000</span>
+                            <!-- Ventana de Excel con los datos abiertos (decorativa). A1 está seleccionada -->
+                            <div class="mini-app mini-xls" aria-hidden="true">
+                                <div class="mini-app-title">
+                                    <img src="assets/images/excellogo.png" alt="" width="16" height="16">
+                                    <span>datos.xlsx - Excel</span>
+                                    <span class="mini-app-controls"><i class="bi bi-dash-lg"></i><i class="bi bi-square"></i><i class="bi bi-x-lg"></i></span>
+                                </div>
+                                <div class="mini-app-tabs"><span>Archivo</span><span class="active">Inicio</span><span>Insertar</span><span>Fórmulas</span><span>Datos</span></div>
+                                <div class="mini-app-ribbon">
+                                    <span class="mini-app-field">Calibri</span><span class="mini-app-field">11</span>
+                                    <span class="mini-app-sep"></span>
+                                    <b>N</b><i>K</i><u>S</u>
+                                    <span class="mini-app-sep"></span>
+                                    <i class="bi bi-currency-dollar"></i><i class="bi bi-percent"></i><i class="bi bi-funnel"></i>
+                                </div>
+                                <div class="mini-xls-formula">
+                                    <span class="mini-app-field">A1</span>
+                                    <span class="mini-xls-fx">fx</span>
+                                    <span class="mini-xls-value">Nombre</span>
+                                </div>
+                                <div class="mini-sheet">
+                                    <span class="corner"></span><span class="col on">A</span><span class="col">B</span><span class="col">C</span><span class="col">D</span><span class="col">E</span>
+                                    <span class="num on">1</span><b class="selected">Nombre</b><b>Ciudad</b><b>Valor</b><span></span><span></span>
+                                    <span class="num">2</span><span>Ana</span><span>Bogotá</span><span>850000</span><span></span><span></span>
+                                    <span class="num">3</span><span>Bruno</span><span>Medellín</span><span>975000</span><span></span><span></span>
+                                    <span class="num">4</span><span></span><span></span><span></span><span></span><span></span>
+                                    <span class="num">5</span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="mini-xls-sheets"><i class="bi bi-caret-left-fill"></i><i class="bi bi-caret-right-fill"></i><span class="active">Hoja1</span><span>Hoja2</span><i class="bi bi-plus-circle"></i></div>
+                                <div class="mini-app-status"><span>Listo</span><span>100 %</span></div>
                             </div>
                             <div>
                                 <ul class="rules">
@@ -235,9 +261,33 @@
                         </button>
                         <div class="example">
                             <h2>Así debe verse tu plantilla</h2>
-                            <div class="mini-doc" aria-hidden="true">
-                                <p>Hola, <code class="tag">{Nombre}</code>:</p>
-                                <p>El valor de tu servicio en <code class="tag">{Ciudad}</code> es <code class="tag">{Valor_Total}</code>.</p>
+                            <!-- Ventana de Word con la plantilla abierta (decorativa) -->
+                            <div class="mini-app mini-doc" aria-hidden="true">
+                                <div class="mini-app-title">
+                                    <img src="assets/images/wordlogo.png" alt="" width="16" height="16">
+                                    <span>plantilla.docx - Word</span>
+                                    <span class="mini-app-controls"><i class="bi bi-dash-lg"></i><i class="bi bi-square"></i><i class="bi bi-x-lg"></i></span>
+                                </div>
+                                <div class="mini-app-tabs"><span>Archivo</span><span class="active">Inicio</span><span>Insertar</span><span>Diseño</span><span>Referencias</span></div>
+                                <div class="mini-app-ribbon">
+                                    <span class="mini-app-field">Calibri</span><span class="mini-app-field">11</span>
+                                    <span class="mini-app-sep"></span>
+                                    <b>N</b><i>K</i><u>S</u>
+                                    <span class="mini-app-sep"></span>
+                                    <i class="bi bi-text-left"></i><i class="bi bi-text-center"></i><i class="bi bi-list-ul"></i>
+                                </div>
+                                <div class="mini-doc-canvas">
+                                    <span class="mini-doc-ruler-corner"></span>
+                                    <span class="mini-doc-ruler mini-doc-ruler-h"></span>
+                                    <span class="mini-doc-ruler mini-doc-ruler-v"></span>
+                                    <div class="mini-doc-page">
+                                        <p>Hola, <code class="tag">{Nombre}</code>:</p>
+                                        <p>El valor de tu servicio en <code class="tag">{Ciudad}</code> es <code class="tag">{Valor_Total}</code>.</p>
+                                        <!-- Espacio en blanco y la firma al final de la hoja -->
+                                        <p class="mini-doc-sign"><code class="tag">{Firma}</code></p>
+                                    </div>
+                                </div>
+                                <div class="mini-app-status"><span>Página 1 de 1</span><span>12 palabras</span><span>Español (Colombia)</span></div>
                             </div>
                             <div>
                                 <ul class="rules">
@@ -267,7 +317,7 @@
                             <div id="wordPreview" role="region" aria-labelledby="wordPreviewTitle" hidden>
                                 <p class="preview-legend" id="legendInvalid" hidden><span class="legend-mark invalid" aria-hidden="true">{ }</span> No se llenará</p>
                                 <div class="word-canvas" tabindex="0" aria-label="Documento de la plantilla"><div id="wordPages"></div></div>
-                                <p class="hint">La vista previa es aproximada: algunos detalles pueden verse distintos en Word.</p>
+                                <p class="notice notice-info preview-note">La vista previa es aproximada: algunos detalles pueden verse distintos en Word.</p>
                             </div>
                         </div>
                     </div>
@@ -277,7 +327,7 @@
                 <!-- Paso 3: conexión de campos -->
                 <section id="step3" aria-labelledby="stageTitle" hidden>
                     <div class="split split-work">
-                        <div>
+                        <div class="map-panel">
                             <div class="map-head">
                                 <div class="map-progress">
                                     <p id="mapProgressText"></p>
@@ -312,12 +362,13 @@
                         <form class="name-form" id="nameForm">
                             <div>
                                 <label class="form-label" for="initialNameInput">¿Con qué texto empieza el nombre?</label>
-                                <input type="text" id="initialNameInput" class="form-control" maxlength="80" placeholder="Informe_supervision" aria-describedby="prefixHint" autocomplete="off">
-                                <p class="hint" id="prefixHint"></p>
+                                <input type="text" id="initialNameInput" class="form-control" maxlength="80" placeholder="Ej.: Informe_supervision" aria-describedby="prefixHint" autocomplete="off">
+                                <p class="hint" id="prefixHint" hidden>Quitaremos los caracteres que no se pueden usar en el nombre. Revisa el resultado.</p>
                             </div>
                             <div>
                                 <label class="form-label" for="monthSelect">¿De qué mes son?</label>
                                 <select id="monthSelect" class="form-select">
+                                    <option value="" selected>Selecciona mes</option>
                                     <option value="ENE">Enero</option>
                                     <option value="FEB">Febrero</option>
                                     <option value="MAR">Marzo</option>
@@ -333,15 +384,52 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="form-label" for="filenameColumnSelect">¿Qué columna distingue cada archivo?</label>
-                                <select id="filenameColumnSelect" class="form-select" aria-describedby="columnHint"></select>
+                                <label class="form-label" for="filenameColumnSelect">¿Qué columna distingue cada archivo? <span class="required-mark" aria-hidden="true"></span></label>
+                                <select id="filenameColumnSelect" class="form-select" aria-describedby="columnHint" required></select>
                                 <p class="hint" id="columnHint">Elige un dato que no se repita, como un nombre o un código.</p>
                             </div>
                         </form>
                         <aside class="preview" aria-labelledby="namesTitle">
-                            <h2 id="namesTitle">Así se llamarán</h2>
-                            <ul class="name-list" id="namePreview"></ul>
-                            <div class="notice notice-warn" id="nameWarning" hidden></div>
+                            <h2 id="namesTitle">Así se llamarán tus Archivos</h2>
+                            <!-- Ventana del Explorador de archivos: los documentos dentro de la carpeta del ZIP -->
+                            <div class="explorer">
+                                <div class="explorer-title" aria-hidden="true">
+                                    <span class="folder-icon"></span>
+                                    <span class="explorer-name">Explorador de archivos</span>
+                                    <span class="explorer-controls"><i class="bi bi-dash-lg"></i><i class="bi bi-square"></i><i class="bi bi-x-lg"></i></span>
+                                </div>
+                                <!-- Como en Windows 11: atrás, adelante (inactivo), subir, actualizar y la ruta -->
+                                <div class="explorer-address" aria-hidden="true">
+                                    <i class="bi bi-arrow-left"></i>
+                                    <i class="bi bi-arrow-right off"></i>
+                                    <i class="bi bi-arrow-up"></i>
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                    <span class="explorer-path">
+                                        <i class="bi bi-display"></i>
+                                        <i class="bi bi-chevron-right"></i>
+                                        <span>Descargas</span>
+                                        <i class="bi bi-chevron-right"></i>
+                                    </span>
+                                </div>
+                                <div class="explorer-body">
+                                    <!-- Acceso rápido, con Descargas elegida (decorativo) -->
+                                    <ul class="explorer-nav" aria-hidden="true">
+                                        <li><i class="bi bi-display-fill nav-desktop"></i>Desktop<i class="bi bi-pin-angle-fill"></i></li>
+                                        <li class="on"><i class="bi bi-download nav-downloads"></i>Descargas<i class="bi bi-pin-angle-fill"></i></li>
+                                        <li><i class="bi bi-file-earmark-text-fill nav-docs"></i>Documentos<i class="bi bi-pin-angle-fill"></i></li>
+                                        <li><i class="bi bi-image-fill nav-images"></i>Imágenes<i class="bi bi-pin-angle-fill"></i></li>
+                                        <li><i class="bi bi-music-note-beamed nav-music"></i>Música<i class="bi bi-pin-angle-fill"></i></li>
+                                        <li><i class="bi bi-play-btn-fill nav-videos"></i>Vídeos<i class="bi bi-pin-angle-fill"></i></li>
+                                    </ul>
+                                    <div class="explorer-files">
+                                        <div class="explorer-head" aria-hidden="true"><span>Nombre</span><span class="explorer-type">Tipo</span></div>
+                                        <ul class="name-list" id="namePreview"></ul>
+                                    </div>
+                                </div>
+                                <p class="explorer-status" id="nameCount"></p>
+                            </div>
+                            <!-- Nombres repetidos: cuántos documentos se perderían (solo texto, en amarillo) -->
+                            <p class="name-alert" id="nameWarning" role="status" hidden></p>
                         </aside>
                     </div>
                 </section>
@@ -349,21 +437,18 @@
                 <!-- Paso 5: descargas -->
                 <section id="step5" aria-labelledby="stageTitle" hidden>
                     <div class="notice notice-warn" id="resultWarning" hidden></div>
-                    <div class="download-options">
-                        <button type="button" class="download-card card-word" id="downloadDocx">
-                            <i class="bi bi-file-earmark-word" aria-hidden="true"></i>
-                            <span><strong>Todos en Word</strong> <span>Un ZIP con archivos .docx que puedes editar</span></span>
-                        </button>
-                        <button type="button" class="download-card card-pdf" id="downloadPdf">
-                            <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
-                            <span><strong>Todos en PDF</strong> <span>Un ZIP listo para enviar. La conversión usa un servicio externo (ConvertAPI)</span></span>
-                        </button>
-                    </div>
                     <div class="list-head" id="listHead">
                         <h2 class="block-title" id="fileListTitle">Documentos</h2>
-                        <input type="search" id="fileFilter" class="form-control" placeholder="Buscar por nombre" aria-label="Buscar un documento por nombre">
+                        <div class="list-tools">
+                            <input type="search" id="fileFilter" class="form-control" placeholder="Buscar por nombre" aria-label="Buscar un documento por nombre">
+                            <!-- Ver los documentos en lista o en tarjetas -->
+                            <div class="view-switch" role="group" aria-label="Cómo ver los documentos">
+                                <button type="button" class="view-btn" data-view="list" aria-pressed="true" aria-label="Ver en lista" title="Lista"><i class="bi bi-list-ul" aria-hidden="true"></i></button>
+                                <button type="button" class="view-btn" data-view="cards" aria-pressed="false" aria-label="Ver en tarjetas" title="Tarjetas"><i class="bi bi-grid" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
                     </div>
-                    <ul class="file-list" id="downloadList"></ul>
+                    <ul class="file-list" id="downloadList" data-view="list"></ul>
                     <p class="hint" id="filterEmpty" hidden>Ningún documento coincide con tu búsqueda.</p>
                 </section>
 
@@ -387,13 +472,54 @@
             <footer class="action-bar" id="actionBar">
                 <div class="guide" id="guideBox" role="status">
                     <i class="guide-icon" id="guideIcon" aria-hidden="true"></i>
+                    <!-- Reloj de las tareas largas: las agujas giran, los puntos se encienden en orden
+                         y el arco sólido crece con el avance (--progress-value, de 0 a 100) -->
+                    <svg class="busy-clock" id="busyIcon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                        <defs>
+                            <mask id="busyClockHands">
+                                <rect width="24" height="24" fill="#fff"/>
+                                <g fill="#000">
+                                    <circle cx="12" cy="12" r="2"/>
+                                    <rect class="busy-hand busy-hand-long" x="11" y="6" width="2" height="6" rx="1"/>
+                                    <rect class="busy-hand busy-hand-short" x="12" y="11" width="5" height="2" rx="1"/>
+                                </g>
+                            </mask>
+                        </defs>
+                        <g class="busy-dots">
+                            <circle cx="12" cy="1" r="1" style="--i:0"/>
+                            <circle cx="12" cy="1" r="1" style="--i:1" transform="rotate(22.5 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:2" transform="rotate(45 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:3" transform="rotate(67.5 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:4" transform="rotate(90 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:5" transform="rotate(112.5 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:6" transform="rotate(135 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:7" transform="rotate(157.5 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:8" transform="rotate(180 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:9" transform="rotate(202.5 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:10" transform="rotate(225 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:11" transform="rotate(247.5 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:12" transform="rotate(270 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:13" transform="rotate(292.5 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:14" transform="rotate(315 12 12)"/>
+                            <circle cx="12" cy="1" r="1" style="--i:15" transform="rotate(337.5 12 12)"/>
+                        </g>
+                        <circle class="busy-arc" cx="12" cy="12" r="9.75" pathLength="100" transform="rotate(-90 12 12)"/>
+                        <circle cx="12" cy="12" r="8" mask="url(#busyClockHands)"/>
+                    </svg>
                     <div>
                         <p class="guide-title" id="guideTitle"></p>
                         <p class="guide-text" id="guideText"></p>
                     </div>
                 </div>
                 <div class="actions">
+                    <!-- Empezar de nuevo: aparece con algo cargado. Al final del paso 5 es el botón principal -->
+                    <button type="button" class="btn btn-quiet" id="resetButton" aria-label="Empezar de nuevo" title="Empezar de nuevo" hidden><svg class="reset-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C9.0455 0.00210637 6.19613 1.09662 4 3.073V1C4 0.734784 3.89464 0.48043 3.70711 0.292893C3.51957 0.105357 3.26522 0 3 0C2.73478 0 2.48043 0.105357 2.29289 0.292893C2.10536 0.48043 2 0.734784 2 1V4C2 4.79565 2.31607 5.55871 2.87868 6.12132C3.44129 6.68393 4.20435 7 5 7H8C8.26522 7 8.51957 6.89464 8.70711 6.70711C8.89464 6.51957 9 6.26522 9 6C9 5.73478 8.89464 5.48043 8.70711 5.29289C8.51957 5.10536 8.26522 5 8 5H5C4.96628 4.995 4.93289 4.98799 4.9 4.979C6.52952 3.33783 8.67813 2.31308 10.9791 2.07967C13.28 1.84626 15.5906 2.41866 17.5165 3.69916C19.4424 4.97967 20.8642 6.88889 21.5392 9.10095C22.2142 11.313 22.1005 13.6908 21.2176 15.8283C20.3347 17.9659 18.7372 19.7308 16.698 20.8218C14.6587 21.9127 12.304 22.2621 10.0358 21.8102C7.76764 21.3584 5.72659 20.1333 4.26106 18.3442C2.79553 16.5551 1.99637 14.3127 2 12C2 11.7348 1.89464 11.4804 1.70711 11.2929C1.51957 11.1054 1.26522 11 1 11C0.734784 11 0.48043 11.1054 0.292893 11.2929C0.105357 11.4804 0 11.7348 0 12C0 14.3734 0.703788 16.6935 2.02236 18.6668C3.34094 20.6402 5.21509 22.1783 7.4078 23.0866C9.60051 23.9948 12.0133 24.2324 14.3411 23.7694C16.6689 23.3064 18.8071 22.1635 20.4853 20.4853C22.1635 18.8071 23.3064 16.6689 23.7694 14.3411C24.2324 12.0133 23.9948 9.60051 23.0866 7.4078C22.1783 5.21509 20.6402 3.34094 18.6668 2.02236C16.6935 0.703788 14.3734 0 12 0Z"/></svg><span>Empezar de nuevo</span></button>
                     <button type="button" class="btn btn-quiet" id="backButton">Atrás</button>
+                    <!-- Paso 5: descargar todos los documentos en un ZIP, en Word o en PDF -->
+                    <div class="download-actions" id="downloadMenu" hidden>
+                        <button type="button" class="btn btn-main btn-word" id="downloadDocx">ZIP en Word</button>
+                        <button type="button" class="btn btn-main btn-pdf" id="downloadPdf" title="La conversión usa un servicio externo (ConvertAPI)">ZIP en PDF</button>
+                    </div>
                     <button type="button" class="btn btn-main" id="nextButton"></button>
                 </div>
             </footer>
@@ -471,15 +597,28 @@
     </div>
 
     <!-- Confirmación antes de borrar el avance -->
-    <div class="modal fade" id="resetModal" tabindex="-1" aria-labelledby="resetTitle" aria-hidden="true">
+    <!-- Paso 5: ver un documento generado sin descargarlo. Solo muestra el documento:
+         se cierra con Esc o al hacer clic fuera -->
+    <div class="modal fade doc-modal" id="docModal" tabindex="-1" aria-label="Vista previa del documento" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-body doc-modal-body">
+                    <p class="doc-modal-status" id="docModalStatus" role="status"></p>
+                    <div class="doc-modal-pages" id="docModalPages"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="resetModal" tabindex="-1" aria-labelledby="resetTitle" aria-describedby="resetText" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-body">
                     <h2 id="resetTitle">¿Empezar de nuevo?</h2>
-                    <p>Se quitarán de la app el Excel, la plantilla, las conexiones y la lista de descargas. Los archivos de tu equipo no cambian.</p>
+                    <p class="modal-warning" id="resetText">Se borrará lo que hiciste aquí: el Excel y la plantilla que cargaste, las conexiones y los documentos generados. Tus archivos guardados en el equipo no se tocan.</p>
                     <div class="modal-actions">
                         <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Seguir aquí</button>
-                        <button type="button" class="btn btn-main" id="confirmReset" data-bs-dismiss="modal">Empezar de nuevo</button>
+                        <button type="button" class="btn btn-main btn-danger-main" id="confirmReset" data-bs-dismiss="modal">Aceptar</button>
                     </div>
                 </div>
             </div>
@@ -588,7 +727,7 @@
                     <p class="hint"><a href="privacidad.html" target="_blank" rel="noopener">Nuestra política de tratamiento de datos</a> · <a href="https://www.convertapi.com/static/docs/compliance/CONVERTAPI_PRIVACY_POLICY_AND_DATA_PROCESSING_TERMS.pdf" target="_blank" rel="noopener noreferrer">Política de privacidad de ConvertAPI</a> (en inglés)</p>
                     <div class="modal-actions">
                         <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="button" class="btn btn-main" id="confirmPdf" data-bs-dismiss="modal">Enviar y convertir</button>
+                        <button type="button" class="btn btn-main btn-pdf" id="confirmPdf" data-bs-dismiss="modal">Enviar y convertir</button>
                     </div>
                 </div>
             </div>
@@ -603,6 +742,9 @@
 
     <!-- Bootstrap 5 JS -->
     <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <!-- GSAP y MorphSVG: animación de los íconos (shared/motion.js). Sin ellos la página funciona igual -->
+    <script src="vendor/gsap/gsap.min.js"></script>
+    <script src="vendor/gsap/MorphSVGPlugin.min.js"></script>
     <!-- Librerías que procesan los archivos en el navegador, servidas desde este mismo sitio -->
     <script type="importmap">
         {

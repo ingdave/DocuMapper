@@ -2,7 +2,6 @@
 // y la generación del paso 4. Todo ocurre en el equipo del usuario.
 import { isEmpty } from './utils.js';
 
-export const DEFAULT_PREFIX = 'Informe_supervision';
 export const MONTHS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 
 // Formato colombiano: punto para miles y coma para decimales
@@ -28,12 +27,26 @@ export function formatValue(value, format) {
 // Quita los caracteres que no se pueden usar en nombres de archivo
 export const cleanPrefix = text => String(text || '').replace(/[\\/:*?"<>|#%]/g, '').replace(/^[.\s]+/, '').trim();
 
-// PREFIJO_MES_valor.docx. index empieza en 0.
+// PREFIJO_MES_valor.docx: el prefijo y el mes son opcionales y se omiten si están vacíos.
+// index empieza en 0.
 export function buildFilename(row, index, { column, prefix, month } = {}) {
-    const source = column && row[column] ? row[column] : Object.values(row)[0] || `doc_${index + 1}`;
-    const name = String(source).trim()
+    const source = column && row[column] ? row[column] : Object.values(row)[0];
+    const name = String(source ?? '').trim()
         .replace(/\s+/g, '_')
         .replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ_]/g, '')
-        .substring(0, 50);
-    return `${cleanPrefix(prefix) || DEFAULT_PREFIX}_${month || MONTHS[new Date().getMonth()]}_${name}.docx`;
+        .substring(0, 50) || `doc_${index + 1}`;
+    return `${[cleanPrefix(prefix), month, name].filter(Boolean).join('_')}.docx`;
+}
+
+// Tamaño de un archivo para mostrarlo: 850 B, 18 KB, 9,4 KB, 1,2 MB (coma decimal, como en Colombia)
+export function formatSize(bytes) {
+    const units = ['B', 'KB', 'MB', 'GB'];
+    let size = Math.max(0, Number(bytes) || 0);
+    let unit = 0;
+    while (size >= 1024 && unit < units.length - 1) {
+        size /= 1024;
+        unit++;
+    }
+    const decimals = unit > 0 && size < 10 ? 1 : 0;
+    return `${size.toFixed(decimals).replace('.', ',').replace(/,0$/, '')} ${units[unit]}`;
 }

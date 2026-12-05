@@ -3,35 +3,7 @@ import { state } from '../../core/state.js';
 import { render } from '../../core/screen.js';
 import { $, el } from '../../shared/dom.js';
 import { fitPages } from '../../shared/pages.js';
-
-// Librerías que dibujan la plantilla en el navegador. Se descargan con la primera plantilla,
-// desde este mismo sitio (public/vendor/preview, generado con pnpm run vendor).
-const PREVIEW_LIBS = ['vendor/preview/jszip.min.js', 'vendor/preview/docx-preview.min.js'];
-
-let previewLibs = null;
-
-function loadScript(src) {
-    return new Promise((resolve, reject) => {
-        const script = el('script');
-        script.src = src;
-        script.onload = resolve;
-        script.onerror = () => {
-            script.remove();
-            reject(new Error(`No se pudo cargar ${src}`));
-        };
-        document.head.appendChild(script);
-    });
-}
-
-function loadPreviewLibs() {
-    previewLibs ??= PREVIEW_LIBS
-        .reduce((ready, lib) => ready.then(() => loadScript(lib)), Promise.resolve())
-        .catch(error => {
-            previewLibs = null; // permite intentarlo con la siguiente plantilla
-            throw error;
-        });
-    return previewLibs;
-}
+import { renderDocx } from '../../shared/docx-view.js';
 
 export function clearWordPreview() {
     $('wordPages').shadowRoot?.replaceChildren();
@@ -48,19 +20,10 @@ export async function renderWordPreview() {
     clearWordPreview();
 
     try {
-        await loadPreviewLibs();
-        const styles = el('div');
-        const pages = el('div', 'pages');
-        await docx.renderAsync(word.file, pages, styles, {
-            inWrapper: false,
-            ignoreLastRenderedPageBreak: false,
-            useBase64URL: true,
-            renderAltChunks: false // el HTML incrustado en un Word podría ejecutar código
-        });
+        const { styles, pages } = await renderDocx(word.file);
         // Mientras se dibujaba, se pudo cambiar la plantilla o empezar de nuevo
         if (state.word !== word) return;
 
-        pages.querySelectorAll('a').forEach(link => link.removeAttribute('href'));
         word.invalid = markTags(pages, word.tags);
 
         // Dentro del shadow DOM, los estilos de la app y los de la plantilla no se mezclan

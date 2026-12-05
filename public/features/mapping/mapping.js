@@ -6,6 +6,7 @@ import { $, el, addOption } from '../../shared/dom.js';
 import { plural, isEmpty } from '../../shared/utils.js';
 import { formatValue } from '../../shared/format.js';
 import { copyPages, fitPages } from '../../shared/pages.js';
+import { jelly, hop } from '../../shared/motion.js';
 
 // Sin tildes, sin mayúsculas y sin signos: «Fecha Inicio» y «fechainicio» coinciden
 const normalizeName = text => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -91,10 +92,16 @@ function buildMappingRows() {
         note.id = `note-${index}`;
 
         columnSelect.addEventListener('change', () => {
+            const wasConnected = row.classList.contains('connected');
             assignColumn(tag, columnSelect.value);
             markOutdated();
             updateMappingRow(row);
             render();
+            // Recién conectada: la etiqueta y la columna se deforman como si se unieran de golpe
+            if (!wasConnected && columnSelect.value) {
+                jelly(label, .1);
+                jelly(columnSelect, .06);
+            }
         });
         formatSelect.addEventListener('change', () => {
             state.formats[tag] = formatSelect.value;
@@ -139,7 +146,10 @@ export function renderMapping() {
     const connected = total - pendingTags().length;
     $('mapProgressText').textContent = `${connected} de ${plural(total, 'campo conectado', 'campos conectados')}`;
     $('mapProgressFill').style.transform = `scaleX(${connected / total})`;
-    $('mapDone').hidden = connected < total;
+    // Al conectar el último campo, el ícono de listo aparece brincando
+    const isAllDone = connected === total;
+    if (isAllDone && $('mapDone').hidden) hop($('mapDone'), 10);
+    $('mapDone').hidden = !isAllDone;
 
     const { rows } = state.excel;
     $('previewTitle').textContent = `Documento ${state.previewIndex + 1} de ${rows.length}`;
@@ -215,7 +225,7 @@ export function guideMapping() {
     const pending = pendingTags();
     // Sin mensaje: la barra fija de arriba ya dice cuántos faltan y marca cuando están todos
     if (pending.length) return { tone: 'plain', action: 'Ir al campo pendiente', run: focusNextPending };
-    return { tone: 'plain', action: 'Siguiente', run: () => goToStep(4) };
+    return { tone: 'plain', action: 'Siguiente', run: () => goToStep(4), ready: true };
 }
 
 export function resetMapping() {

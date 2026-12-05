@@ -10,6 +10,7 @@
     font-weight: 600;
 }
 
+/* Botón principal: azul. Apagado (esperando otra acción), gris en los dos temas */
 .btn-main {
     --bs-btn-color: var(--on-accent);
     --bs-btn-bg: var(--brand);
@@ -20,9 +21,89 @@
     --bs-btn-active-color: var(--on-accent);
     --bs-btn-active-bg: var(--brand-deep);
     --bs-btn-active-border-color: var(--brand-deep);
-    --bs-btn-disabled-color: var(--on-accent);
-    --bs-btn-disabled-bg: var(--brand);
-    --bs-btn-disabled-border-color: var(--brand);
+    --bs-btn-disabled-color: var(--ink-soft);
+    --bs-btn-disabled-bg: var(--line);
+    --bs-btn-disabled-border-color: var(--line);
+    --bs-btn-disabled-opacity: 1;
+}
+
+/* Verde: todo está bien para seguir (Siguiente con todo listo, Generar). Texto blanco en los dos temas */
+.btn-main.btn-ready {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #005524;
+    --bs-btn-border-color: #005524;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #003d1a;
+    --bs-btn-hover-border-color: #003d1a;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #003d1a;
+    --bs-btn-active-border-color: #003d1a;
+}
+
+/* Rojo: confirma una acción que borra algo (Aceptar en «¿Empezar de nuevo?»).
+   Mismo rojo que «ZIP en PDF» */
+.btn-main.btn-danger-main {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #c62828;
+    --bs-btn-border-color: #c62828;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #9f1d1d;
+    --bs-btn-hover-border-color: #9f1d1d;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #9f1d1d;
+    --bs-btn-active-border-color: #9f1d1d;
+}
+
+/* «ZIP en Word» azul de Word y «ZIP en PDF» rojo, con texto blanco en los dos temas.
+   Solo como botón principal: después de descargar pasan a .btn-quiet */
+.btn-main.btn-word {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #185abd;
+    --bs-btn-border-color: #185abd;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #12468f;
+    --bs-btn-hover-border-color: #12468f;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #12468f;
+    --bs-btn-active-border-color: #12468f;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #185abd;
+    --bs-btn-disabled-border-color: #185abd;
+}
+
+.btn-main.btn-pdf {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #c62828;
+    --bs-btn-border-color: #c62828;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #9f1d1d;
+    --bs-btn-hover-border-color: #9f1d1d;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #9f1d1d;
+    --bs-btn-active-border-color: #9f1d1d;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #c62828;
+    --bs-btn-disabled-border-color: #c62828;
+}
+
+/* Ya descargados (en segundo plano): solo al pasar el puntero se rellenan de su color.
+   .btn de más para ganarle a «.action-bar .btn-quiet», que cambia el fondo del hover */
+.btn.btn-quiet.btn-word {
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #185abd;
+    --bs-btn-hover-border-color: #185abd;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #12468f;
+    --bs-btn-active-border-color: #12468f;
+}
+
+.btn.btn-quiet.btn-pdf {
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #c62828;
+    --bs-btn-hover-border-color: #c62828;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #9f1d1d;
+    --bs-btn-active-border-color: #9f1d1d;
 }
 
 .btn-quiet {
@@ -62,4 +143,66 @@
 
 .icon-btn:disabled {
     opacity: .45;
+}
+
+/* «Atrás» (barra de abajo): sin borde ni fondo; solo al pasar el puntero, un fondo gris */
+#backButton {
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--ink) 10%, transparent);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: var(--ink);
+    --bs-btn-active-bg: color-mix(in srgb, var(--ink) 16%, transparent);
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-disabled-border-color: transparent;
+}
+
+/* «Empezar de nuevo» (barra de abajo): la flecha gira hacia atrás al pasar el puntero */
+.reset-icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    transition: transform .35s var(--ease);
+}
+
+/* Rojo y sin borde: es la acción que borra lo cargado. Al pasar el puntero, fondo rojo suave */
+#resetButton.btn-quiet {
+    --bs-btn-color: var(--error-text);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--error-text);
+    --bs-btn-hover-bg: var(--error-bg);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: var(--error-text);
+    --bs-btn-active-bg: var(--error-bg);
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-disabled-color: var(--error-text);
+    --bs-btn-disabled-border-color: transparent;
+}
+
+/* Como botón principal (al terminar el paso 5): relleno rojo y al final de la fila,
+   donde va siempre la acción principal */
+#resetButton.btn-main {
+    order: 1;
+}
+
+#resetButton:hover:not(:disabled) .reset-icon {
+    transform: rotate(-60deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reset-icon {
+        transition: none;
+    }
+}
+
+/* En celular la barra tiene poco ancho: solo la flecha (el nombre va en aria-label) */
+@media (max-width: 860px) {
+    #resetButton span {
+        display: none;
+    }
+
+    #resetButton {
+        flex: none;
+        padding-inline: .875rem;
+    }
 }

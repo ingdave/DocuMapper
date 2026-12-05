@@ -5,7 +5,8 @@
     height: auto;
     min-height: 100%;
     overflow: auto;
-    background: var(--canvas);
+    /* Fondo blanco liso (el del panel; en modo oscuro, el panel oscuro), sin el gris de la app */
+    background: var(--panel);
     color: var(--ink);
     font-family: var(--privacy-font);
 }
@@ -22,18 +23,17 @@
     gap: .625rem;
     color: var(--brand);
     font-family: var(--display);
-    font-size: 1.25rem;
+    font-size: var(--text-xl);
     font-weight: 700;
     text-decoration: none;
 }
 
+/* Texto limpio, directo sobre el fondo y sin tarjeta: alineado con el logo de arriba */
 .policy {
     max-width: 52rem;
     margin: 1rem auto 3rem;
-    padding: 2.5rem 3rem;
-    border-radius: var(--radius);
-    background: var(--panel);
-    font-size: 1rem;
+    padding: 1.5rem 1.5rem 0;
+    font-size: var(--text-base);
     line-height: 1.65;
 }
 
@@ -51,7 +51,7 @@
 
 .policy h2 {
     margin: 0 0 .625rem;
-    font-size: 1.375rem;
+    font-size: var(--text-2xl);
 }
 
 .policy section {
@@ -69,7 +69,7 @@
 
 .policy-meta {
     color: var(--ink-soft);
-    font-size: .9375rem;
+    font-size: var(--text-md);
 }
 
 .policy .notice {
@@ -84,7 +84,7 @@
 }
 
 .policy-toc h2 {
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
 }
 
 .policy-toc ol {
@@ -112,7 +112,7 @@
     width: 100%;
     min-width: 36rem;
     border-collapse: collapse;
-    font-size: .9375rem;
+    font-size: var(--text-md);
 }
 
 .policy-table th,
@@ -157,8 +157,7 @@
 
     .policy {
         margin: .75rem 0 0;
-        padding: 1.5rem 1.25rem 2rem;
-        border-radius: 0;
+        padding: 1rem 1rem 2rem;
     }
 
     .policy-toc ol {

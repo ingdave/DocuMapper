@@ -9,7 +9,7 @@
 .data-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: .9375rem;
+    font-size: var(--text-md);
     font-variant-numeric: tabular-nums;
 }
 

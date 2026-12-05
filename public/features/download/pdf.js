@@ -8,7 +8,13 @@ const API_BASE = '/api';
 const PDF_PARALLEL = 4;
 
 // Convierte un documento en el servidor. Viaja con un nombre neutro, nunca con el real.
-async function convertToPdf(file) {
+// El PDF queda guardado en file.pdf: si ya se convirtió, no se vuelve a enviar
+export async function convertToPdf(file) {
+    file.pdf ??= await requestPdf(file);
+    return file.pdf;
+}
+
+async function requestPdf(file) {
     const body = new FormData();
     body.append('documento', file.blob, 'documento.docx');
     let response;
@@ -34,7 +40,8 @@ export async function convertAllToPdf(files) {
         while (next < files.length) {
             const index = next++;
             pdfs[index] = await convertToPdf(files[index]);
-            setProgress(`Convirtiendo ${++done} de ${plural(files.length, 'documento', 'documentos')} a PDF`);
+            done++;
+            setProgress(`Convirtiendo ${done} de ${plural(files.length, 'documento', 'documentos')} a PDF`, done / files.length);
         }
     };
     await Promise.all(Array.from({ length: Math.min(PDF_PARALLEL, files.length) }, worker));

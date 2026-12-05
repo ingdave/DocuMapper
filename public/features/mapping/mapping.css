@@ -1,9 +1,4 @@
 /* ===== Paso 3: conexión ===== */
-/* Distancia del borde de .map-head a los títulos de columna:
-   padding (.5rem) + barra de avance (1.5rem) + su margen (1rem) */
-#step3 {
-    --legend-top: 3rem;
-}
 
 /* Avance y títulos de columna: quedan fijos debajo de «Elige qué columna…»
    y las filas pasan por debajo, separadas por la línea */
@@ -45,28 +40,91 @@
     }
 }
 
+/* Con GSAP, el ícono brinca desde mapping.js en lugar de esta animación */
+.gsap .map-done {
+    animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .map-done {
         animation: none;
     }
 }
 
-/* El panel de la derecha empieza a la altura de los títulos de columna, también al desplazarse */
-.map-preview {
-    top: var(--legend-top);
-    margin-top: var(--legend-top);
+/* Recuadro de la conexión: el borde marca dónde empieza y termina la lista */
+.map-panel {
+    min-width: 0;
+    padding: 0 1rem .5rem;
+    border: 1px solid color-mix(in srgb, var(--line-strong) 45%, transparent);
+    border-radius: var(--radius);
+    background: var(--panel);
 }
 
-/* Lista más angosta que en otros pasos: el panel de la derecha muestra textos largos */
+/* Pantallas anchas: dos columnas que llenan el alto del área de trabajo,
+   cada una con su propia barra de desplazamiento */
 @media (min-width: 1101px) {
-    #step3 .split-work {
-        grid-template-columns: minmax(0, 1fr) minmax(22rem, 1.5fr);
+    .stage:has(> #step3:not([hidden])) {
+        display: flex;
+        flex-direction: column;
     }
-}
 
-@media (max-width: 1100px) {
+    #step3 {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 18rem;
+    }
+
+    /* Lista más angosta que en otros pasos: el panel de la derecha muestra textos largos */
+    #step3 .split-work {
+        flex: 1;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) minmax(22rem, 1.5fr);
+        grid-template-rows: minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .map-panel {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    /* El encabezado ya no necesita quedar fijo: solo se desplaza la lista */
+    .map-panel .map-head {
+        position: static;
+        flex: none;
+        padding: .75rem 1rem 0;
+        box-shadow: none;
+    }
+
+    .map-panel .map-list {
+        flex: 1;
+        min-height: 0;
+        padding: 0 1rem .5rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-gutter: stable;
+        scrollbar-color: var(--line-strong) transparent;
+    }
+
     .map-preview {
-        margin-top: 0;
+        position: static;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-color: var(--line-strong) transparent;
+    }
+
+    /* La hoja ocupa el resto del panel y se desplaza por dentro */
+    .map-preview .map-doc {
+        flex: 1;
+        min-height: 12rem;
+        max-height: none;
     }
 }
 
@@ -101,7 +159,7 @@
 
 .map-legend {
     padding-bottom: .5rem;
-    font-size: .875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
 }
 
@@ -117,12 +175,6 @@
 .map-row {
     align-items: center;
     padding: .75rem 0;
-    border-top: 1px solid var(--line);
-}
-
-/* La línea del encabezado ya separa la primera fila */
-.map-row:first-child {
-    border-top: 0;
 }
 
 .map-tag {
@@ -131,7 +183,7 @@
     background: var(--word-soft);
     color: var(--word-deep);
     font-family: var(--mono);
-    font-size: .75rem;
+    font-size: var(--text-2xs);
     font-weight: 500;
     overflow-wrap: anywhere;
 }
@@ -160,7 +212,7 @@
 .map-row .form-select {
     min-height: 2.75rem;
     border-color: var(--line-strong);
-    font-size: .8125rem;
+    font-size: var(--text-xs);
 }
 
 .map-row.connected .map-column {
@@ -175,7 +227,7 @@
     grid-column: 3;
     gap: .5rem;
     margin-top: .5rem;
-    font-size: .875rem;
+    font-size: var(--text-sm);
 }
 
 .map-detail label {
@@ -191,7 +243,7 @@
     grid-column: 3;
     margin-top: .375rem;
     color: var(--ink-soft);
-    font-size: .875rem;
+    font-size: var(--text-sm);
 }
 
 .map-note:empty {
@@ -252,7 +304,7 @@
 .preview-data dt {
     color: var(--word-deep);
     font-family: var(--mono);
-    font-size: .8125rem;
+    font-size: var(--text-xs);
     font-weight: 500;
     overflow-wrap: anywhere;
 }
