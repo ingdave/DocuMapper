@@ -28,7 +28,7 @@ function openPrivacy(action = null) {
     // Ya aceptado, la casilla del avance muestra lo que el usuario eligió.
     $('privacyAccept').checked = false;
     $('privacyKeep').checked = Boolean(current?.guardarAvance);
-    $('privacyConsent').hidden = Boolean(current);
+    $('avisoAutorizacion').hidden = Boolean(current);
     $('privacyAccepted').hidden = !current;
     $('privacyContinue').hidden = Boolean(current);
     $('privacyRevoke').hidden = !current;
