@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import PizZip from 'pizzip';
 import { leerEtiquetas } from '../../public/features/template/read-tags.js';
-import { formatValue, buildFilename, cleanPrefix } from '../../public/shared/format.js';
+import { formatValue, buildFilename, cleanPrefix, formatSize } from '../../public/shared/format.js';
 import { crearGenerador, generarLote } from '../../public/features/naming/generate.js';
 import { crearZip, crearEntrada, crc32 } from '../../public/shared/zip.js';
 
@@ -41,8 +41,20 @@ test('da formato a moneda, miles y porcentajes al estilo colombiano', () => {
 test('arma el nombre del archivo como PREFIJO_MES_valor.docx', () => {
   const fila = { Nombre: 'Ana María Pérez/López', Id: 7 };
   assert.equal(buildFilename(fila, 0, { column: 'Nombre', prefix: 'Informe', month: 'DIC' }), 'Informe_DIC_Ana_María_PérezLópez.docx');
-  assert.equal(buildFilename({ Nombre: '' }, 2, { column: 'Nombre', prefix: '', month: 'ENE' }), 'Informe_supervision_ENE_doc_3.docx');
+  assert.equal(buildFilename({ Nombre: '' }, 2, { column: 'Nombre', prefix: '', month: 'ENE' }), 'ENE_doc_3.docx');
+  // Prefijo y mes opcionales: si están vacíos, el nombre queda solo con el valor
+  assert.equal(buildFilename(fila, 0, { column: 'Nombre', prefix: '', month: '' }), 'Ana_María_PérezLópez.docx');
+  assert.equal(buildFilename(fila, 0, { column: 'Nombre', prefix: 'Informe', month: '' }), 'Informe_Ana_María_PérezLópez.docx');
   assert.equal(cleanPrefix(' ../Mi:prefijo* '), 'Miprefijo');
+});
+
+test('muestra el tamaño de un archivo en B, KB o MB con coma decimal', () => {
+  assert.equal(formatSize(850), '850 B');
+  assert.equal(formatSize(9626), '9,4 KB');
+  assert.equal(formatSize(10240), '10 KB');
+  assert.equal(formatSize(18900), '18 KB');
+  assert.equal(formatSize(1258291), '1,2 MB');
+  assert.equal(formatSize(2048), '2 KB');
 });
 
 // ===== Generación =====
