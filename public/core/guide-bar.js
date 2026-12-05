@@ -16,7 +16,8 @@ function getGuide() {
 
     const guide = STEPS[state.step].guide();
     if (state.error) {
-        return { ...guide, tone: 'error', icon: 'notice-error guide-icon-mask', title: 'Hay un problema por resolver', text: 'Arriba te explicamos cómo solucionarlo.' };
+        // El mensaje del error va aquí, debajo del título (ya no hay aviso arriba del paso)
+        return { ...guide, tone: 'error', icon: 'notice-error guide-icon-mask', title: 'Hay un problema por resolver', text: state.error };
     }
     return guide;
 }
@@ -89,16 +90,22 @@ export function renderGuide() {
     if (!state.busy && isNewTitle && guide.big) pop($('guideTitle'), { from: .7, rotation: 0, origin: 'left center' });
     // Después del rebote de entrada (.55 s), si hubo uno
     renderBounce(Boolean(guide.bounce), !state.busy && (isNewIcon || isNewTitle) ? .6 : 0);
-    // button: 'generate' pinta el botón de verde (paso 4)
-    $('nextButton').classList.toggle('btn-generate', guide.button === 'generate');
-    // menu: 'download' muestra «ZIP en Word» y «ZIP en PDF» (paso 5). Si además hay action,
-    // pasan a segundo plano. Sin action, no hay botón principal
+    // Botón principal: azul por defecto; verde (ready) cuando todo está bien para seguir;
+    // gris cuando está apagado esperando otra acción (buttons.css, .btn-main:disabled)
+    $('nextButton').classList.toggle('btn-ready', Boolean(guide.ready && guide.run));
+    // menu: 'download' muestra «ZIP en Word» y «ZIP en PDF» (paso 5). Si hay otro botón principal
+    // (action o resetMain), pasan a segundo plano. Sin action, no hay botón «Siguiente»
     const showMenu = guide.menu === 'download';
     $('downloadMenu').hidden = !showMenu;
+    const zipQuiet = Boolean(guide.action || guide.resetMain);
     ['downloadDocx', 'downloadPdf'].forEach(id => {
-        $(id).classList.toggle('btn-main', showMenu && !guide.action);
-        $(id).classList.toggle('btn-quiet', showMenu && Boolean(guide.action));
+        $(id).classList.toggle('btn-main', showMenu && !zipQuiet);
+        $(id).classList.toggle('btn-quiet', showMenu && zipQuiet);
     });
+    // resetMain: «Empezar de nuevo» es el botón principal (al terminar el paso 5)
+    $('resetButton').classList.toggle('btn-main', Boolean(guide.resetMain));
+    $('resetButton').classList.toggle('btn-danger-main', Boolean(guide.resetMain));
+    $('resetButton').classList.toggle('btn-quiet', !guide.resetMain);
     $('nextButton').hidden = !guide.action;
     $('nextButton').disabled = !guide.run;
     $('nextButton').onclick = guide.run || null;
