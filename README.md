@@ -227,22 +227,22 @@ Configuras opciones finales antes de generar los documentos masivamente.
 
 ### Opciones disponibles:
 
-#### 1. **Prefijo del nombre de archivo**
+#### 1. **Prefijo del nombre de archivo** (opcional)
 ```
 Ejemplo: "Informe_supervision"
 Resultado: Informe_supervision_MAR_Juan_Pérez.docx
 ```
 
-Usa esto para agrupar documentos por tipo (Reportes, Certificados, Facturas, etc.)
+Usa esto para agrupar documentos por tipo (Reportes, Certificados, Facturas, etc.). Si lo dejas vacío, el nombre no lleva prefijo.
 
-#### 2. **Mes**
+#### 2. **Mes** (opcional)
 ```
 Opciones: ENE, FEB, MAR, ABR, MAY, JUN, JUL, AGO, SEP, OCT, NOV, DIC
 ```
 
-Se incluye en el nombre del archivo para identificar por período.
+Se incluye en el nombre del archivo para identificar por período. Si no eliges mes, el nombre no lo lleva.
 
-#### 3. **Columna para nombre**
+#### 3. **Columna para nombre** (obligatoria)
 ```
 Selecciona: ¿Cuál columna usa para el nombre individual?
 Ejemplo: Si seleccionas "Nombre" → Informe_supervision_MAR_Juan_Pérez.docx
@@ -278,8 +278,8 @@ Se muestran los documentos generados y tienes opciones para descargarlos.
 
 ### Opciones de Descarga:
 
-- **Todos en Word**: descarga un ZIP con los archivos .docx.
-- **Todos en PDF**: convierte los documentos y descarga un ZIP. Para hacerlo, se envían a ConvertAPI, un servicio externo.
+- **ZIP en Word**: descarga un ZIP con los archivos .docx.
+- **ZIP en PDF**: convierte los documentos y descarga un ZIP. Para hacerlo, se envían a ConvertAPI, un servicio externo.
 - **Descargar**: descarga un solo documento de Word. Si hay 8 o más, puedes buscarlo por nombre.
 
 ### Tiempo de descarga:
