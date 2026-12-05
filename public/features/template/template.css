@@ -73,3 +73,9 @@
     padding: .25rem .5rem;
     font-size: var(--text-2xs);
 }
+
+/* Aviso informativo azul debajo de la vista previa de la plantilla */
+.preview-note {
+    margin: .75rem 0 0;
+    font-size: var(--text-sm);
+}
