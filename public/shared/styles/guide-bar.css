@@ -6,15 +6,40 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
+    position: relative;
     min-height: 5.5rem;
     padding: .875rem var(--gutter);
     background: var(--tone-soft);
     transition: background-color .25s;
 }
 
+/* Degradado que une el contenido de arriba con la barra: lo que pasa por debajo se desvanece
+   en el color de la barra en lugar de cortarse. Deja libre la barra de desplazamiento */
+.action-bar::before {
+    content: "";
+    position: absolute;
+    right: var(--scrollbar, 0px);
+    bottom: 100%;
+    left: 0;
+    height: 2rem; /* el mismo espacio libre de abajo del contenido (.stage): al final no tapa nada */
+    background: linear-gradient(to bottom, transparent, var(--tone-soft));
+    pointer-events: none;
+}
+
+/* Durante una tarea larga la barra empieza blanca */
+.action-bar.is-busy::before {
+    background: linear-gradient(to bottom, transparent, var(--panel));
+}
+
 .action-bar[data-tone="ok"] {
     --tone: var(--excel);
     --tone-soft: var(--excel-soft);
+}
+
+/* Ícono del color de los avisos .notice-success, sobre el fondo del panel */
+.action-bar[data-tone="success"] {
+    --tone: var(--success-icon);
+    --tone-soft: var(--panel);
 }
 
 .action-bar[data-tone="warn"] {
@@ -33,6 +58,78 @@
     justify-content: flex-end;
 }
 
+/* ===== Tarea larga: el fondo empieza blanco y se llena de azul con el avance ===== */
+@property --progress-value {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
+.action-bar.is-busy {
+    background: linear-gradient(90deg, var(--word-soft) calc(var(--progress-value) * 1%), var(--panel) 0);
+    transition: --progress-value .4s var(--ease);
+}
+
+/* Sin avance conocido (leer un archivo, por ejemplo): se llena solo y se frena antes del final */
+.action-bar[data-progress="auto"] {
+    animation: busy-fill 30s cubic-bezier(.2, .6, .3, 1) forwards;
+}
+
+@keyframes busy-fill {
+    to {
+        --progress-value: 90;
+    }
+}
+
+/* Reloj: agujas que giran, puntos que se encienden en orden y arco que crece con el avance */
+.busy-clock {
+    flex: none;
+    width: 1.625rem;
+    height: 1.625rem;
+    color: var(--tone);
+    fill: currentColor;
+}
+
+.busy-dots circle {
+    animation: busy-dot 1.6s linear infinite;
+    animation-delay: calc(var(--i) * .1s - 1.6s);
+}
+
+@keyframes busy-dot {
+    0% {
+        opacity: 1;
+    }
+
+    60%,
+    100% {
+        opacity: .25;
+    }
+}
+
+.busy-arc {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4.5; /* de r 7.5 a 12: se traslapa con la carátula y no deja línea */
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--progress-value));
+}
+
+.busy-hand {
+    transform-box: view-box;
+    transform-origin: 12px 12px;
+    animation: busy-spin 2s linear infinite;
+}
+
+.busy-hand-short {
+    animation-duration: 24s;
+}
+
+@keyframes busy-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 .guide {
     display: flex;
     align-items: center;
@@ -47,15 +144,40 @@
     line-height: 1;
 }
 
+/* Ícono de los avisos (.notice-success, …) en lugar del de Bootstrap Icons */
+.guide-icon-mask {
+    width: 1.625rem;
+    height: 1.625rem;
+    background: var(--tone);
+    -webkit-mask: var(--notice-icon) center / contain no-repeat;
+    mask: var(--notice-icon) center / contain no-repeat;
+}
+
 .guide-title {
     font-weight: 700;
     line-height: 1.35;
+}
+
+/* Mensaje corto y destacado: «Todo listo para generar» y «Listos para descargar» */
+.guide-title-big {
+    color: #005524;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+/* En el tema oscuro ese verde casi no se ve: usa el verde de Excel del tema */
+[data-theme="dark"] .guide-title-big {
+    color: var(--excel);
 }
 
 .guide-text {
     color: var(--ink-soft);
     font-size: .9375rem;
     line-height: 1.4;
+}
+
+.guide-text:empty {
+    display: none;
 }
 
 .actions {
@@ -97,6 +219,14 @@
     }
 }
 
+/* Pantallas bajas (portátil de 1366 × 768): más alto para el contenido del paso */
+@media (max-height: 800px) and (min-width: 861px) {
+    .action-bar {
+        min-height: 4.5rem;
+        padding-block: .625rem;
+    }
+}
+
 @media (max-width: 860px) {
 
     .action-bar {
@@ -117,6 +247,12 @@
     .busy-line::after {
         width: 100%;
         transform: none;
+        animation: none;
+    }
+
+    /* El reloj queda quieto; el fondo sigue mostrando el avance */
+    .busy-dots circle,
+    .busy-hand {
         animation: none;
     }
 }
