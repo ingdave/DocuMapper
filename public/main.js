@@ -10,6 +10,7 @@ import { initNavigation } from './core/navigation.js';
 import { initFileDrop } from './core/file-drop.js';
 import { initReset, startApp } from './core/workflow.js';
 import { initProgress } from './core/progress.js';
+import { initStageScrollbar } from './core/screen.js';
 import { initData } from './features/data/data.js';
 import { initTemplate } from './features/template/template.js';
 import { initMapping } from './features/mapping/mapping.js';
@@ -18,6 +19,7 @@ import { initDownload } from './features/download/download.js';
 import { initHelp } from './features/help/help.js';
 import { initPrivacy } from './features/privacy/privacy.js';
 
+initStageScrollbar();
 initPrivacy();
 initData();
 initTemplate();
