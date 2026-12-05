@@ -31,9 +31,7 @@ export function renderGuide() {
     $('actionBar').dataset.tone = guide.tone;
     // Sin título, la barra muestra solo los botones
     $('guideBox').hidden = !guide.title;
-    // Los íconos «notice-*» son los de los avisos (.notice); los demás, de Bootstrap Icons
-    const icon = guide.icon || '';
-    $('guideIcon').className = `guide-icon ${icon.startsWith('notice-') ? `notice-icon ${icon}` : `bi ${icon}`}`;
+    $('guideIcon').className = `guide-icon bi ${guide.icon || ''}`;
     // Solo se escribe lo que cambió, para que el lector de pantalla no lo repita
     [['guideTitle', guide.title || ''], ['guideText', guide.text || ''], ['nextButton', guide.action]].forEach(([id, text]) => {
         if ($(id).textContent !== text) $(id).textContent = text;
