@@ -1,10 +1,8 @@
+// Lee hojas de cálculo en el equipo del usuario: Excel, OpenDocument, Numbers, CSV y TSV
 import * as XLSX from 'xlsx';
-import fs from 'fs';
-import path from 'path';
-import { registrar, registrarError } from '../registro.js';
+import { SHEET_EXTENSIONS } from './sheet-formats.js';
 
-// Hojas de cálculo que se pueden cargar. Si cambias esta lista, cambia también SHEET_EXTENSIONS en public/app.js
-export const SHEET_EXTENSIONS = ['.xlsx', '.xlsm', '.xlsb', '.xls', '.ods', '.numbers', '.csv', '.tsv'];
+export { SHEET_EXTENSIONS };
 const TEXT_EXTENSIONS = ['.csv', '.tsv'];
 // Estos formatos son archivos ZIP. Si no empiezan como ZIP, están dañados o protegidos con contraseña.
 // El .xls no se revisa: muchos sistemas exportan como .xls páginas HTML o texto, y SheetJS los lee.
@@ -62,11 +60,12 @@ function readCell(cell, date1904) {
   return { value: String(cell.v) };
 }
 
-function readWorkbookRows(buffer, extension) {
-  if (ZIP_EXTENSIONS.includes(extension) && (buffer.length < 4 || buffer.readUInt32LE(0) !== ZIP_SIGNATURE)) {
+function readWorkbookRows(bytes, extension) {
+  const signature = bytes.length < 4 ? 0 : new DataView(bytes.buffer, bytes.byteOffset, 4).getUint32(0, true);
+  if (ZIP_EXTENSIONS.includes(extension) && signature !== ZIP_SIGNATURE) {
     throw new Error(`El archivo ${extension} no tiene el formato esperado`);
   }
-  const workbook = XLSX.read(buffer, { type: 'buffer', cellNF: true });
+  const workbook = XLSX.read(bytes, { type: 'array', cellNF: true });
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   if (!sheet || !sheet['!ref']) return [];
 
@@ -89,11 +88,11 @@ function readWorkbookRows(buffer, extension) {
 // y lee fechas como 01/02/2024 al estilo de EE. UU.
 
 // Excel en Windows guarda CSV en UTF-8 o en ANSI (Windows-1252), según la versión
-function decodeText(buffer) {
+function decodeText(bytes) {
   try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   } catch {
-    return new TextDecoder('windows-1252').decode(buffer);
+    return new TextDecoder('windows-1252').decode(bytes);
   }
 }
 
@@ -167,8 +166,8 @@ function toNumberIfPlain(text, decimalComma) {
   return text;
 }
 
-function readDelimitedRows(buffer, extension) {
-  const { rows, separator } = parseDelimited(decodeText(buffer), extension === '.tsv' ? '\t' : null);
+function readDelimitedRows(bytes, extension) {
+  const { rows, separator } = parseDelimited(decodeText(bytes), extension === '.tsv' ? '\t' : null);
   const decimalComma = separator === ';';
   return rows.map(row => row.map(text => ({ value: toNumberIfPlain(text, decimalComma) })));
 }
@@ -206,45 +205,25 @@ function buildResult(rows) {
   return { headers, data, columnFormats };
 }
 
-export const excelController = {
-  parseExcel: async (req, res) => {
-    if (!req.file) {
-      return res.status(400).json({ error: 'No se cargó ningún archivo' });
-    }
+export const UNSUPPORTED_MESSAGE = 'Formato no admitido. Usa una hoja de cálculo: .xlsx, .xls, .ods o .csv.';
+export const UNREADABLE_MESSAGE = 'No pudimos leer este archivo. Revisa que sea una hoja de cálculo válida y que no tenga contraseña.';
 
-    try {
-      const extension = path.extname(req.file.originalname).toLowerCase();
-      if (!SHEET_EXTENSIONS.includes(extension)) {
-        return res.status(400).json({ error: 'Formato no admitido. Usa una hoja de cálculo: .xlsx, .xls, .ods o .csv.' });
-      }
-
-      const buffer = await fs.promises.readFile(req.file.path);
-      let rows;
-      try {
-        rows = TEXT_EXTENSIONS.includes(extension)
-          ? readDelimitedRows(buffer, extension)
-          : readWorkbookRows(buffer, extension);
-      } catch (readError) {
-        registrarError(req, 'hoja_ilegible', readError);
-        return res.status(400).json({ error: 'No pudimos leer este archivo. Revisa que sea una hoja de cálculo válida y que no tenga contraseña.' });
-      }
-
-      const { headers, data, columnFormats } = buildResult(rows);
-      registrar(req, 'hoja', { formato: extension, columnas: headers.length, filas: data.length });
-      res.json({
-        success: true,
-        headers,
-        data,
-        columnFormats,
-        totalRows: data.length,
-        filename: req.file.originalname
-      });
-    } catch (error) {
-      registrarError(req, 'hoja_error', error);
-      res.status(500).json({ error: 'No pudimos leer este archivo. Inténtalo de nuevo.' });
-    } finally {
-      // La hoja de cálculo se borra apenas se lee
-      await fs.promises.rm(req.file.path, { force: true }).catch(() => {});
-    }
-  }
+export const extensionOf = name => {
+  const match = /\.[^.\/]+$/.exec(String(name));
+  return match ? match[0].toLowerCase() : '';
 };
+
+// Devuelve { headers, data, columnFormats }. Si no se puede leer, lanza un error con un mensaje para el usuario.
+export function leerHoja(nombre, contenido) {
+  const extension = extensionOf(nombre);
+  if (!SHEET_EXTENSIONS.includes(extension)) throw new Error(UNSUPPORTED_MESSAGE);
+
+  const bytes = contenido instanceof Uint8Array ? contenido : new Uint8Array(contenido);
+  let rows;
+  try {
+    rows = TEXT_EXTENSIONS.includes(extension) ? readDelimitedRows(bytes, extension) : readWorkbookRows(bytes, extension);
+  } catch {
+    throw new Error(UNREADABLE_MESSAGE);
+  }
+  return buildResult(rows);
+}

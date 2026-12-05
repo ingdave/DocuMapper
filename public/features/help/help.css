@@ -1,0 +1,56 @@
+/* ===== Guía de uso ===== */
+
+.guide-panel {
+    --bs-offcanvas-width: min(28rem, 100vw);
+    --bs-offcanvas-padding-x: 1.5rem;
+}
+
+.guide-panel h2 {
+    font-size: 1.5rem;
+}
+
+.guide-panel h3 {
+    margin: 2rem 0 .25rem;
+    font-size: 1.125rem;
+}
+
+.guide-step {
+    border-bottom: 1px solid var(--line);
+}
+
+.guide-step:first-of-type {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--line);
+}
+
+.guide-step summary {
+    padding: .875rem 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.guide-step ul {
+    padding: 0 0 1rem 1.25rem;
+    list-style: disc;
+}
+
+.guide-step li {
+    padding: .25rem 0;
+}
+
+.guide-clip:empty {
+    display: none;
+}
+
+.guide-clip video {
+    width: 100%;
+    margin-bottom: .75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+}
+
+.sample-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+}

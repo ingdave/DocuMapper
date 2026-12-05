@@ -1,0 +1,10 @@
+// Configuración del servidor. Es el único archivo que lee las variables de entorno.
+import 'dotenv/config';
+
+export const config = {
+  port: process.env.PORT || 3000,
+  // Tamaño máximo por archivo. Debe coincidir con MAX_FILE_MB en public/shared/files.js
+  maxArchivoMb: 25,
+  // Clave de ConvertAPI. Sin ella, la conversión a PDF responde 503.
+  convertApiSecret: process.env.CONVERT_API_SECRET
+};

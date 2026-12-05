@@ -39,16 +39,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500&display=swap">
-    <link rel="stylesheet" href="styles.css">
+    <!-- Estilos: primero los comunes (shared/styles) y después los de cada feature.
+         El orden importa: a igual especificidad, gana la regla que se carga después. -->
+    <link rel="stylesheet" href="shared/styles/tokens.css">
+    <link rel="stylesheet" href="shared/styles/base.css">
+    <link rel="stylesheet" href="shared/styles/layout.css">
+    <link rel="stylesheet" href="shared/styles/buttons.css">
+    <link rel="stylesheet" href="shared/styles/forms.css">
+    <link rel="stylesheet" href="shared/styles/notices.css">
+    <link rel="stylesheet" href="shared/styles/upload.css">
+    <link rel="stylesheet" href="shared/styles/side-panel.css">
+    <link rel="stylesheet" href="shared/styles/guide-bar.css">
+    <link rel="stylesheet" href="shared/styles/overlays.css">
+    <link rel="stylesheet" href="features/data/data.css">
+    <link rel="stylesheet" href="features/template/template.css">
+    <link rel="stylesheet" href="features/mapping/mapping.css">
+    <link rel="stylesheet" href="features/naming/naming.css">
+    <link rel="stylesheet" href="features/download/download.css">
+    <link rel="stylesheet" href="features/help/help.css">
+    <link rel="stylesheet" href="features/theme/theme.css">
     <!-- Aplica el tema claro u oscuro antes de pintar la página -->
-    <script src="theme.js"></script>
+    <script src="features/theme/theme.js"></script>
     <link rel="icon" type="image/png" href="assets/images/LOGO.png" />
 </head>
 
 <body>
     <a class="skip-link" href="#stageTitle">Ir al paso actual</a>
 
-    <!-- Modo claro u oscuro: se arrastra a cualquier esquina (theme.js) -->
+    <!-- Modo claro u oscuro: se arrastra a cualquier esquina (features/theme/theme.js) -->
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
@@ -175,7 +193,7 @@
                             <table class="data-table" id="excelTable"></table>
                         </div>
                     </div>
-                    <!-- Debe coincidir con SHEET_EXTENSIONS en app.js -->
+                    <!-- Debe coincidir con SHEET_EXTENSIONS en features/data/sheet-formats.js -->
                     <input type="file" id="excelInput" accept=".xlsx,.xlsm,.xlsb,.xls,.ods,.numbers,.csv,.tsv" aria-label="Hoja de cálculo" hidden>
                 </section>
 
@@ -365,7 +383,7 @@
         <div class="offcanvas-body">
             <p>DocuMapper toma cada fila de tu Excel y llena con ella una copia de tu plantilla Word. Sirve para cuentas de cobro, contratos, informes o cartas.</p>
 
-            <!-- Los videos se activan en GUIDE_CLIPS (app.js) -->
+            <!-- Los videos se activan en GUIDE_CLIPS (features/help/help.js) -->
             <details class="guide-step" data-step="1">
                 <summary>1. Carga tus datos</summary>
                 <div class="guide-clip" data-clip="cargar"></div>
@@ -409,7 +427,7 @@
                 <ul>
                     <li>Descarga todos en un ZIP, en Word o PDF, o solo los documentos de Word que necesites.</li>
                     <li>Para crear los PDF, los documentos se envían a ConvertAPI, un servicio externo.</li>
-                    <li>Descárgalos antes de 15 minutos: después se borran del servidor.</li>
+                    <li>Se crean en tu equipo y no se envían a ningún servidor. Descárgalos antes de cerrar la página.</li>
                 </ul>
             </details>
 
@@ -446,7 +464,17 @@
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="app.js"></script>
+    <!-- Librerías que procesan los archivos en el navegador, servidas desde este mismo sitio -->
+    <script type="importmap">
+        {
+            "imports": {
+                "xlsx": "/vendor/xlsx.mjs",
+                "pizzip": "/vendor/pizzip.mjs",
+                "docxtemplater": "/vendor/docxtemplater.mjs"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
 </body>
 
 </html>

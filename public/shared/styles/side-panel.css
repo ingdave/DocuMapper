@@ -1,0 +1,20 @@
+/* ===== Panel lateral de los pasos 3 y 4 ===== */
+
+.preview {
+    position: sticky;
+    top: 0;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background: var(--panel-soft);
+}
+
+.preview .notice {
+    margin: .5rem 0 0;
+}
+
+@media (max-width: 1100px) {
+
+    .split-work .preview {
+        position: static;
+    }
+}

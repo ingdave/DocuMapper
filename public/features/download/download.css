@@ -1,0 +1,111 @@
+/* ===== Paso 5: descargas ===== */
+.download-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.download-card {
+    --accent: var(--word);
+    --accent-soft: var(--word-soft);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--ink);
+    text-align: left;
+    transition: border-color .2s;
+}
+
+.card-pdf {
+    --accent: var(--error);
+    --accent-soft: var(--error-soft);
+}
+
+.download-card:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.download-card:disabled {
+    opacity: .55;
+}
+
+.download-card i {
+    color: var(--accent);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.download-card strong,
+.download-card span span {
+    display: block;
+}
+
+.download-card strong {
+    font-size: 1.125rem;
+}
+
+.download-card span span {
+    color: var(--ink-soft);
+    font-size: .875rem;
+}
+
+.list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: .75rem;
+}
+
+.list-head .form-control {
+    max-width: 18rem;
+}
+
+.file-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .375rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.file-list li > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.file-list a {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: 0 .5rem;
+    color: var(--word);
+    font-weight: 600;
+}
+
+@media (max-width: 860px) {
+    .download-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+
+    .list-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-bottom: .75rem;
+    }
+
+    .list-head .form-control {
+        max-width: none;
+    }
+}
