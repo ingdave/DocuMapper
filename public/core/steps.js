@@ -15,11 +15,11 @@ export const STEPS = {
         guide: guideExcel
     },
     2: {
-        title: 'Carga tu plantilla', info: 'Elige tu plantilla de Word. Debe tener etiquetas entre llaves, como {Nombre}.', plainInfo: true,
+        title: 'Carga tu plantilla', info: 'Revisa que cada una esté en el cuerpo del documento, entre llaves y sin espacios. ¿Falta alguna? Guarda el Word y vuelve a cargarlo.', plainInfo: true,
         guide: guideWord, render: fitWordPages
     },
     3: {
-        title: 'Conecta los campos', lead: 'Elige qué columna de Excel llena cada etiqueta de Word.',
+        title: 'Conecta los campos', info: 'Elige qué columna de Excel llena cada etiqueta de Word.', plainInfo: true,
         guide: guideMapping, render: renderMapping
     },
     4: {
