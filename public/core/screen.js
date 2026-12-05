@@ -3,6 +3,7 @@ import { state, pendingTags, isMapped } from './state.js';
 import { STEPS } from './steps.js';
 import { lockReason } from './navigation.js';
 import { renderGuide } from './guide-bar.js';
+import { scheduleSave } from './progress.js';
 import { $, el } from '../shared/dom.js';
 import { plural } from '../shared/utils.js';
 
@@ -80,4 +81,6 @@ export function render() {
 
     renderNav();
     renderGuide();
+    // Único punto de guardado del avance (si el usuario lo autorizó)
+    scheduleSave();
 }

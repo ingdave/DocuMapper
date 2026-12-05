@@ -116,6 +116,16 @@
     max-width: 90ch;
 }
 
+.privacy-keep {
+    margin-top: .625rem;
+}
+
+.privacy-keep-hint {
+    margin: .125rem 0 0;
+    color: var(--ink-soft);
+    font-size: .8125rem;
+}
+
 .privacy-accepted {
     display: flex;
     align-items: center;
@@ -175,4 +185,9 @@
 
 :root[data-theme="dark"] .privacy-modal .btn-close {
     filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Enlace a la política en la barra lateral, con el mismo aspecto que los botones */
+a.side-action {
+    text-decoration: none;
 }

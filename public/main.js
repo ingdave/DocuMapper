@@ -8,7 +8,8 @@
 // - shared/ no importa nada de core/ ni de features/.
 import { initNavigation } from './core/navigation.js';
 import { initFileDrop } from './core/file-drop.js';
-import { initReset, resetApp } from './core/workflow.js';
+import { initReset, startApp } from './core/workflow.js';
+import { initProgress } from './core/progress.js';
 import { initData } from './features/data/data.js';
 import { initTemplate } from './features/template/template.js';
 import { initMapping } from './features/mapping/mapping.js';
@@ -27,4 +28,5 @@ initNaming();
 initDownload();
 initHelp();
 initReset();
-resetApp();
+initProgress();
+startApp();

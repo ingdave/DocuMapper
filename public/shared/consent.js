@@ -34,6 +34,20 @@ export function aceptar({ guardarAvance = false } = {}) {
     return nueva;
 }
 
+// Cambia solo la casilla del avance guardado; la fecha de aceptación se conserva
+export function setGuardarAvance(guardarAvance) {
+    const actual = aceptacion();
+    if (!actual) return null;
+    const nueva = { ...actual, guardarAvance: Boolean(guardarAvance) };
+    enMemoria = nueva;
+    try {
+        globalThis.localStorage?.setItem(CLAVE, JSON.stringify(nueva));
+    } catch {}
+    return nueva;
+}
+
+export const wantsProgressSaved = () => Boolean(aceptacion()?.guardarAvance);
+
 // El titular puede revocar la autorización en cualquier momento
 export function retirar() {
     enMemoria = null;

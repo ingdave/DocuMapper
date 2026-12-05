@@ -3,6 +3,7 @@
 import { resetState, markOutdated } from './state.js';
 import { openStep } from './navigation.js';
 import { render } from './screen.js';
+import { forgetProgress, restoreProgress } from './progress.js';
 import { $ } from '../shared/dom.js';
 import { reconcileMappings, resetMapping } from '../features/mapping/mapping.js';
 import { fillFilenameColumns, resetNaming } from '../features/naming/naming.js';
@@ -33,13 +34,26 @@ export function askReset() {
     bootstrap.Modal.getOrCreateInstance($('resetModal')).show();
 }
 
-export function resetApp() {
+// Deja la pantalla vacía, en el paso 1
+function clearScreen() {
     resetState();
     resetNaming();
     clearWordPreview();
     resetMapping();
     resetDownloads();
     render();
+}
+
+// «Empezar de nuevo»: también borra el avance guardado
+export function resetApp() {
+    forgetProgress();
+    clearScreen();
+}
+
+// Al abrir la página: pantalla vacía y, si hay avance guardado y autorizado, se recupera
+export function startApp() {
+    clearScreen();
+    return restoreProgress();
 }
 
 export function initReset() {

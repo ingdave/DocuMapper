@@ -65,3 +65,14 @@ test('si el navegador no deja guardar, la aceptación dura mientras la página s
     globalThis.localStorage = original;
   }
 });
+
+test('la casilla del avance se puede cambiar sin cambiar la fecha de aceptación', () => {
+  const aceptada = consent.aceptar();
+  assert.equal(consent.wantsProgressSaved(), false);
+  const cambiada = consent.setGuardarAvance(true);
+  assert.equal(cambiada.fecha, aceptada.fecha);
+  assert.equal(consent.wantsProgressSaved(), true);
+  consent.retirar();
+  assert.equal(consent.setGuardarAvance(true), null);
+  assert.equal(consent.wantsProgressSaved(), false);
+});

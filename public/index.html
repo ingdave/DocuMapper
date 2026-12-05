@@ -127,6 +127,10 @@
                 <button type="button" class="side-action" id="resetButton" aria-label="Empezar de nuevo">
                     <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Empezar de nuevo</span>
                 </button>
+                <!-- Se abre en otra pestaña para no perder el trabajo cargado -->
+                <a class="side-action" href="privacidad.html" target="_blank" rel="noopener" aria-label="Política de privacidad (se abre en otra pestaña)">
+                    <i class="bi bi-shield-lock" aria-hidden="true"></i><span>Política de privacidad</span>
+                </a>
                 <div class="credit credit-side">
                     <p>
                         Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener noreferrer">Ing David Tejada</a></strong>
@@ -353,6 +357,8 @@
                         Desarrollado por <strong><a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener noreferrer">Ing David Tejada</a></strong>
                         <br>
                         © 2026 <strong>DocuMapper</strong> - Todos los derechos reservados.
+                        <br>
+                        <a href="privacidad.html" target="_blank" rel="noopener">Política de tratamiento de datos</a>
                     </p>
                     <div class="sharebuttons">
                         <a href="https://github.com/ingdave" class="btn-github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
@@ -442,6 +448,9 @@
                 <a class="sample-link" href="assets/ejemplos/ejemplo-datos.xlsx" download><i class="bi bi-download" aria-hidden="true"></i> Excel de ejemplo</a>
                 <a class="sample-link" href="assets/ejemplos/ejemplo-plantilla.docx" download><i class="bi bi-download" aria-hidden="true"></i> Plantilla de ejemplo</a>
             </p>
+
+            <h3>Privacidad</h3>
+            <p>Tus archivos se procesan en tu equipo. Solo salen si pides PDF y lo confirmas. Si lo autorizas en el aviso de privacidad, tu avance se guarda en este navegador hasta por 8 horas. Lee la <a href="privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos</a>.</p>
         </div>
     </div>
 
@@ -504,7 +513,7 @@
                     </section>
                     <section>
                         <h3>6. Qué datos técnicos se tratan</h3>
-                        <p>Como cualquier sitio web, el servidor que entrega la página (Render) recibe la dirección IP y el tipo de navegador de quien la abre. DocuMapper no usa cookies, analítica ni publicidad. En tu navegador se guardan solo tus preferencias, como el modo claro u oscuro, y esta aceptación.</p>
+                        <p>Como cualquier sitio web, el servidor que entrega la página (Render) recibe la dirección IP y el tipo de navegador de quien la abre. DocuMapper no usa cookies, analítica ni publicidad. En tu navegador se guardan solo tus preferencias, como el modo claro u oscuro, y esta aceptación. Si marcas la casilla opcional de abajo, también tu avance (la hoja de cálculo, la plantilla, las conexiones y los nombres), solo en este navegador y hasta por 8 horas.</p>
                     </section>
                     <section>
                         <h3>7. Para qué se usan</h3>
@@ -517,25 +526,27 @@
                     <section>
                         <h3>9. Marco legal</h3>
                         <p>Artículo 15 de la Constitución Política de Colombia, Ley 1581 de 2012 y Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015.</p>
-                        <p class="privacy-version">Versión del aviso: <span id="privacyVersion"></span>. La política completa de tratamiento de datos se está preparando.</p>
+                        <p>Lee la <a href="privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos</a> completa. Se abre en otra pestaña, así no pierdes tu trabajo.</p>
+                        <p class="privacy-version">Versión del aviso: <span id="privacyVersion"></span>.</p>
                     </section>
                 </div>
                 <div class="modal-footer privacy-footer">
                     <div class="privacy-consent" id="privacyConsent">
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="privacyAccept">
-                            <label class="form-check-label" for="privacyAccept">Acepto la política de tratamiento de datos y declaro que mi organización tiene autorización de los titulares para tratar los datos personales de los archivos que cargue.</label>
-                        </div>
-                        <!-- Casilla opcional del avance guardado: se mostrará cuando exista esa función (fase 7) -->
-                        <div class="form-check" id="privacyKeepOption" hidden>
-                            <input class="form-check-input" type="checkbox" id="privacyKeep">
-                            <label class="form-check-label" for="privacyKeep">Guardar mi avance solo en este navegador, hasta por 8 horas. Es opcional.</label>
+                            <label class="form-check-label" for="privacyAccept">Acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos</a> y declaro que mi organización tiene autorización de los titulares para tratar los datos personales de los archivos que cargue.</label>
                         </div>
                     </div>
                     <p class="privacy-accepted" id="privacyAccepted" hidden>
                         <i class="bi bi-check-circle" aria-hidden="true"></i>
                         <span>Aceptaste este aviso el <span id="privacyAcceptedDate"></span></span>
                     </p>
+                    <!-- Casilla opcional del avance guardado. Con el aviso ya aceptado, se aplica al instante -->
+                    <div class="form-check privacy-keep">
+                        <input class="form-check-input" type="checkbox" id="privacyKeep" aria-describedby="privacyKeepHint">
+                        <label class="form-check-label" for="privacyKeep">Guardar mi avance solo en este navegador, hasta por 8 horas. Es opcional.</label>
+                        <p class="privacy-keep-hint" id="privacyKeepHint">Si recargas o cierras la página, recuperarás tus archivos, conexiones y nombres. Se borra a las 8 horas del último cambio, con «Empezar de nuevo» o al desmarcar esta casilla.</p>
+                    </div>
                     <div class="modal-actions">
                         <button type="button" class="btn btn-quiet" id="privacyRevoke" hidden>Retirar mi aceptación</button>
                         <button type="button" class="btn btn-quiet" data-bs-dismiss="modal" id="privacyCancel">Cancelar</button>
@@ -556,7 +567,7 @@
                         <p>Para convertirlos, cada documento se envía a ConvertAPI, un servicio externo fuera de Colombia. Viaja sin su nombre real y, según ConvertAPI, lo convierte en memoria sin guardarlo. Nuestro servidor no conserva copias.</p>
                         <p>Si prefieres que no salgan de tu equipo, descárgalos en Word.</p>
                     </div>
-                    <p class="hint"><a href="https://www.convertapi.com/static/docs/compliance/CONVERTAPI_PRIVACY_POLICY_AND_DATA_PROCESSING_TERMS.pdf" target="_blank" rel="noopener noreferrer">Política de privacidad de ConvertAPI</a> (en inglés)</p>
+                    <p class="hint"><a href="privacidad.html" target="_blank" rel="noopener">Nuestra política de tratamiento de datos</a> · <a href="https://www.convertapi.com/static/docs/compliance/CONVERTAPI_PRIVACY_POLICY_AND_DATA_PROCESSING_TERMS.pdf" target="_blank" rel="noopener noreferrer">Política de privacidad de ConvertAPI</a> (en inglés)</p>
                     <div class="modal-actions">
                         <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancelar</button>
                         <button type="button" class="btn btn-main" id="confirmPdf" data-bs-dismiss="modal">Enviar y convertir</button>

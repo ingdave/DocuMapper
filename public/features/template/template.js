@@ -39,6 +39,12 @@ function renderWord() {
     $('wordTags').replaceChildren(...state.word.tags.map(tag => el('li', 'tag', `{${tag}}`)));
 }
 
+// Vuelve a dibujar la plantilla que ya está en el estado (avance recuperado)
+export function showTemplate() {
+    renderWord();
+    renderWordPreview();
+}
+
 export function guideWord() {
     const guide = { action: 'Siguiente', run: () => goToStep(3) };
     // Sin plantilla, el aviso de arriba ya explica qué hacer:

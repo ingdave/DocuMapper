@@ -77,6 +77,11 @@ function renderExcel() {
     $('excelTable').replaceChildren(head, body);
 }
 
+// Vuelve a dibujar la hoja de cálculo que ya está en el estado (avance recuperado)
+export function showExcel() {
+    renderExcel();
+}
+
 export function guideExcel() {
     // Sin mensaje: la tabla ya muestra los datos, solo queda el botón
     return { tone: 'plain', action: 'Siguiente', run: () => goToStep(2) };

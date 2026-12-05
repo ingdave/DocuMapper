@@ -94,6 +94,17 @@ export function guideNames() {
     };
 }
 
+// Prefijo, mes y columna de nombres, para el avance guardado
+export function getNaming() {
+    return nameOptions();
+}
+
+export function setNaming({ prefix = '', month, column } = {}) {
+    $('initialNameInput').value = prefix;
+    if (MONTHS.includes(month)) $('monthSelect').value = month;
+    if (state.excel?.headers.includes(column)) $('filenameColumnSelect').value = column;
+}
+
 export function resetNaming() {
     $('nameForm').reset();
     $('filenameColumnSelect').replaceChildren();
