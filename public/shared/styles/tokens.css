@@ -49,9 +49,8 @@
     --info-text: #001631;
     --info-icon: #001631;
 
-    /* Resaltado translúcido: deja ver los colores de la plantilla */
-    --mark: rgb(59 130 246 / .24);
-    --mark-line: #3b82f6;
+    /* Resaltado de las etiquetas en la vista previa (azul claro de Word) */
+    --mark: #e6eefb;
     --mark-invalid: rgb(255 176 0 / .38);
     --mark-invalid-line: #b86e00;
 
