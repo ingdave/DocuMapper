@@ -5,19 +5,302 @@
     max-width: 34rem;
 }
 
-.name-list {
-    margin: .75rem 0 0;
+/* La columna del formulario mide lo mismo que él: el Explorador queda junto a los campos
+   y ocupa el resto del ancho */
+@media (min-width: 1101px) {
+    #step4 .split-work {
+        grid-template-columns: minmax(0, 34rem) minmax(17rem, 1fr);
+    }
 }
 
-.name-list li {
-    padding: .625rem 0;
-    border-top: 1px solid var(--line);
-    font-family: var(--mono);
+/* El panel de la derecha va sin fondo ni relleno: «Así se llamarán tus Archivos»
+   queda a la misma altura que la primera pregunta del formulario */
+#step4 .preview {
+    padding: 0;
+    background: none;
+}
+
+/* ===== Vista previa como ventana del Explorador de archivos ===== */
+.explorer {
+    --explorer-chrome: var(--panel-soft);
+    --explorer-hover: var(--word-soft);
+    container: explorer / inline-size;
+    margin-top: .875rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--panel);
+    box-shadow: 0 .75rem 1.75rem -1rem var(--shadow), 0 1px 2px var(--shadow);
+    overflow: hidden;
+    font-size: .8125rem;
+}
+
+/* Carpeta amarilla de Windows 11: pestaña de atrás más oscura y frente claro */
+.folder-icon {
+    flex: none;
+    width: 1.125rem;
+    height: 1rem;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'><path fill='%23E3A21A' d='M1 2.6C1 1.7 1.7 1 2.6 1h6.1c.5 0 .9.2 1.2.5L11.6 3.2h9.8c.9 0 1.6.7 1.6 1.6V8H1z'/><rect x='1' y='5.2' width='22' height='13.8' rx='1.6' fill='%23FFC83D'/><rect x='1' y='5.2' width='22' height='1.4' rx='.7' fill='%23FFE08A'/></svg>") center / contain no-repeat;
+}
+
+/* Barra de título: nombre de la carpeta y botones de la ventana (decorativos) */
+.explorer-title {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    height: 2.25rem;
+    padding-left: .75rem;
+    background: var(--explorer-chrome);
+}
+
+.explorer-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: .75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.explorer-controls {
+    display: flex;
+    align-self: stretch;
+}
+
+.explorer-controls i {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    color: var(--ink-soft);
+    font-size: .75rem;
+}
+
+.explorer-controls .bi-square {
+    font-size: .625rem;
+}
+
+/* Barra de direcciones como la de Windows 11: ← → ↑ ↻ y la ruta  🖥 › Descargas › */
+.explorer-address {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .375rem .75rem .375rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--explorer-chrome);
+    color: var(--ink);
+}
+
+.explorer-address > i {
+    font-size: .9375rem;
+}
+
+/* Adelante: no hay a dónde ir, se ve apagado */
+.explorer-address .off {
+    color: var(--line-strong);
+}
+
+.explorer-path {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: .625rem;
+    min-width: 0;
+    margin-left: .25rem;
+    padding: .3125rem .75rem;
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.explorer-path .bi-display {
+    color: var(--ink-soft);
+    font-size: .9375rem;
+}
+
+.explorer-path .bi-chevron-right {
+    color: var(--ink-soft);
+    font-size: .625rem;
+}
+
+/* Panel de acceso rápido a la izquierda y los archivos a la derecha */
+.explorer-body {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+}
+
+.explorer-nav {
+    margin: 0;
+    padding: .375rem;
+    border-right: 1px solid var(--line);
+    list-style: none;
+}
+
+.explorer-nav li {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .25rem .5rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+/* Descargas, la carpeta abierta */
+.explorer-nav .on {
+    border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+/* Íconos centrados en la misma línea que el texto: Bootstrap Icons baja el dibujo
+   (vertical-align: -.125em) y lo descuadra frente al nombre */
+.explorer-nav li > .bi {
+    display: grid;
+    place-items: center;
+    line-height: 1;
+}
+
+.explorer-nav li > .bi::before {
+    vertical-align: 0;
+}
+
+.explorer-nav li > .bi:first-child {
+    flex: none;
+    width: 1rem;
     font-size: .875rem;
+    text-align: center;
+}
+
+.explorer-nav .bi-pin-angle-fill {
+    margin-left: auto;
+    color: var(--line-strong);
+    font-size: .625rem;
+}
+
+/* Colores de los íconos de Windows 11 */
+.nav-desktop { color: #2d9ee6; }
+.nav-downloads { color: #1fae8a; }
+.nav-docs { color: #8fa3bf; }
+.nav-images { color: #2f86de; }
+.nav-videos { color: #8b5cf6; }
+
+/* Música: nota blanca dentro de un círculo naranja */
+.explorer-nav li > .bi.nav-music {
+    display: grid;
+    place-items: center;
+    height: 1rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f0814f, #d9497a);
+    color: #fff;
+    font-size: .5625rem;
+}
+
+.explorer-files {
+    container: files / inline-size;
+    min-width: 0;
+}
+
+/* Columnas: Nombre y Tipo */
+.explorer-head,
+.name-list .file {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 9.5rem;
+    gap: 1rem;
+    align-items: center;
+    padding: 0 .75rem;
+}
+
+.explorer-head {
+    padding-block: .375rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: .75rem;
+}
+
+.explorer-head .explorer-type {
+    padding-left: .75rem;
+    border-left: 1px solid var(--line);
+}
+
+.name-list {
+    margin: 0;
+    padding: .25rem;
+    list-style: none;
+}
+
+.name-list .file {
+    padding-block: .375rem;
+    border-radius: 4px;
+}
+
+.name-list .file:hover {
+    background: var(--explorer-hover);
+}
+
+.file-name {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    min-width: 0;
     overflow-wrap: anywhere;
 }
 
-.name-list .more {
+.file-icon {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.name-list .explorer-type {
+    padding-left: .75rem;
     color: var(--ink-soft);
-    font-family: var(--body);
+}
+
+.name-list .more {
+    padding: .375rem .75rem .375rem 2.375rem;
+    color: var(--ink-soft);
+}
+
+/* Barra de estado: cuántos elementos tendrá la carpeta */
+.explorer-status {
+    margin: 0;
+    padding: .375rem .75rem;
+    border-top: 1px solid var(--line);
+    background: var(--explorer-chrome);
+    color: var(--ink-soft);
+    font-size: .75rem;
+}
+
+/* Ventana angosta: el Explorador oculta la columna Tipo */
+/* Lista angosta: el Explorador oculta la columna Tipo */
+@container files (max-width: 20rem) {
+    .explorer-head,
+    .name-list .file {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .explorer-type {
+        display: none;
+    }
+}
+
+/* Ventana angosta: se oculta el panel de acceso rápido */
+@container explorer (max-width: 22rem) {
+    .explorer-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .explorer-nav {
+        display: none;
+    }
+}
+
+/* «Selecciona una opción» en gris, como un placeholder, mientras no se elija una columna.
+   La lista es obligatoria (required): con el valor vacío no es válida */
+#filenameColumnSelect:invalid {
+    color: var(--ink-soft);
+}
+
+#filenameColumnSelect option {
+    color: var(--ink);
 }
