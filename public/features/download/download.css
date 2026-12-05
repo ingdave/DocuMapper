@@ -1,56 +1,8 @@
 /* ===== Paso 5: descargas ===== */
-.download-options {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-.download-card {
-    --accent: var(--word);
-    --accent-soft: var(--word-soft);
+/* «ZIP en Word» y «ZIP en PDF» en la barra de abajo */
+.download-actions {
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.25rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius);
-    background: var(--accent-soft);
-    color: var(--ink);
-    text-align: left;
-    transition: border-color .2s;
-}
-
-.card-pdf {
-    --accent: var(--error);
-    --accent-soft: var(--error-soft);
-}
-
-.download-card:hover:not(:disabled) {
-    border-color: var(--accent);
-}
-
-.download-card:disabled {
-    opacity: .55;
-}
-
-.download-card i {
-    color: var(--accent);
-    font-size: 2rem;
-    line-height: 1;
-}
-
-.download-card strong,
-.download-card span span {
-    display: block;
-}
-
-.download-card strong {
-    font-size: 1.125rem;
-}
-
-.download-card span span {
-    color: var(--ink-soft);
-    font-size: .875rem;
+    gap: .75rem;
 }
 
 .list-head {
@@ -58,41 +10,207 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: .75rem;
+}
+
+.list-head .block-title {
+    margin-top: 0;
+}
+
+.list-tools {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
 }
 
 .list-head .form-control {
     max-width: 18rem;
 }
 
-.file-list li {
+/* Lista o tarjetas: dos botones unidos, el elegido resaltado */
+.view-switch {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: .375rem 0;
-    border-top: 1px solid var(--line);
+    flex: none;
+    padding: .1875rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--panel-soft);
 }
 
-.file-list li > span {
+.view-btn {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem; /* + borde y relleno: 2.75rem, como el buscador */
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--ink-soft);
+    font-size: 1.125rem;
+    transition: background-color .2s, color .2s;
+}
+
+.view-btn:hover {
+    color: var(--ink);
+}
+
+.view-btn[aria-pressed="true"] {
+    background: var(--panel);
+    color: var(--word);
+    box-shadow: 0 1px 3px var(--shadow);
+}
+
+/* Cada documento: logo de Word, nombre y botón de descarga */
+.file-logo {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+/* El nombre es un botón que cubre toda la fila o tarjeta (::after) y abre la vista previa */
+.file-list li {
+    position: relative;
+}
+
+.file-open {
+    flex: 1;
     min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     overflow-wrap: anywhere;
 }
 
-.file-list a {
-    display: inline-flex;
-    align-items: center;
-    flex: none;
-    gap: .5rem;
-    min-height: 2.75rem;
-    padding: 0 .5rem;
-    color: var(--word);
-    font-weight: 600;
+.file-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
 }
 
+.file-open:focus-visible {
+    outline: none;
+}
+
+.file-list li:has(.file-open:focus-visible) {
+    outline: 3px solid var(--word);
+    outline-offset: 2px;
+}
+
+/* Tamaño del archivo, en gris */
+.file-size {
+    flex: none;
+    color: var(--ink-soft);
+    font-size: .8125rem;
+    white-space: nowrap;
+}
+
+/* La descarga queda por encima del área que abre la vista previa */
+.file-download {
+    position: relative;
+    z-index: 1;
+}
+
+.file-download {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+    color: var(--word);
+    transition: background-color .2s;
+}
+
+.file-download svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.file-download:hover {
+    background: var(--word-soft);
+}
+
+/* Vista de lista */
+.file-list[data-view="list"] li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .25rem .5rem;
+    border-top: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    transition: background-color .2s;
+}
+
+/* Un poco de aire entre el buscador y la lista */
+.file-list[data-view="list"] {
+    margin-top: .5rem;
+}
+
+/* La primera fila no lleva línea arriba */
+.file-list[data-view="list"] li:first-child {
+    border-top: 0;
+}
+
+.file-list[data-view="list"] li:hover {
+    background: var(--panel-soft);
+}
+
+/* Vista de tarjetas: el logo arriba, el nombre debajo y la descarga en la esquina */
+.file-list[data-view="cards"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: .75rem;
+    margin-top: .75rem;
+}
+
+.file-list[data-view="cards"] li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel-soft);
+    font-size: .875rem;
+    font-weight: 500;
+    transition: border-color .2s;
+}
+
+.file-list[data-view="cards"] li:hover {
+    border-color: var(--line-strong);
+}
+
+.file-list[data-view="cards"] .file-size {
+    margin-top: -.5rem;
+    font-weight: 400;
+}
+
+.file-list[data-view="cards"] .file-logo {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.file-list[data-view="cards"] .file-download {
+    position: absolute;
+    z-index: 1;
+    top: .5rem;
+    right: .5rem;
+}
+
+/* En celular, los dos botones se reparten el ancho disponible */
 @media (max-width: 860px) {
-    .download-options {
-        grid-template-columns: minmax(0, 1fr);
+    .download-actions {
+        flex: 1;
+    }
+
+    .download-actions .btn {
+        flex: 1;
     }
 }
 
@@ -105,7 +223,39 @@
         margin-bottom: .75rem;
     }
 
-    .list-head .form-control {
+    .list-tools .form-control {
+        flex: 1;
         max-width: none;
+    }
+}
+
+/* ===== Vista previa de un documento: solo las hojas, sobre un fondo gris como en Word ===== */
+
+/* Fondo de la ventana: gris y desenfocado. Lo pone la propia ventana (aparece y se va con ella);
+   el fondo negro de Bootstrap queda transparente mientras está abierta */
+.doc-modal {
+    background: rgb(128 128 128 / .45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+body:has(#docModal.show) .modal-backdrop {
+    opacity: 0;
+}
+
+.doc-modal-body {
+    padding: 1.5rem;
+    border-radius: inherit;
+    background: var(--canvas);
+}
+
+.doc-modal-status {
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+@media (max-width: 560px) {
+    .doc-modal-body {
+        padding: .75rem;
     }
 }

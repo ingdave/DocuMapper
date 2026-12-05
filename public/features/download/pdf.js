@@ -34,7 +34,8 @@ export async function convertAllToPdf(files) {
         while (next < files.length) {
             const index = next++;
             pdfs[index] = await convertToPdf(files[index]);
-            setProgress(`Convirtiendo ${++done} de ${plural(files.length, 'documento', 'documentos')} a PDF`);
+            done++;
+            setProgress(`Convirtiendo ${done} de ${plural(files.length, 'documento', 'documentos')} a PDF`, done / files.length);
         }
     };
     await Promise.all(Array.from({ length: Math.min(PDF_PARALLEL, files.length) }, worker));
