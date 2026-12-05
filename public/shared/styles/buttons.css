@@ -25,6 +25,74 @@
     --bs-btn-disabled-border-color: var(--brand);
 }
 
+/* Botón «Generar» del paso 4: verde, con texto blanco en los dos temas */
+.btn-generate {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #005524;
+    --bs-btn-border-color: #005524;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #003d1a;
+    --bs-btn-hover-border-color: #003d1a;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #003d1a;
+    --bs-btn-active-border-color: #003d1a;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #005524;
+    --bs-btn-disabled-border-color: #005524;
+}
+
+/* «ZIP en Word» azul de Word y «ZIP en PDF» rojo, con texto blanco en los dos temas.
+   Solo como botón principal: después de descargar pasan a .btn-quiet */
+.btn-main.btn-word {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #185abd;
+    --bs-btn-border-color: #185abd;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #12468f;
+    --bs-btn-hover-border-color: #12468f;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #12468f;
+    --bs-btn-active-border-color: #12468f;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #185abd;
+    --bs-btn-disabled-border-color: #185abd;
+}
+
+.btn-main.btn-pdf {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #c62828;
+    --bs-btn-border-color: #c62828;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #9f1d1d;
+    --bs-btn-hover-border-color: #9f1d1d;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #9f1d1d;
+    --bs-btn-active-border-color: #9f1d1d;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #c62828;
+    --bs-btn-disabled-border-color: #c62828;
+}
+
+/* Ya descargados (en segundo plano): solo al pasar el puntero se rellenan de su color.
+   .btn de más para ganarle a «.action-bar .btn-quiet», que cambia el fondo del hover */
+.btn.btn-quiet.btn-word {
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #185abd;
+    --bs-btn-hover-border-color: #185abd;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #12468f;
+    --bs-btn-active-border-color: #12468f;
+}
+
+.btn.btn-quiet.btn-pdf {
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #c62828;
+    --bs-btn-hover-border-color: #c62828;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #9f1d1d;
+    --bs-btn-active-border-color: #9f1d1d;
+}
+
 .btn-quiet {
     --bs-btn-color: var(--ink);
     --bs-btn-bg: transparent;
