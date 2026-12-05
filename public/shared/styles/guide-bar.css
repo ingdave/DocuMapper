@@ -9,7 +9,9 @@
     position: relative;
     min-height: 5.5rem;
     padding: .875rem var(--gutter);
-    background: var(--tone-soft);
+    /* Fondo de la barra: el color del tono, o el degradado de un estado (más abajo) */
+    --bar-bg: var(--tone-soft);
+    background: var(--bar-bg);
     transition: background-color .25s;
 }
 
@@ -22,13 +24,35 @@
     bottom: 100%;
     left: 0;
     height: 2rem; /* el mismo espacio libre de abajo del contenido (.stage): al final no tapa nada */
-    background: linear-gradient(to bottom, transparent, var(--tone-soft));
+    /* El mismo fondo de la barra (también su degradado), desvanecido hacia arriba */
+    background: var(--bar-bg);
+    -webkit-mask: linear-gradient(to bottom, transparent, #000);
+    mask: linear-gradient(to bottom, transparent, #000);
     pointer-events: none;
 }
 
 /* Durante una tarea larga la barra empieza blanca */
 .action-bar.is-busy::before {
-    background: linear-gradient(to bottom, transparent, var(--panel));
+    background: var(--panel);
+}
+
+/* Estados del final de cada paso: rojo si es un error o falta algo, verde si salió bien,
+   amarillo si es un aviso. El color entra por la izquierda y se desvanece antes de los botones */
+.action-bar:is([data-tone="error"], [data-tone="required"]) {
+    --state: var(--error-soft);
+}
+
+.action-bar:is([data-tone="success"], [data-tone="downloaded"]) {
+    --state: var(--success-bg);
+}
+
+.action-bar:is([data-tone="warn"], [data-tone="repeated"]) {
+    --state: var(--warn-bg);
+}
+
+.action-bar:is([data-tone="error"], [data-tone="required"], [data-tone="success"], [data-tone="downloaded"], [data-tone="warn"], [data-tone="repeated"]) {
+    --tone-soft: var(--panel);
+    --bar-bg: linear-gradient(90deg, var(--state) 0%, var(--panel) 45%);
 }
 
 .action-bar[data-tone="ok"] {
@@ -36,54 +60,40 @@
     --tone-soft: var(--excel-soft);
 }
 
-/* Falta un campo obligatorio (paso 4 sin columna elegida): título e ícono en rojo,
-   sobre el fondo del panel */
+/* Falta un campo obligatorio (paso 4 sin columna elegida): título e ícono en rojo */
 .action-bar[data-tone="required"] {
     --tone: var(--error-text);
-    --tone-soft: var(--panel);
 }
 
 .action-bar[data-tone="required"] .guide-title {
     color: var(--tone);
-    font-size: var(--text-xl);
-    line-height: 1.25;
+    font-size: var(--text-3xl); /* el mismo tamaño de los demás mensajes (.guide-title-big) */
+    line-height: 1.2;
 }
 
-/* La descarga empezó (paso 5): degradado verde que se desvanece hacia la derecha,
-   ícono de éxito y texto en verde */
+/* La descarga empezó (paso 5): ícono de éxito y texto en verde */
 .action-bar[data-tone="downloaded"] {
     --tone: var(--success-icon);
-    --tone-soft: var(--panel);
-    background: linear-gradient(90deg, var(--success-bg) 0%, var(--panel) 75%);
 }
 
 .action-bar[data-tone="downloaded"] .guide-text {
     color: var(--success-text);
 }
 
-/* Nombres repetidos (paso 4): escudo y título grande en amarillo, sobre el fondo del panel */
+/* Nombres repetidos (paso 4): escudo y título grande en amarillo */
 .action-bar[data-tone="repeated"] {
     --tone: var(--warn-icon);
-    --tone-soft: var(--panel);
-}
-
-/* Título y texto en una sola línea, alineados por la base de las letras.
-   Si no caben (pantallas angostas), el texto pasa a la línea de abajo */
-.action-bar[data-tone="repeated"] .guide > div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: .5rem;
-}
-
-.action-bar[data-tone="repeated"] .guide-text {
-    color: var(--warn-text);
 }
 
 .action-bar[data-tone="repeated"] .guide-title {
     color: var(--warn-text);
-    font-size: var(--text-xl);
-    line-height: 1.25;
+    font-size: var(--text-3xl); /* el mismo tamaño de los demás mensajes (.guide-title-big) */
+    line-height: 1.2;
+}
+
+/* Mano que señala los campos: tu SVG, recortado como máscara y pintado del color del tono */
+.hand-required {
+    --notice-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M17.9805 9.37537L12.9995 8.17937V2.57937C13.0058 1.97753 12.8001 1.39267 12.4186 0.927194C12.037 0.461721 11.5039 0.145311 10.9125 0.0333733C10.5542 -0.0266408 10.1872 -0.00784855 9.83686 0.088442C9.48658 0.184732 9.16148 0.356208 8.88421 0.590931C8.60694 0.825654 8.38416 1.11798 8.23137 1.44757C8.07858 1.77716 7.99946 2.13609 7.99951 2.49937V16.9994C7.99951 17.2646 7.89415 17.5189 7.70661 17.7065C7.51908 17.894 7.26472 17.9994 6.99951 17.9994C6.73429 17.9994 6.47994 17.894 6.2924 17.7065C6.10486 17.5189 5.99951 17.2646 5.99951 16.9994V9.65937L3.21051 13.2994C2.3925 14.2567 1.96409 15.4865 2.01021 16.7449C2.05633 18.0033 2.57361 19.1985 3.45951 20.0934L5.85951 22.5184C6.80125 23.4633 8.07944 23.9959 9.41351 23.9994H16.9995C18.3256 23.9994 19.5974 23.4726 20.535 22.5349C21.4727 21.5972 21.9995 20.3255 21.9995 18.9994V14.2784C21.9995 13.1225 21.5991 12.0024 20.8664 11.1085C20.1337 10.2146 19.1139 9.60215 17.9805 9.37537Z'/></svg>");
 }
 
 /* El mismo asterisco rojo de las preguntas obligatorias, un poco más grande */
@@ -99,26 +109,28 @@
     mask: var(--required-icon) center / contain no-repeat;
 }
 
-/* Ícono del color de los avisos .notice-success, sobre el fondo del panel */
+/* Ícono del color de los avisos .notice-success */
 .action-bar[data-tone="success"] {
     --tone: var(--success-icon);
-    --tone-soft: var(--panel);
 }
 
 .action-bar[data-tone="warn"] {
     --tone: var(--warn);
-    --tone-soft: var(--warn-soft);
 }
 
 /* Error: el ícono de los avisos .notice-error y el texto en rojo */
 .action-bar[data-tone="error"] {
     --tone: var(--error-icon);
-    --tone-soft: var(--error-soft);
 }
 
 .action-bar[data-tone="error"] .guide-title,
 .action-bar[data-tone="error"] .guide-text {
     color: var(--error-text);
+}
+
+.action-bar[data-tone="error"] .guide-title {
+    font-size: var(--text-3xl);
+    line-height: 1.2;
 }
 
 /* Solo botones, sin mensaje: fondo blanco y botones a la derecha */
