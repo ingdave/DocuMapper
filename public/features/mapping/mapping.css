@@ -159,7 +159,7 @@
 
 .map-legend {
     padding-bottom: .5rem;
-    font-size: .875rem;
+    font-size: var(--text-sm);
     font-weight: 600;
 }
 
@@ -183,7 +183,7 @@
     background: var(--word-soft);
     color: var(--word-deep);
     font-family: var(--mono);
-    font-size: .75rem;
+    font-size: var(--text-2xs);
     font-weight: 500;
     overflow-wrap: anywhere;
 }
@@ -212,7 +212,7 @@
 .map-row .form-select {
     min-height: 2.75rem;
     border-color: var(--line-strong);
-    font-size: .8125rem;
+    font-size: var(--text-xs);
 }
 
 .map-row.connected .map-column {
@@ -227,7 +227,7 @@
     grid-column: 3;
     gap: .5rem;
     margin-top: .5rem;
-    font-size: .875rem;
+    font-size: var(--text-sm);
 }
 
 .map-detail label {
@@ -243,7 +243,7 @@
     grid-column: 3;
     margin-top: .375rem;
     color: var(--ink-soft);
-    font-size: .875rem;
+    font-size: var(--text-sm);
 }
 
 .map-note:empty {
@@ -304,7 +304,7 @@
 .preview-data dt {
     color: var(--word-deep);
     font-family: var(--mono);
-    font-size: .8125rem;
+    font-size: var(--text-xs);
     font-weight: 500;
     overflow-wrap: anywhere;
 }
