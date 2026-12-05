@@ -100,7 +100,7 @@
         <!-- Panel lateral: avance del lote -->
         <aside class="sidebar">
             <div class="brand">
-                <img src="assets/images/LOGO.png" alt="" width="48" height="37">
+                <img src="assets/images/LOGO.png" alt="" width="64" height="48">
                 <p class="brand-name">DocuMapper</p>
             </div>
 
@@ -260,22 +260,14 @@
                         </div>
                         <div class="notice notice-warn" id="wordWarning" role="status" hidden></div>
                         <div class="word-review">
-                            <div class="word-tags">
-                                <h2 class="block-title">Etiquetas encontradas</h2>
-                                <ul class="tag-list" id="wordTags"></ul>
-                                <p class="hint">¿Falta alguna? Revisa que esté en el cuerpo del documento, entre llaves y sin espacios. Guarda el Word y vuelve a cargarlo.</p>
-                            </div>
-                            <div class="word-preview">
-                                <h2 class="block-title" id="wordPreviewTitle">Vista previa de tu plantilla</h2>
-                                <p class="hint" id="wordPreviewStatus" role="status"></p>
-                                <div id="wordPreview" role="region" aria-labelledby="wordPreviewTitle" hidden>
-                                    <p class="preview-legend">
-                                        <span><span class="legend-mark" aria-hidden="true">{ }</span> Se llenará con tus datos</span>
-                                        <span id="legendInvalid" hidden><span class="legend-mark invalid" aria-hidden="true">{ }</span> No se llenará</span>
-                                    </p>
-                                    <div class="word-canvas"><div id="wordPages"></div></div>
-                                    <p class="hint">La vista previa es aproximada: algunos detalles pueden verse distintos en Word.</p>
-                                </div>
+                            <h2 class="block-title" id="wordPreviewTitle">Etiquetas encontradas</h2>
+                            <p class="word-intro">Estas son las etiquetas que encontramos. En el documento las verás resaltadas en color, así: <span class="legend-mark" id="wordTagSample"></span>. </p>
+                            <p class="hint" id="wordPreviewStatus" role="status"></p>
+                            <ul class="tag-list" id="wordTags" hidden></ul>
+                            <div id="wordPreview" role="region" aria-labelledby="wordPreviewTitle" hidden>
+                                <p class="preview-legend" id="legendInvalid" hidden><span class="legend-mark invalid" aria-hidden="true">{ }</span> No se llenará</p>
+                                <div class="word-canvas" tabindex="0" aria-label="Documento de la plantilla"><div id="wordPages"></div></div>
+                                <p class="hint">La vista previa es aproximada: algunos detalles pueden verse distintos en Word.</p>
                             </div>
                         </div>
                     </div>
@@ -286,17 +278,20 @@
                 <section id="step3" aria-labelledby="stageTitle" hidden>
                     <div class="split split-work">
                         <div>
-                            <div class="map-progress">
-                                <p id="mapProgressText"></p>
-                                <div class="meter" aria-hidden="true"><span id="mapProgressFill"></span></div>
-                            </div>
-                            <div class="map-legend" aria-hidden="true">
-                                <span class="legend-word">Etiqueta de Word</span>
-                                <span class="legend-excel">Columna de Excel</span>
+                            <div class="map-head">
+                                <div class="map-progress">
+                                    <p id="mapProgressText"></p>
+                                    <div class="meter" aria-hidden="true"><span id="mapProgressFill"></span></div>
+                                    <span class="map-done notice-success" id="mapDone" aria-hidden="true" hidden></span>
+                                </div>
+                                <div class="map-legend" aria-hidden="true">
+                                    <span class="legend-word">Etiqueta de Word</span>
+                                    <span class="legend-excel">Columna de Excel</span>
+                                </div>
                             </div>
                             <ol class="map-list" id="mappingContainer"></ol>
                         </div>
-                        <aside class="preview" aria-labelledby="previewTitle">
+                        <aside class="preview map-preview" aria-labelledby="previewTitle">
                             <div class="preview-head">
                                 <h2 id="previewTitle" aria-live="polite"></h2>
                                 <div class="preview-nav">
@@ -304,6 +299,8 @@
                                     <button type="button" class="icon-btn" id="previewNext" aria-label="Ver el documento siguiente"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
                                 </div>
                             </div>
+                            <div class="map-doc" id="mapDoc" tabindex="0" aria-label="Plantilla con los datos de este documento" hidden><div id="mapPages"></div></div>
+                            <!-- Solo si la plantilla no se pudo dibujar -->
                             <dl class="preview-data" id="previewData"></dl>
                         </aside>
                     </div>
@@ -596,7 +593,7 @@
         </div>
     </div>
 
-    <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div class="toast-container toast-dock position-fixed">
         <div id="liveToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
             <div class="toast-body notice notice-info" id="toastMessage"></div>
         </div>
