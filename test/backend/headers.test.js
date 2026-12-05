@@ -100,7 +100,7 @@ test('los enlaces externos no envían la página de origen', async () => {
 test('sirve las fuentes, los íconos y la vista previa desde public/vendor', async () => {
   const css = await (await fetch(`${URL_BASE}/vendor/fonts/fonts.css`)).text();
   const fuentes = [...css.matchAll(/url\(\.\/([^)]+)\)/g)].map(m => m[1]);
-  assert.equal(fuentes.length, 6);
+  assert.equal(fuentes.length, 7);
   const archivos = [
     ...fuentes.map(f => `vendor/fonts/${f}`),
     'vendor/bootstrap-icons/fonts/bootstrap-icons.woff2',

@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as esperar } from 'node:timers/promises';
 import PizZip from 'pizzip';
+import { POLITICA_VERSION } from '../../public/shared/consent.js';
 
 const PORT = '3998';
 const URL_BASE = `http://localhost:${PORT}`;
@@ -69,10 +70,11 @@ function crearDocx(texto) {
 }
 
 // Aunque el navegador mandara el nombre real, a ConvertAPI debe llegar un nombre neutro
-async function pedirPdf(texto, nombre = 'Informe_DIC_Ana_Perez.docx') {
+async function pedirPdf(texto, nombre = 'Informe_DIC_Ana_Perez.docx', version = POLITICA_VERSION) {
   const form = new FormData();
   form.append('documento', new Blob([crearDocx(texto)]), nombre);
-  return fetch(`${URL_BASE}/api/pdf`, { method: 'POST', body: form });
+  const headers = version ? { 'X-Politica-Version': version } : {};
+  return fetch(`${URL_BASE}/api/pdf`, { method: 'POST', body: form, headers });
 }
 
 const temporales = () => fs.readdirSync(os.tmpdir()).filter(nombre => nombre.startsWith('documapper-'));
@@ -93,6 +95,16 @@ test('convierte con la API directa, sin guardar el archivo y sin nombres reales'
   assert.match(peticion.cuerpo, /name="File"; filename="documento\.docx"/);
   assert.ok(!peticion.cuerpo.includes('Ana_Perez'), 'El nombre real llegó a ConvertAPI');
   assert.deepEqual(temporales(), antes, 'El servidor dejó archivos temporales');
+});
+
+test('sin la aceptación vigente del aviso de privacidad responde 403 y no envía nada', async () => {
+  const antes = recibidas.length;
+  for (const version of [null, '2000-01-01']) {
+    const res = await pedirPdf('Hola Ana', undefined, version);
+    assert.equal(res.status, 403, String(version));
+    assert.match((await res.json()).error, /aviso de privacidad/);
+  }
+  assert.equal(recibidas.length, antes, 'Llegó una petición a ConvertAPI sin aceptación');
 });
 
 test('si ConvertAPI falla, responde un error claro en JSON y no deja rastros', async () => {

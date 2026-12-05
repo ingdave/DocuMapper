@@ -1,5 +1,6 @@
 // Archivos locales: elegirlos, leerlos y guardarlos en la carpeta de descargas
 import { $, el } from './dom.js';
+import { withConsent, hasConsent } from './consent.js';
 
 // Tamaño máximo por archivo. Debe coincidir con maxArchivoMb en src/config/config.js
 export const MAX_FILE_MB = 25;
@@ -27,13 +28,14 @@ export function saveBlob(blob, filename) {
     setTimeout(() => URL.revokeObjectURL(url), 60 * 1000);
 }
 
-// Los botones abren el selector de archivos y el archivo elegido pasa a `upload`
+// Los botones abren el selector de archivos y el archivo elegido pasa a `upload`.
+// Sin la aceptación del aviso de privacidad, los botones abren el aviso y ningún archivo se lee.
 export function connectFileInput(inputId, buttonIds, upload) {
     const input = $(inputId);
-    buttonIds.forEach(id => $(id).addEventListener('click', () => input.click()));
+    buttonIds.forEach(id => $(id).addEventListener('click', () => withConsent(() => input.click())));
     input.addEventListener('change', () => {
         const file = input.files[0];
         input.value = ''; // permite volver a elegir el mismo archivo
-        if (file) upload(file);
+        if (file && hasConsent()) upload(file);
     });
 }

@@ -5,6 +5,9 @@ import { setTimeout as esperar } from 'node:timers/promises';
 import fs from 'node:fs';
 import os from 'node:os';
 import PizZip from 'pizzip';
+import { POLITICA_VERSION } from '../../public/shared/consent.js';
+
+const ACEPTACION = { 'X-Politica-Version': POLITICA_VERSION };
 
 const PORT = '3999';
 const URL_BASE = `http://localhost:${PORT}`;
@@ -40,7 +43,7 @@ function crearDocx() {
 async function pedirPdf(contenido, nombre = 'documento.docx') {
   const form = new FormData();
   form.append('documento', new Blob([contenido]), nombre);
-  const res = await fetch(`${URL_BASE}/api/pdf`, { method: 'POST', body: form });
+  const res = await fetch(`${URL_BASE}/api/pdf`, { method: 'POST', body: form, headers: ACEPTACION });
   return { status: res.status, cuerpo: await res.json() };
 }
 
@@ -114,7 +117,7 @@ test('sin CORS y con errores en JSON sin detalles internos', async () => {
   assert.equal(res.headers.get('access-control-allow-origin'), null);
   const form = new FormData();
   form.append('otro', new Blob(['x']), 'x.docx');
-  const raro = await fetch(`${URL_BASE}/api/pdf`, { method: 'POST', body: form });
+  const raro = await fetch(`${URL_BASE}/api/pdf`, { method: 'POST', body: form, headers: ACEPTACION });
   assert.ok([400, 503].includes(raro.status));
   assert.deepEqual(Object.keys(await raro.json()), ['error']);
 });

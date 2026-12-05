@@ -1,5 +1,6 @@
 // Se puede soltar el archivo en cualquier parte de la ventana, en los pasos 1 y 2
 import { state } from './state.js';
+import { withConsent } from '../shared/consent.js';
 import { uploadExcel } from '../features/data/data.js';
 import { isSheetFile } from '../features/data/sheet-formats.js';
 import { uploadWord, isTemplateFile } from '../features/template/template.js';
@@ -30,6 +31,8 @@ export function initFileDrop() {
         document.body.classList.remove('dragging');
         if (!hasFiles(event)) return;
         event.preventDefault();
-        if (state.step <= 2) receiveFiles(event.dataTransfer.files);
+        // Sin la aceptación del aviso, primero se muestra el aviso; el archivo se lee solo si se acepta
+        const files = [...event.dataTransfer.files];
+        if (state.step <= 2) withConsent(() => receiveFiles(files));
     });
 }

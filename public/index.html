@@ -57,6 +57,7 @@
     <link rel="stylesheet" href="features/download/download.css">
     <link rel="stylesheet" href="features/help/help.css">
     <link rel="stylesheet" href="features/theme/theme.css">
+    <link rel="stylesheet" href="features/privacy/privacy.css">
     <!-- Aplica el tema claro u oscuro antes de pintar la página -->
     <script src="features/theme/theme.js"></script>
     <link rel="icon" type="image/png" href="assets/images/LOGO.png" />
@@ -176,6 +177,11 @@
                                 <a class="sample-link" href="assets/ejemplos/ejemplo-datos.xlsx" download><i class="bi bi-download" aria-hidden="true"></i> Descargar Excel de ejemplo</a>
                             </div>
                         </div>
+                        <p class="privacy-note">
+                            <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                            <span>Tus archivos se procesan en tu equipo y no se envían a ningún servidor. Antes de cargar el primero, te pediremos aceptar el aviso de privacidad.
+                                <button type="button" class="link-button" id="privacyOpen">Leer el aviso de privacidad</button></span>
+                        </p>
                     </div>
                     <div id="excelLoaded" hidden>
                         <div class="file-bar file-excel">
@@ -449,6 +455,91 @@
                     <div class="modal-actions">
                         <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Seguir aquí</button>
                         <button type="button" class="btn btn-main" id="confirmReset" data-bs-dismiss="modal">Empezar de nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aviso de privacidad y autorización (Ley 1581 de 2012). Se abre antes de cargar el primer archivo.
+         Si cambias el texto, cambia POLITICA_VERSION en shared/consent.js y politicaVersion en src/config/config.js -->
+    <div class="modal fade privacy-modal" id="privacyModal" tabindex="-1" aria-labelledby="privacyTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h2 id="privacyTitle">Aviso de privacidad y autorización para el tratamiento de datos</h2>
+                        <p class="privacy-lead">Antes de cargar tus archivos, lee este aviso. Para continuar debes marcar la casilla de aceptación al final.</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body privacy-text" tabindex="0">
+                    <section>
+                        <h3>1. Quién opera DocuMapper</h3>
+                        <p>El responsable del tratamiento es:</p>
+                        <dl class="privacy-owner">
+                            <dt>Nombre</dt><dd><span class="pending-data">Dato pendiente</span></dd>
+                            <dt>Identificación</dt><dd><span class="pending-data">Dato pendiente</span></dd>
+                            <dt>Domicilio</dt><dd><span class="pending-data">Dato pendiente</span></dd>
+                            <dt>Correo</dt><dd><span class="pending-data">Dato pendiente</span></dd>
+                            <dt>Teléfono</dt><dd><span class="pending-data">Dato pendiente</span></dd>
+                        </dl>
+                    </section>
+                    <section>
+                        <h3>2. Qué pasa con tus archivos</h3>
+                        <p>DocuMapper lee tu hoja de cálculo y tu plantilla, genera los documentos y arma el ZIP <strong>en tu propio equipo</strong>, dentro del navegador. Para crear documentos de Word, tus archivos no se envían a ningún servidor y no quedan guardados cuando cierras la página.</p>
+                    </section>
+                    <section>
+                        <h3>3. Cuándo salen de tu equipo</h3>
+                        <p>Solo si pides los documentos en PDF. En ese caso, cada documento se envía a ConvertAPI, un servicio externo ubicado fuera de Colombia, que lo convierte y lo devuelve. Viaja sin su nombre real y, según ConvertAPI, lo convierte en memoria sin guardarlo. Nuestro servidor no conserva copias. Antes de cada envío te pediremos confirmación.</p>
+                        <p>Consulta la <a href="https://www.convertapi.com/static/docs/compliance/CONVERTAPI_PRIVACY_POLICY_AND_DATA_PROCESSING_TERMS.pdf" target="_blank" rel="noopener noreferrer">política de privacidad de ConvertAPI</a> (en inglés).</p>
+                    </section>
+                    <section>
+                        <h3>4. Quién responde por los datos de tus archivos</h3>
+                        <p>Los datos de la hoja de cálculo pertenecen a las personas que aparecen en ella (los titulares). La organización que carga el listado es la responsable de esos datos ante sus titulares y debe contar con su autorización para usarlos. DocuMapper no recibe el contenido de tus archivos, salvo en la conversión a PDF descrita arriba.</p>
+                    </section>
+                    <section>
+                        <h3>5. Datos sensibles y de menores de edad</h3>
+                        <p>No cargues datos sensibles, como los de salud, origen étnico, orientación política o religiosa o datos biométricos, ni datos de niños, niñas y adolescentes, si no cuentas con la autorización especial que exige la ley para tratarlos.</p>
+                    </section>
+                    <section>
+                        <h3>6. Qué datos técnicos se tratan</h3>
+                        <p>Como cualquier sitio web, el servidor que entrega la página (Render) recibe la dirección IP y el tipo de navegador de quien la abre. DocuMapper no usa cookies, analítica ni publicidad. En tu navegador se guardan solo tus preferencias, como el modo claro u oscuro, y esta aceptación.</p>
+                    </section>
+                    <section>
+                        <h3>7. Para qué se usan</h3>
+                        <p>Con una sola finalidad: generar los documentos que tú pides. Los datos no se venden, no se ceden y no se usan para ningún otro fin.</p>
+                    </section>
+                    <section>
+                        <h3>8. Tus derechos como titular</h3>
+                        <p>Puedes conocer, actualizar y rectificar tus datos, pedir prueba de la autorización, saber cómo se han usado, revocar la autorización o pedir que se supriman, y presentar quejas ante la Superintendencia de Industria y Comercio. Puedes ejercerlos escribiendo al correo del responsable (<span class="pending-data">dato pendiente</span>). Si tus datos los cargó otra organización, también puedes acudir a ella.</p>
+                    </section>
+                    <section>
+                        <h3>9. Marco legal</h3>
+                        <p>Artículo 15 de la Constitución Política de Colombia, Ley 1581 de 2012 y Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015.</p>
+                        <p class="privacy-version">Versión del aviso: <span id="privacyVersion"></span>. La política completa de tratamiento de datos se está preparando.</p>
+                    </section>
+                </div>
+                <div class="modal-footer privacy-footer">
+                    <div class="privacy-consent" id="privacyConsent">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="privacyAccept">
+                            <label class="form-check-label" for="privacyAccept">Acepto la política de tratamiento de datos y declaro que mi organización tiene autorización de los titulares para tratar los datos personales de los archivos que cargue.</label>
+                        </div>
+                        <!-- Casilla opcional del avance guardado: se mostrará cuando exista esa función (fase 7) -->
+                        <div class="form-check" id="privacyKeepOption" hidden>
+                            <input class="form-check-input" type="checkbox" id="privacyKeep">
+                            <label class="form-check-label" for="privacyKeep">Guardar mi avance solo en este navegador, hasta por 8 horas. Es opcional.</label>
+                        </div>
+                    </div>
+                    <p class="privacy-accepted" id="privacyAccepted" hidden>
+                        <i class="bi bi-check-circle" aria-hidden="true"></i>
+                        <span>Aceptaste este aviso el <span id="privacyAcceptedDate"></span></span>
+                    </p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-quiet" id="privacyRevoke" hidden>Retirar mi aceptación</button>
+                        <button type="button" class="btn btn-quiet" data-bs-dismiss="modal" id="privacyCancel">Cancelar</button>
+                        <button type="button" class="btn btn-main" id="privacyContinue" disabled>Aceptar y continuar</button>
                     </div>
                 </div>
             </div>

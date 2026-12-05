@@ -2,7 +2,7 @@
 // Así ningún CDN ni Google Fonts recibe la IP de quien abre la página.
 // - Módulos ES que procesan los archivos: xlsx, pizzip y docxtemplater.
 // - Estilos, scripts y fuentes: Bootstrap, Bootstrap Icons, JSZip y docx-preview (vista previa)
-//   y las fuentes Bricolage Grotesque, Hanken Grotesk y Spline Sans Mono.
+//   y las fuentes Bricolage Grotesque, Hanken Grotesk, Spline Sans Mono y Google Sans.
 // Ejecutar con `pnpm run vendor` después de actualizar cualquiera de esos paquetes.
 import fs from 'fs';
 import path from 'path';
@@ -88,7 +88,9 @@ const FUENTES = [
   // Bricolage Grotesque variable, con eje de tamaño óptico (opsz) como la de Google Fonts
   { paquete: '@fontsource-variable/bricolage-grotesque', archivo: 'bricolage-grotesque-latin-opsz-normal.woff2', familia: 'Bricolage Grotesque', peso: '200 800', formato: 'woff2-variations' },
   ...[400, 500, 600, 700].map(peso => ({ paquete: '@fontsource/hanken-grotesk', archivo: `hanken-grotesk-latin-${peso}-normal.woff2`, familia: 'Hanken Grotesk', peso })),
-  { paquete: '@fontsource/spline-sans-mono', archivo: 'spline-sans-mono-latin-500-normal.woff2', familia: 'Spline Sans Mono', peso: 500 }
+  { paquete: '@fontsource/spline-sans-mono', archivo: 'spline-sans-mono-latin-500-normal.woff2', familia: 'Spline Sans Mono', peso: 500 },
+  // Google Sans variable, para el aviso de privacidad
+  { paquete: '@fontsource-variable/google-sans', archivo: 'google-sans-latin-wght-normal.woff2', familia: 'Google Sans', peso: '400 700', formato: 'woff2-variations' }
 ];
 const reglas = FUENTES.map(({ paquete, archivo, familia, peso, formato = 'woff2' }) => {
   copiar(paquete, `files/${archivo}`, `fonts/${archivo}`);
@@ -109,7 +111,8 @@ fs.writeFileSync(path.join(destino, 'fonts', 'fonts.css'),
 const LICENCIAS = {
   xlsx: 'LICENSE', pizzip: 'LICENSE.markdown', docxtemplater: 'LICENSE.md',
   bootstrap: 'LICENSE', 'bootstrap-icons': 'LICENSE', jszip: 'LICENSE.markdown', 'docx-preview': 'LICENSE',
-  '@fontsource-variable/bricolage-grotesque': 'LICENSE', '@fontsource/hanken-grotesk': 'LICENSE', '@fontsource/spline-sans-mono': 'LICENSE'
+  '@fontsource-variable/bricolage-grotesque': 'LICENSE', '@fontsource/hanken-grotesk': 'LICENSE', '@fontsource/spline-sans-mono': 'LICENSE',
+  '@fontsource-variable/google-sans': 'LICENSE'
 };
 for (const [paquete, archivo] of Object.entries(LICENCIAS)) {
   copiar(paquete, archivo, `licencias/${paquete.replace('/', '__')}.txt`);

@@ -2,6 +2,7 @@
 import { setProgress } from '../../core/tasks.js';
 import { plural } from '../../shared/utils.js';
 import { crearEntrada } from '../../shared/zip.js';
+import { consentHeaders } from '../../shared/consent.js';
 
 const API_BASE = '/api';
 const PDF_PARALLEL = 4;
@@ -12,7 +13,8 @@ async function convertToPdf(file) {
     body.append('documento', file.blob, 'documento.docx');
     let response;
     try {
-        response = await fetch(`${API_BASE}/pdf`, { method: 'POST', body });
+        // El servidor exige la versión aceptada del aviso de privacidad
+        response = await fetch(`${API_BASE}/pdf`, { method: 'POST', body, headers: consentHeaders() });
     } catch {
         throw new Error('No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.');
     }

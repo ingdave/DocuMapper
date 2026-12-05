@@ -15,7 +15,9 @@ import { initMapping } from './features/mapping/mapping.js';
 import { initNaming } from './features/naming/naming.js';
 import { initDownload } from './features/download/download.js';
 import { initHelp } from './features/help/help.js';
+import { initPrivacy } from './features/privacy/privacy.js';
 
+initPrivacy();
 initData();
 initTemplate();
 initFileDrop();
