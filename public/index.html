@@ -4,25 +4,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Generador automático de documentos Word desde datos de Excel. Mapea placeholders y genera documentos en lote. Descarga en ZIP (DOCX).">
-    <meta name="keywords" content="generador documentos, Excel a Word, automatización documentos, mapeo word excel, descarga ZIP documentos">
+    <!-- SEO: ver docs/seo.md. El dominio publicado es https://documapper.onrender.com/ -->
+    <title>DocuMapper: genera documentos Word y PDF desde Excel</title>
+    <meta name="description" content="Genera cientos de documentos Word o PDF desde tu Excel con una plantilla. Gratis, sin registro y tus archivos se procesan en tu navegador.">
+    <meta name="robots" content="index, follow">
     <meta name="author" content="DocuMapper">
     <meta name="theme-color" content="#e7eeeb">
+    <link rel="canonical" href="https://documapper.onrender.com/">
 
+    <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, Facebook, X) -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Mapeo de Datos Excel a Word automático">
-    <meta property="og:description" content="Mapea datos de Excel y genera documentos Word automáticamente. Descarga en ZIP.">
-    <meta property="og:url" content="https://doc-generator.onrender.com">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="DocuMapper">
+    <meta property="og:title" content="DocuMapper: genera documentos Word y PDF desde Excel">
+    <meta property="og:description" content="Une tu Excel con una plantilla de Word y descarga un documento por cada fila. Gratis y sin registro.">
+    <meta property="og:url" content="https://documapper.onrender.com/">
+    <meta property="og:image" content="https://documapper.onrender.com/assets/images/LOGO.png">
+    <meta property="og:image:width" content="1310">
+    <meta property="og:image:height" content="991">
+    <meta property="og:image:alt" content="Logo de DocuMapper">
+    <meta name="twitter:card" content="summary">
 
-    <!-- Structured Data-->
+    <!-- Datos estructurados para Google (schema.org). No se ejecutan: la CSP los permite por su hash -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Generador de Documentos",
-        "description": "Mapea datos de Excel y genera documentos Word automáticamente",
-        "url": "https://doc-generator.onrender.com",
+        "name": "DocuMapper",
+        "url": "https://documapper.onrender.com/",
+        "description": "Genera documentos Word o PDF en lote desde una hoja de cálculo y una plantilla de Word. Los archivos se procesan en el navegador.",
+        "image": "https://documapper.onrender.com/assets/images/LOGO.png",
+        "inLanguage": "es",
         "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cualquiera con un navegador web moderno",
+        "browserRequirements": "Requiere JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+            "Lee Excel, LibreOffice, Numbers, CSV y TSV",
+            "Reemplaza las etiquetas de una plantilla de Word con los datos de cada fila",
+            "Conserva los formatos de moneda, porcentaje y miles",
+            "Descarga los documentos en un ZIP, en Word o en PDF"
+        ],
         "offers": {
             "@type": "Offer",
             "price": "0",
@@ -30,9 +52,6 @@
         }
     }
     </script>
-
-    <title>DocuMapper App</title>
-    <link rel="canonical" href="https://documapper.onrender.com">
     <!-- Bootstrap, sus íconos y las fuentes se sirven desde este sitio (public/vendor, generado con pnpm run vendor),
          para que ningún CDN ni Google Fonts reciba la IP de quien abre la página -->
     <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">

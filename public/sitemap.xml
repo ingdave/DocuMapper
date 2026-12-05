@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Páginas públicas de DocuMapper. Ver docs/seo.md. Cambia lastmod cuando cambie el contenido de la página. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://documapper.onrender.com/</loc>
+        <lastmod>2026-12-05</lastmod>
+    </url>
+    <url>
+        <loc>https://documapper.onrender.com/privacidad.html</loc>
+        <lastmod>2026-12-05</lastmod>
+    </url>
+</urlset>
