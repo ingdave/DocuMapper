@@ -61,6 +61,13 @@ export function renderNames() {
     $('namePreview').replaceChildren(...items);
     $('nameCount').textContent = plural(rows.length, 'elemento', 'elementos');
 
+    // Alerta debajo del Explorador: cuántos documentos se perderían por los nombres repetidos.
+    // Sin columna elegida no hay nombres repetidos que avisar
+    const lost = chosenColumn() ? rows.length - countUniqueNames() : 0;
+    $('nameWarning').hidden = lost === 0;
+    $('nameWarning').textContent = lost
+        ? `Perderás ${lost} de tus ${rows.length} documentos, por favor elige otra columna.`
+        : '';
 }
 
 function onNameChange() {
@@ -91,28 +98,25 @@ function generateDocuments() {
 export function guideNames() {
     const total = state.excel.rows.length;
     const unique = countUniqueNames();
-    const guide = { action: 'Generar', button: 'generate', run: generateDocuments };
+    const guide = { action: 'Generar', run: generateDocuments };
     // La columna es obligatoria: sin ella, «Generar» se ve pero está apagado (sin run)
     if (!chosenColumn()) {
         return {
             // Mensaje corto en rojo; el dedo brinca señalando arriba, hacia los campos
-            ...guide, run: null, tone: 'required', icon: 'bi-hand-index', bounce: true,
+            ...guide, run: null, tone: 'required', icon: 'hand-required guide-icon-mask', bounce: true,
             title: 'Rellena los campos obligatorios'
         };
     }
     if (unique < total) {
-        // El aviso de nombres repetidos va solo aquí, en la barra de abajo: título grande en amarillo.
-        // El texto sigue al título con un conector, en singular o plural según cuántos se pierden
-        const lost = total - unique;
-        const one = lost === 1;
+        // Abajo solo el título, grande en amarillo; cuántos se pierden va en la alerta
+        // de debajo del Explorador (renderNames)
         return {
             ...guide, tone: 'repeated', icon: 'notice-warn guide-icon-mask',
-            title: one ? 'Hay un nombre de archivo repetido' : 'Hay nombres de archivo repetidos',
-            text: `Por eso se ${one ? 'perdería' : 'perderían'} ${lost} de tus ${total} documentos. Elige otra columna.`
+            title: total - unique === 1 ? 'Hay un nombre de archivo repetido' : 'Hay nombres de archivo repetidos'
         };
     }
     return {
-        ...guide, tone: 'success', icon: 'notice-success guide-icon-mask',
+        ...guide, tone: 'success', icon: 'notice-success guide-icon-mask', ready: true,
         title: state.outdated ? 'Hiciste cambios: genera los documentos otra vez' : 'Todo listo para generar',
         // Grande y en verde, como «Listos para descargar». El aviso de cambios es largo: va normal
         big: !state.outdated

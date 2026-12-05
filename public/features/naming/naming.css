@@ -20,6 +20,14 @@
     background: none;
 }
 
+/* Alerta de nombres repetidos, debajo del Explorador: solo el texto, en amarillo */
+.name-alert {
+    margin-top: .75rem;
+    color: var(--warn-text);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
 /* ===== Vista previa como ventana del Explorador de archivos ===== */
 .explorer {
     --explorer-chrome: var(--panel-soft);
