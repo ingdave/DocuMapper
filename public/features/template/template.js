@@ -36,6 +36,8 @@ export function uploadWord(file) {
 function renderWord() {
     $('wordName').textContent = state.word.name;
     $('wordMeta').textContent = plural(state.word.tags.length, 'etiqueta encontrada', 'etiquetas encontradas');
+    $('wordTagSample').textContent = `{${state.word.tags[0]}}`;
+    // Solo se muestra si la vista previa no se puede dibujar
     $('wordTags').replaceChildren(...state.word.tags.map(tag => el('li', 'tag', `{${tag}}`)));
 }
 
@@ -56,10 +58,8 @@ export function guideWord() {
             text: 'Corrige en Word las que están en amarillo y vuelve a cargar la plantilla.'
         };
     }
-    return {
-        ...guide, tone: 'success', icon: 'notice-success', title: 'Tu plantilla está lista',
-        text: 'Revisa que las etiquetas sean correctas. Si todo está bien, continúa.'
-    };
+    // Sin mensaje, como en el paso 1: la vista previa ya muestra las etiquetas
+    return { ...guide, tone: 'plain' };
 }
 
 export function initTemplate() {

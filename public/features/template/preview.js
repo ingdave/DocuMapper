@@ -2,6 +2,7 @@
 import { state } from '../../core/state.js';
 import { render } from '../../core/screen.js';
 import { $, el } from '../../shared/dom.js';
+import { fitPages } from '../../shared/pages.js';
 
 // Librerías que dibujan la plantilla en el navegador. Se descargan con la primera plantilla,
 // desde este mismo sitio (public/vendor/preview, generado con pnpm run vendor).
@@ -37,6 +38,7 @@ export function clearWordPreview() {
     $('wordPreview').hidden = true;
     $('wordWarning').hidden = true;
     $('legendInvalid').hidden = true;
+    $('wordTags').hidden = true;
     $('wordPreviewStatus').hidden = false;
     $('wordPreviewStatus').textContent = 'Preparando la vista previa…';
 }
@@ -66,7 +68,7 @@ export async function renderWordPreview() {
             .pages { all: initial; display: block; }
             section.docx { margin: 0 auto 16px; background: #fff; }
             section.docx:last-child { margin-bottom: 0; }
-            mark { background: var(--mark); box-shadow: inset 0 -2px var(--mark-line); color: inherit; }
+            mark { background: var(--mark); color: inherit; }
             mark.invalid { background: var(--mark-invalid); box-shadow: none; text-decoration: underline wavy var(--mark-invalid-line); }
         `);
         const root = $('wordPages').shadowRoot || $('wordPages').attachShadow({ mode: 'open' });
@@ -82,7 +84,9 @@ export async function renderWordPreview() {
     } catch (error) {
         if (state.word !== word) return;
         console.warn('Vista previa no disponible:', error);
-        $('wordPreviewStatus').textContent = 'No pudimos mostrar la vista previa. Revisa la lista de etiquetas: puedes continuar sin ella.';
+        // Sin vista previa, la lista es la única forma de revisar las etiquetas
+        $('wordPreviewStatus').textContent = 'No pudimos mostrar el documento, pero puedes continuar. Estas son sus etiquetas:';
+        $('wordTags').hidden = false;
     }
 }
 
@@ -108,11 +112,17 @@ function markTags(pages, tags) {
             if (!isValid) invalid.add(match[0]);
 
             const matchEnd = match.index + match[0].length;
-            parts.filter(part => part.start < matchEnd && part.end > match.index).forEach(({ node, start, end }) => {
+            parts.filter(part => part.start < matchEnd && part.end > match.index).forEach(({ node, start, end }, index) => {
                 const range = document.createRange();
                 range.setStart(node, Math.max(match.index, start) - start);
                 range.setEnd(node, Math.min(matchEnd, end) - start);
-                range.surroundContents(el('mark', isValid ? '' : 'invalid'));
+                const mark = el('mark', isValid ? '' : 'invalid');
+                // El paso 3 escribe el dato en la primera parte de la etiqueta y vacía las demás
+                if (isValid) {
+                    mark.dataset.tag = match[1];
+                    if (index > 0) mark.dataset.rest = '';
+                }
+                range.surroundContents(mark);
             });
         });
     });
@@ -120,13 +130,4 @@ function markTags(pages, tags) {
     return [...invalid];
 }
 
-// Reduce las hojas para que quepan en el ancho disponible
-export function fitWordPages() {
-    const available = $('wordPages').clientWidth;
-    const pages = $('wordPages').shadowRoot?.querySelector('.pages');
-    if (!available || !pages?.children.length) return;
-
-    pages.style.zoom = 1;
-    const widest = Math.max(...[...pages.children].map(page => page.offsetWidth));
-    pages.style.zoom = Math.min(1, available / widest);
-}
+export const fitWordPages = () => fitPages($('wordPages'));
