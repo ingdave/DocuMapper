@@ -73,7 +73,7 @@ export function initStageScrollbar() {
 }
 
 export function render() {
-    const { step, excel, word, busy, error } = state;
+    const { step, excel, word, busy } = state;
 
     const { title, lead, info, plainInfo, render: renderStep } = STEPS[step];
     $('stageTitle').textContent = title;
@@ -84,8 +84,6 @@ export function render() {
     $('stageInfo').classList.toggle('notice-plain', Boolean(plainInfo));
     for (let i = 1; i <= 5; i++) $(`step${i}`).hidden = i !== step;
 
-    $('stageError').hidden = !error;
-    $('stageError').textContent = error;
     $('excelEmpty').hidden = Boolean(excel);
     $('excelLoaded').hidden = !excel;
     // Con los datos cargados, la tabla del paso 1 ocupa todo el espacio libre
