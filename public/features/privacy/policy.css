@@ -5,7 +5,8 @@
     height: auto;
     min-height: 100%;
     overflow: auto;
-    background: var(--canvas);
+    /* Fondo blanco liso (el del panel; en modo oscuro, el panel oscuro), sin el gris de la app */
+    background: var(--panel);
     color: var(--ink);
     font-family: var(--privacy-font);
 }
@@ -27,12 +28,11 @@
     text-decoration: none;
 }
 
+/* Texto limpio, directo sobre el fondo y sin tarjeta: alineado con el logo de arriba */
 .policy {
     max-width: 52rem;
     margin: 1rem auto 3rem;
-    padding: 2.5rem 3rem;
-    border-radius: var(--radius);
-    background: var(--panel);
+    padding: 1.5rem 1.5rem 0;
     font-size: var(--text-base);
     line-height: 1.65;
 }
@@ -157,8 +157,7 @@
 
     .policy {
         margin: .75rem 0 0;
-        padding: 1.5rem 1.25rem 2rem;
-        border-radius: 0;
+        padding: 1rem 1rem 2rem;
     }
 
     .policy-toc ol {
