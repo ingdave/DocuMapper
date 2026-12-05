@@ -48,6 +48,14 @@ function renderNav() {
     });
 }
 
+// Ancho de la barra de desplazamiento del área de contenido (cambia con el zoom del navegador).
+// layout.css lo descuenta del margen derecho para alinear el contenido con los botones de abajo.
+export function initStageScrollbar() {
+    const stage = $('stage');
+    const measure = () => stage.style.setProperty('--scrollbar', `${stage.offsetWidth - stage.clientWidth}px`);
+    new ResizeObserver(measure).observe(stage);
+}
+
 export function render() {
     const { step, excel, word, busy, error } = state;
 
