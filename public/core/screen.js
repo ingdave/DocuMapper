@@ -99,7 +99,7 @@ export function render() {
     $('busyLine').hidden = !busy;
     $('backButton').hidden = step === 1;
     $('backButton').disabled = Boolean(busy);
-    // Botón flotante: aparece cuando hay algo cargado
+    // «Empezar de nuevo» (barra de abajo): aparece cuando hay algo cargado
     $('resetButton').hidden = !excel && !word;
     $('resetButton').disabled = Boolean(busy);
 

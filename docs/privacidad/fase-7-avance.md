@@ -69,7 +69,7 @@ Que recargar la página no obligue a cargar todo de nuevo, sin que los datos sal
 - **Las 8 horas cuentan desde el último cambio,** no desde el primero. Lo vencido se borra la próxima vez que se abre DocuMapper: el navegador no deja borrar nada con la página cerrada.
 - **Los documentos generados no se guardan:** pesan mucho (hasta 500 MB) y se vuelven a generar en segundos. Por eso, al recargar en el paso 5, se vuelve al paso 4.
 - **El paso recuperado** es el último al que se puede llegar con lo guardado. Por ejemplo, con un campo sin conectar se abre el paso 3.
-- **La política y el aviso describen el avance guardado** (secciones 5, 7 y 14 de la política, y la sección 6 del aviso). La versión sigue siendo `2026-12-05` porque el texto aún no se ha publicado. Si se publica antes de algún cambio, hay que subir la versión.
+- **La política y el aviso describen el avance guardado** (secciones 5, 7 y 14 de la política, y la casilla opcional del aviso con su explicación). La versión sigue siendo `2026-12-05` porque el texto aún no se ha publicado. Si se publica antes de algún cambio, hay que subir la versión.
 
 **Pruebas:**
 - [test/frontend/progress.test.js](../../test/frontend/progress.test.js): lo guardado y lo que no, el vencimiento a las 8 horas, que se pueda clonar para IndexedDB, versión y vencimiento, el paso al que se vuelve, `render()` como único punto de guardado y que «Empezar de nuevo» borre.

@@ -15,7 +15,7 @@
     color: var(--ink-soft);
 }
 
-/* Fondo gris de los paneles (#f5f8f7 en tema claro).
+/* Fondo gris de los paneles (--panel-soft).
    El documento se desplaza por dentro: el título y la explicación siguen a la vista */
 .word-canvas {
     max-height: max(18rem, 60dvh);

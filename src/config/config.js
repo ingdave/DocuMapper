@@ -1,5 +1,11 @@
 // Configuración del servidor. Es el único archivo que lee las variables de entorno.
-import 'dotenv/config';
+
+// Lee .env si existe. Las variables que ya trae el entorno (las de Render, por ejemplo) no se reemplazan
+try {
+  process.loadEnvFile();
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
 
 export const config = {
   port: process.env.PORT || 3000,

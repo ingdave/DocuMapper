@@ -16,7 +16,7 @@ function getGuide() {
 
     const guide = STEPS[state.step].guide();
     if (state.error) {
-        // El mensaje del error va aquí, debajo del título (ya no hay aviso arriba del paso)
+        // El mensaje del error va aquí, debajo del título
         return { ...guide, tone: 'error', icon: 'notice-error guide-icon-mask', title: 'Hay un problema por resolver', text: state.error };
     }
     return guide;
