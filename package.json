@@ -1,6 +1,6 @@
 {
   "name": "DocuMapper",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Mapea datos de Excel y genera documentos Word automáticamente",
   "type": "module",
   "scripts": {
