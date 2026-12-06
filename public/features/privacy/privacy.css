@@ -1,18 +1,19 @@
-/* ===== Aviso de privacidad: ventana del 90 % de la pantalla, en Google Sans ===== */
+/* ===== Aviso de privacidad: un resumen corto en Google Sans. La política completa está en privacidad.html =====
+   La ventana mide lo que su contenido, hasta el 90 % del alto: las casillas y «Aceptar» se ven sin desplazarse */
 
 .privacy-modal {
     --privacy-font: "Google Sans", var(--body);
 }
 
 .privacy-modal .modal-dialog {
-    width: 90vw;
-    max-width: 90vw;
-    height: 90vh;
+    width: min(92vw, 60rem);
+    max-width: none;
+    height: auto;
     margin: 5vh auto;
 }
 
 .privacy-modal .modal-content {
-    height: 100%;
+    max-height: 90vh;
     font-family: var(--privacy-font);
     background: var(--panel);
     color: var(--ink);
@@ -21,14 +22,14 @@
 .privacy-modal .modal-header {
     align-items: flex-start;
     gap: 1rem;
-    padding: 1.75rem 2rem 1rem;
+    padding: 1.25rem 1.5rem .875rem;
     border-bottom: 1px solid var(--line);
 }
 
 .privacy-modal h2 {
-    margin: 0 0 .375rem;
+    margin: 0 0 .25rem;
     font-family: var(--privacy-font);
-    font-size: clamp(1.375rem, 2.4vw, 2rem);
+    font-size: var(--text-3xl);
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: 0;
@@ -37,13 +38,13 @@
 .privacy-lead {
     margin: 0;
     color: var(--ink-soft);
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
 }
 
 .privacy-text {
-    padding: 1.5rem 2rem;
-    font-size: var(--text-md);
-    line-height: 1.6;
+    padding: 1rem 1.5rem;
+    font-size: var(--text-sm);
+    line-height: 1.5;
 }
 
 .privacy-text:focus-visible {
@@ -51,25 +52,52 @@
     outline-offset: -2px;
 }
 
-.privacy-text section + section {
-    margin-top: 1.5rem;
+.privacy-text a {
+    color: var(--word);
 }
 
-.privacy-text h3 {
-    margin: 0 0 .5rem;
+/* Cinco puntos con ícono, en dos columnas cuando hay ancho */
+.privacy-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: .875rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.privacy-points li {
+    display: flex;
+    gap: .75rem;
+}
+
+.privacy-points .bi {
+    flex: none;
+    color: var(--word);
+    font-size: 1.125rem;
+    line-height: 1.3;
+}
+
+.privacy-points h3 {
+    margin: 0 0 .125rem;
     font-family: var(--privacy-font);
-    font-size: var(--text-xl);
-    font-weight: 500;
+    font-size: var(--text-md);
+    font-weight: 600;
     letter-spacing: 0;
 }
 
-.privacy-text p {
-    margin: 0 0 .625rem;
-    max-width: 80ch;
+.privacy-points p {
+    margin: 0;
+    color: var(--ink-soft);
 }
 
-.privacy-text a {
-    color: var(--word);
+/* Responsable, marco legal, enlace a la política y versión, en una línea al final */
+.privacy-meta {
+    margin: 1rem 0 0;
+    padding-top: .75rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: var(--text-xs);
 }
 
 .privacy-owner {
@@ -96,28 +124,20 @@
     font-weight: 500;
 }
 
-.privacy-version {
-    color: var(--ink-soft);
-    font-size: var(--text-sm);
-}
-
 .privacy-footer {
     display: block;
-    padding: 1rem 2rem 1.25rem;
+    padding: .875rem 1.5rem 1rem;
     border-top: 1px solid var(--line);
+    font-size: var(--text-sm);
 }
 
 .aviso-autorizacion {
     display: grid;
-    gap: .625rem;
-}
-
-.aviso-autorizacion .form-check-label {
-    max-width: 90ch;
+    gap: .5rem;
 }
 
 .privacy-keep {
-    margin-top: .625rem;
+    margin-top: .5rem;
 }
 
 .privacy-keep-hint {
@@ -135,7 +155,7 @@
 }
 
 .privacy-footer .modal-actions {
-    margin-top: 1rem;
+    margin-top: .75rem;
 }
 
 /* Nota del paso 1 con el enlace al aviso */
@@ -172,6 +192,8 @@
     }
 
     .privacy-modal .modal-content {
+        height: 100%;
+        max-height: none;
         border-radius: 0;
     }
 
