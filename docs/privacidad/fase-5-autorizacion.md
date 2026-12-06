@@ -42,8 +42,9 @@ Antes de cargar cualquier archivo, el usuario recibe un aviso claro y da su auto
 ## Resultado
 
 **Cómo quedó:**
-- **El aviso es una ventana del 90 % de la pantalla**, a pedido del dueño, con títulos y texto en Google Sans. La fuente se sirve desde el propio dominio: paquete `@fontsource-variable/google-sans`, licencia OFL, copiada por `pnpm run vendor`. En celular ocupa toda la pantalla.
-  - Tiene nueve secciones: quién opera DocuMapper, qué pasa con los archivos, cuándo salen del equipo, quién responde por los datos, datos sensibles y de menores, datos técnicos, finalidad, derechos y marco legal.
+- **El aviso es un resumen corto** en Google Sans. La fuente se sirve desde el propio dominio: paquete `@fontsource-variable/google-sans`, licencia OFL, copiada por `pnpm run vendor`.
+  - El 5 dic. 2026 el dueño pidió reducirlo: el texto de nueve secciones obligaba a desplazarse para llegar a las casillas. Ahora mide lo que su contenido, hasta el 90 % del alto; en 1366 × 768 las casillas y «Aceptar» se ven sin desplazarse. En celular ocupa toda la pantalla y solo se desplaza el texto.
+  - Cinco puntos: los archivos no salen del equipo, salvo el PDF (ConvertAPI), la organización responde por los datos (con datos sensibles y de menores), la finalidad y los datos técnicos, y los derechos. Al final, una línea con el responsable, el marco legal, el enlace a la política y la versión. Cubre lo que pide el artículo 15 del Decreto 1377 de 2013; el detalle está en la [política](../../public/privacidad.html).
   - Los datos del responsable aparecen como «Dato pendiente», resaltados. No se inventaron.
   - Debajo, la casilla obligatoria 5.2 y el botón «Aceptar y continuar», desactivado hasta marcarla.
 - **Cuándo se abre:**
