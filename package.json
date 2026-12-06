@@ -3,7 +3,6 @@
   "version": "2.0.0",
   "description": "Mapea datos de Excel y genera documentos Word automáticamente",
   "type": "module",
-  "main": "index.js",
   "scripts": {
     "dev": "node src/server.js",
     "start": "node src/server.js",
