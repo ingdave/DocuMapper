@@ -5,3 +5,9 @@ uploads/
 downloads/
 dist/
 .env
+
+# Solo usamos pnpm: los lockfiles de otros gestores no entran al repo
+package-lock.json
+yarn.lock
+bun.lock
+bun.lockb
