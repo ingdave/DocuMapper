@@ -11,3 +11,7 @@ package-lock.json
 yarn.lock
 bun.lock
 bun.lockb
+
+# Skills de Claude instaladas en este equipo: no son parte del proyecto
+.claude/skills/
+skills-lock.json
