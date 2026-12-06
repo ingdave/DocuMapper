@@ -279,7 +279,6 @@
     font-size: var(--text-2xs);
 }
 
-/* Ventana angosta: el Explorador oculta la columna Tipo */
 /* Lista angosta: el Explorador oculta la columna Tipo */
 @container files (max-width: 20rem) {
     .explorer-head,
