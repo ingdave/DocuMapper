@@ -2,7 +2,7 @@
 // y desde el enlace del paso 1. Sin la casilla obligatoria, no se lee ningún archivo.
 import { $ } from '../../shared/dom.js';
 import { showToast } from '../../shared/toast.js';
-import { POLITICA_VERSION, aceptacion, aceptar, retirar, setConsentPrompt, setGuardarAvance } from '../../shared/consent.js';
+import { aceptacion, aceptar, retirar, setConsentPrompt, setGuardarAvance } from '../../shared/consent.js';
 import { scheduleSave, forgetProgress } from '../../core/progress.js';
 
 let pendingAction = null; // lo que el usuario intentaba hacer, por ejemplo abrir el selector de archivos
@@ -73,7 +73,6 @@ function revoke() {
 }
 
 export function initPrivacy() {
-    $('privacyVersion').textContent = POLITICA_VERSION;
     setConsentPrompt(openPrivacy);
     $('privacyOpen').addEventListener('click', () => openPrivacy());
     $('privacyAccept').addEventListener('change', updateButtons);

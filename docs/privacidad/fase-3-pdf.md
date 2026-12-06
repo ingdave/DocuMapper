@@ -54,7 +54,8 @@ Que pedir PDF sea el único caso en que los documentos salen del equipo, y que o
   - el archivo va en el campo `File` de la misma petición, siempre como `documento.docx`;
   - `StoreFile=false` y `Accept: application/octet-stream`: el PDF vuelve en la respuesta, sin almacenamiento de ConvertAPI;
   - la clave va en la cabecera `Authorization: Bearer`, no en la URL;
-  - si ConvertAPI responde un error, el registro guarda solo su código (por ejemplo `CONVERTAPI_5001`).
+  - si ConvertAPI responde un error, el registro guarda solo su código (por ejemplo `CONVERTAPI_5001`);
+  - si la clave no sirve (401) o la cuenta no tiene conversiones o está inactiva (402 o 403, por ejemplo `CONVERTAPI_4030`), `/api/pdf` responde 503 con «La conversión a PDF no está disponible en este momento», porque reintentar no lo arregla. Los demás errores responden 502 y piden reintentar.
 - Todo ocurre en memoria: el servidor ya no usa carpetas temporales (3.3).
 - Se quitó el SDK `convertapi` (3.5). La dirección se puede cambiar con `CONVERT_API_URL`, que usan las pruebas.
 - El diálogo `pdfModal` reemplaza al `confirm()` de la fase 2. Se abre en cada clic en «Todos en PDF» y enlaza la política de ConvertAPI.
@@ -62,7 +63,7 @@ Que pedir PDF sea el único caso en que los documentos salen del equipo, y que o
 **Cambios respecto al plan (3.1):** `/api/pdf` convierte un documento por petición y responde el PDF, no un ZIP. El navegador envía 4 a la vez, les vuelve a poner los nombres reales y arma el ZIP. Así ninguna petición lleva el lote completo.
 
 **Pruebas:**
-- [test/backend/pdf.test.js](../../test/backend/pdf.test.js), con un ConvertAPI falso local: método, ruta, `StoreFile=false`, `Accept`, la clave solo en `Authorization`, el nombre neutro aunque el navegador envíe el real, el error 502 en JSON si ConvertAPI falla, sin archivos temporales, la clave nunca en la página, en las respuestas ni en el código del navegador, y registros sin datos.
+- [test/backend/pdf.test.js](../../test/backend/pdf.test.js), con un ConvertAPI falso local: método, ruta, `StoreFile=false`, `Accept`, la clave solo en `Authorization`, el nombre neutro aunque el navegador envíe el real, el error 502 en JSON si ConvertAPI falla, el 503 si la cuenta no tiene conversiones o la clave no sirve, sin archivos temporales, la clave nunca en la página, en las respuestas ni en el código del navegador, y registros sin datos.
 - En Edge, con el ConvertAPI falso: con el diálogo abierto y después de «Cancelar» no sale ninguna petición; al confirmar salen las 8; los PDF del ZIP tienen los mismos nombres que los Word; el foco vuelve al botón al cancelar.
 
 **Pendiente con el abogado:** ConvertAPI dice en su página que con `StoreFile=false` la conversión ocurre en memoria y nada se escribe en disco, pero no lo publica como política formal ni dice cuánto conserva el archivo recibido. Queda anotado en los [pendientes legales](pendientes.md), punto 6.

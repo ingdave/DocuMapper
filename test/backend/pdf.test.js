@@ -21,16 +21,22 @@ let consola = '';
 const recibidas = []; // peticiones que llegaron al ConvertAPI falso
 
 before(async () => {
-  // Responde como ConvertAPI con Accept: application/octet-stream. Si el documento dice FALLAR, responde un error.
+  // Responde como ConvertAPI con Accept: application/octet-stream. Si el documento dice FALLAR, responde un error;
+  // si dice SIN_CONVERSIONES o CLAVE_MALA, responde como una cuenta agotada o una clave que no sirve.
   convertApiFalso = http.createServer((req, res) => {
     const partes = [];
     req.on('data', parte => partes.push(parte));
     req.on('end', () => {
       const cuerpo = Buffer.concat(partes);
       recibidas.push({ metodo: req.method, url: req.url, cabeceras: req.headers, cuerpo: cuerpo.toString('latin1') });
-      if (cuerpo.includes('FALLAR')) {
-        res.writeHead(500, { 'Content-Type': 'application/json' });
-        return res.end(JSON.stringify({ Code: 5001, Message: 'Conversion failed.' }));
+      const error = cuerpo.includes('FALLAR') ? [500, 5001, 'Conversion failed.']
+        : cuerpo.includes('SIN_CONVERSIONES') ? [403, 4030, 'No conversions remaining.']
+        : cuerpo.includes('CLAVE_MALA') ? [401, 4011, 'Invalid credentials.']
+        : null;
+      if (error) {
+        const [estado, Code, Message] = error;
+        res.writeHead(estado, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ Code, Message }));
       }
       res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Disposition': 'attachment; filename="documento.pdf"' });
       res.end(PDF_FALSO);
@@ -115,6 +121,17 @@ test('si ConvertAPI falla, responde un error claro en JSON y no deja rastros', a
   assert.deepEqual(temporales(), antes);
   await esperar(100);
   assert.match(consola, /"tipo":"CONVERTAPI_5001"/);
+});
+
+test('si la cuenta no tiene conversiones o la clave no sirve, responde 503 sin pedir que se reintente', async () => {
+  for (const [texto, codigo] of [['SIN_CONVERSIONES', 4030], ['CLAVE_MALA', 4011]]) {
+    const res = await pedirPdf(texto);
+    assert.equal(res.status, 503, texto);
+    const { error } = await res.json();
+    assert.equal(error, 'La conversión a PDF no está disponible en este momento.');
+    await esperar(100);
+    assert.match(consola, new RegExp(`"tipo":"CONVERTAPI_${codigo}"`));
+  }
 });
 
 test('la clave de ConvertAPI nunca llega al navegador', async () => {
