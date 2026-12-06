@@ -20,6 +20,7 @@ import { initNaming } from './features/naming/naming.js';
 import { initDownload } from './features/download/download.js';
 import { initHelp } from './features/help/help.js';
 import { initPrivacy } from './features/privacy/privacy.js';
+import { initPrivacyMotion } from './features/privacy/privacy-motion.js';
 import { initThemeMotion } from './features/theme/theme-motion.js';
 
 initStageScrollbar();
@@ -35,6 +36,7 @@ initHelp();
 initReset();
 initProgress();
 initThemeMotion();
+initPrivacyMotion();
 initSidebarMotion();
 initBrandMotion();
 startApp();
