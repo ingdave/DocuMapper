@@ -1,646 +1,251 @@
-#Manual de Usuario - docuMapper
+<p align="center">
+  <img src="public/assets/images/LOGO.png" alt="Logo de DocuMapper" width="160">
+</p>
 
-## Tabla de Contenidos
-1. [Introducción](#introducción)
-2. [Requisitos del Sistema](#requisitos-del-sistema)
-3. [Instalación y Configuración](#instalación-y-configuración)
-4. [Interfaz Principal](#interfaz-principal)
-5. [Paso 1: Cargar Excel](#paso-1-cargar-excel)
-6. [Paso 2: Cargar Plantilla Word](#paso-2-cargar-plantilla-word)
-7. [Paso 3: Mapear Campos](#paso-3-mapear-campos)
-8. [Paso 4: Configurar Generación](#paso-4-configurar-generación)
-9. [Paso 5: Descargar Documentos](#paso-5-descargar-documentos)
-10. [Preguntas Frecuentes](#preguntas-frecuentes)
-11. [Solución de Problemas](#solución-de-problemas)
-12. [Consejos y Mejores Prácticas](#consejos-y-mejores-prácticas)
+<h1 align="center">DocuMapper</h1>
 
----
+<p align="center">
+  Une tu Excel con una plantilla de Word y obtén un documento por cada fila.
+</p>
 
-## Introducción
-
-**docuMapper** es una herramienta que automatiza la generación masiva de documentos Word basada en datos de Excel. 
-
-### ¿Para qué sirve?
-
-- **Automatizar reportes**: Genera reportes individuales para cada fila de Excel
-- **Documentos personalizados**: Cada documento se llena con los datos correspondientes
-- **Ahorra tiempo**: En lugar de escribir 100 documentos uno por uno
-- **Conserva formato**: Los estilos y formato de la plantilla Word se mantienen
-- **Exporta múltiples formatos**: DOCX y PDF
-
-### Ejemplo práctico:
-
-Tienes un Excel con 50 vendedores y quieres generar 50 certificados de venta (uno por vendedor) usando una plantilla Word. En lugar de llenar cada uno manualmente, docuMapper:
-1. Lee los datos del Excel
-2. Lee la plantilla Word con espacios como `{nombre}`, `{monto}`, etc.
-3. Reemplaza automáticamente cada campo
-4. Genera 50 documentos en segundos
+<p align="center">
+  <a href="https://documapper.onrender.com/"><strong>Probar DocuMapper</strong></a>
+  ·
+  <a href="docs/manual-de-usuario.md">Manual de usuario</a>
+  ·
+  <a href="https://documapper.onrender.com/privacidad.html">Política de tratamiento de datos</a>
+</p>
 
 ---
 
-## Requisitos del Sistema
+## Contenido
 
-### Mínimos:
-- **Windows 7** o superior (o macOS/Linux con Node.js)
-- **2 GB RAM**
-- **500 MB espacio libre** en disco
-
-### Software requerido:
-- **Node.js 18.12+** ([Descargar](https://nodejs.org/))
-- **navegador web moderno** (Chrome, Firefox, Edge)
-
-### Archivos necesarios:
-- Hoja de cálculo: Excel (.xlsx, .xlsm, .xlsb, .xls), LibreOffice (.ods), Numbers (.numbers), CSV o TSV
-- Plantilla Word (.docx)
----
-
-## Instalación-y-configuración
-
-Ingresa a https://documapper.onrender.com/
-
-## Interfaz Principal
-
-- **Panel de pasos**: muestra los 5 pasos y el avance de cada uno. En celular aparece arriba. Puedes volver a un paso anterior sin perder tus datos. Si un paso está bloqueado, haz clic en él para saber qué falta.
-- **Barra inferior**: aparece al cargar el Excel y dice qué hacer ahora. Su botón azul ejecuta la siguiente acción.
-- **Guía de uso**: se abre en la explicación del paso actual e incluye archivos de ejemplo con datos ficticios.
-- **Empezar de nuevo**: pide confirmación antes de quitar los archivos y las conexiones de la app.
-
-La app solo cambia de paso cuando tú lo decides o cuando termina de generar los documentos.
+1. [¿Qué es DocuMapper?](#qué-es-documapper)
+2. [De dónde nace](#de-dónde-nace)
+3. [Qué resuelve](#qué-resuelve)
+4. [Cómo funciona](#cómo-funciona)
+5. [Documentos compatibles](#documentos-compatibles)
+6. [Arquitectura](#arquitectura)
+7. [Stack tecnológico](#stack-tecnológico)
+8. [Preguntas frecuentes](#preguntas-frecuentes)
 
 ---
 
-## Paso 1: Cargar Excel
+## ¿Qué es DocuMapper?
 
-### ¿Qué es este paso?
-Cargas el archivo Excel que contiene los datos que se van a usar en los documentos.
+DocuMapper es una aplicación web que genera documentos en lote. Recibe dos archivos: una hoja de cálculo con los datos y una plantilla de Word con espacios marcados entre llaves, como `{nombre}` o `{fecha}`. Con ellos crea un documento por cada fila del Excel: todos con el mismo formato y cada uno con sus propios datos.
 
-### Requisitos del Excel:
-**Formato**: .xlsx, .xlsm, .xlsb, .xls, .ods, .numbers, .csv o .tsv. Se lee la primera hoja.
-**Estructura**:
-- Primera fila = nombres de columnas, sin repetir
-- Filas siguientes = datos
-
-### Ejemplo de Excel correcto:
-
-| Nombre | Monto | Fecha | Porcentaje |
-|--------|-------|-------|-----------|
-| Juan Pérez | 50000 | 2026-03-27 | 0.15 |
-| María Gómez | 75000 | 2026-03-27 | 0.20 |
-| Carlos López | 100000 | 2026-03-27 | 0.25 |
-
-### Cómo subir el Excel:
-
-1. Haz clic en la zona de carga o arrastra el archivo a cualquier parte de la ventana
-2. Revisa las primeras filas en la tabla
-3. Haz clic en **Continuar a la plantilla**
-
-### ¿Qué detecta docuMapper?
-- Nombres de columnas
-- Número de filas
-- **Formatos de celdas** (Moneda, Porcentaje, Miles)
-- Tipos de datos
-
-### Ejemplo de detección de formatos:
-
-Si en tu Excel tienes:
-- Columna "Monto" con formato **Moneda ($)** → docuMapper lo detecta
-- Columna "Comisión" con formato **Porcentaje (%)** → docuMapper lo detecta
-- Columna "Cantidad" con formato **Miles con separador** → docuMapper lo detecta
-
-**Resultado después de cargar**: verás el nombre del archivo, la cantidad de filas y columnas, y una tabla con los primeros datos.
+Está pensada para quienes preparan informes, certificados o cartas que solo cambian en algunos datos. Funciona en el navegador, es gratis y no pide registro.
 
 ---
 
-## Paso 2: Cargar Plantilla Word
+## De dónde nace
 
-### ¿Qué es este paso?
-Cargas el archivo Word (.docx) que será la plantilla para generar todos los documentos.
+En el área administrativa de una organización hay documentos que se repiten cada mes: informes de supervisión, constancias, cartas y cuentas de cobro. El formato no cambia. Lo que cambia es el nombre de la persona, una fecha, un valor o un porcentaje.
 
-### Requisitos de la Plantilla:
-**Formato**: .docx (Word 2007+)
-**Placeholders**: Variables en formato `{nombre_variable}`
+Aun así, cada documento se hace a mano. Se abre la plantilla, se copian los datos desde Excel, se revisa que nada haya quedado mal, se guarda con el nombre correcto y se repite todo con el siguiente. Con diez documentos el trabajo es tedioso; con cien, puede ocupar una jornada entera.
 
-### Cómo crear placeholders en Word:
-
-1. Abre tu documento en Microsoft Word
-2. Escribe normalmente el contenido
-3. Donde quieras un valor dinámico, escribe entre llaves:
-   ```
-   Certifico que {nombre} ha completado el curso
-   y obtuvo una calificación de {calificacion}
-   ```
-
-4. Guarda como `.docx`
-
-### Ejemplo de plantilla:
-
-```
-=====================================
-CERTIFICADO DE VENTA
-=====================================
-
-Fecha: {fecha}
-
-Vendedor: {nombre}
-Empresa: {empresa}
-Región: {region}
-
-Monto Total: {monto}
-Comisión: {comision}
-
-Porcentaje de Venta: {porcentaje}
-
-Autorizado por: _________________
-```
-
-### Características de los placeholders:
-
-En la app, los placeholders se llaman **etiquetas**.
-
-- Deben estar en el cuerpo del documento, en texto o tablas. Si una etiqueta está solo en el encabezado o el pie de página, no se detecta y queda vacía
-- Puedes usar varias en el mismo párrafo: `{nombre} vendió {cantidad} unidades por {monto}`
-- Distinguen mayúsculas y minúsculas: `{Nombre}` y `{nombre}` son dos etiquetas distintas
-- Usan letras, números y guion bajo, sin espacios: `{nombre_completo}`. Si escribes `{ nombre }`, queda vacía
-- Admiten tildes y ñ
-
-### Cómo subir la Plantilla:
-
-1. Haz clic en **Elegir plantilla** o arrastra el archivo a cualquier parte de la ventana
-2. Revisa la lista de etiquetas y la vista previa, que muestra el formato de tu plantilla:
-   - **Azul**: la etiqueta se llenará con tus datos
-   - **Amarillo con subrayado ondulado**: la etiqueta no se llenará. Corrígela en Word y vuelve a cargar la plantilla
-3. Haz clic en **Continuar a la conexión**
-
-La vista previa es aproximada: algunos detalles pueden verse distintos en Word. Se crea en tu navegador. Si no se puede mostrar, puedes continuar sin ella.
-
-Si la plantilla no tiene etiquetas, la app te explicará cómo agregarlas.
+DocuMapper nace de una pregunta sencilla: si los datos ya están en una hoja de cálculo y el formato ya está en una plantilla, ¿por qué hacer el resto a mano? La idea es automatizar ese trabajo repetitivo para que el equipo administrativo dedique su tiempo a revisar y decidir, no a copiar y pegar.
 
 ---
 
-## Paso 3: Mapear Campos
+## Qué resuelve
 
-### ¿Qué es este paso?
-**Mapeo** = conectar cada placeholder de Word con su columna correspondiente en Excel.
+El verdadero costo no está en el documento, sino en la espera. Cuando cada informe se arma a punta de copiar y pegar, el tiempo crece al mismo ritmo que la lista: si uno toma 5 minutos, cien se comen más de 8 horas, es decir, la jornada completa de una persona. DocuMapper le da la vuelta a esa ecuación. El esfuerzo se invierte una sola vez, al preparar la plantilla y conectar las columnas; a partir de ahí, el lote completo sale en segundos. En otras palabras, el equipo deja de trabajar para los documentos y los documentos empiezan a trabajar para el equipo.
 
-### Cómo mapear:
+|  | Documento por documento | Con DocuMapper |
+|---|---|---|
+| **Datos** | Se copian y pegan en cada documento | Se leen directamente del Excel |
+| **Formato** | Se revisa en cada documento | Lo conserva la plantilla |
+| **Nombres de archivo** | Cada persona los escribe a su manera | Siguen una misma regla: prefijo, mes y una columna |
+| **Tiempo** | Crece con cada documento | Se prepara una vez y el lote sale en segundos |
 
-Cada etiqueta de Word aparece junto a una lista de columnas de Excel. Cuando las conectas, una línea las une.
-
-1. **Revisa las sugerencias**: si una etiqueta y una columna tienen el mismo nombre, la app las conecta. No importan las tildes, las mayúsculas, los espacios ni los guiones bajos.
-2. **Conecta las pendientes**: haz clic en **Ir al campo pendiente** y elige la columna correspondiente.
-3. **Elige el formato**: esta opción aparece en las columnas con números.
-
-### Opciones de Formato:
-
-| Formato | Ejemplo | Cuándo usar |
-|---------|---------|-----------|
-| **Sin formato** | `1500.5` | Números simples, IDs, códigos |
-| **Moneda ($)** | `$ 1.500,50` | Dinero, precios, montos |
-| **Con separador** | `1.500,50` | Cantidades grandes sin símbolo |
-| **Porcentaje (%)** | `25,00%` | Tasas, comisiones, descuentos |
-
-### Detección Automática:
-
-**docuMapper detecta automáticamente:**
-- Si una columna tiene formato de Moneda en Excel → sugiere "Moneda ($)"
-- Si tiene Porcentaje → sugiere "Porcentaje (%)"
-- Si tiene Miles → sugiere "Con separador"
-
-**Solo debes confirmar o cambiar si lo necesitas.**
-
-### Vista Previa:
-
-La vista previa siempre está visible y se actualiza con cada cambio. Muestra los datos que llevará cada documento, no su diseño.
-
-1. Usa las flechas para revisar varios documentos
-2. Busca **Quedará en blanco** para encontrar celdas vacías
-3. Si todo está bien, haz clic en **Continuar a los nombres**
-
-**Validación:** debes conectar todas las etiquetas para continuar. Las celdas vacías están permitidas.
+Además, reduce los errores de copia: ningún dato se pega a mano, así que ningún documento recibe por error el valor de otra fila.
 
 ---
 
-## Paso 4: Configurar Generación
+## Cómo funciona
 
-### ¿Qué es este paso?
-Configuras opciones finales antes de generar los documentos masivamente.
+La aplicación es un asistente de cinco pasos:
 
-### Opciones disponibles:
+1. **Carga tus datos.** Eliges la hoja de cálculo. Cada fila será un documento.
+2. **Carga tu plantilla.** Eliges el Word con las etiquetas entre llaves, como `{nombre}`.
+3. **Conecta los campos.** Indicas qué columna llena cada etiqueta. Si una etiqueta y una columna tienen el mismo nombre, la aplicación las conecta sola.
+4. **Nombra y genera.** Decides cómo se llamarán los archivos y generas los documentos.
+5. **Descarga tus documentos.** Los guardas en Word o en PDF, uno a uno o todos en un ZIP.
 
-#### 1. **Prefijo del nombre de archivo** (opcional)
-```
-Ejemplo: "Informe_supervision"
-Resultado: Informe_supervision_MAR_Juan_Pérez.docx
-```
-
-Usa esto para agrupar documentos por tipo (Reportes, Certificados, Facturas, etc.). Si lo dejas vacío, el nombre no lleva prefijo.
-
-#### 2. **Mes** (opcional)
-```
-Opciones: ENE, FEB, MAR, ABR, MAY, JUN, JUL, AGO, SEP, OCT, NOV, DIC
-```
-
-Se incluye en el nombre del archivo para identificar por período. Si no eliges mes, el nombre no lo lleva.
-
-#### 3. **Columna para nombre** (obligatoria)
-```
-Selecciona: ¿Cuál columna usa para el nombre individual?
-Ejemplo: Si seleccionas "Nombre" → Informe_supervision_MAR_Juan_Pérez.docx
-```
-
-Esto personaliza cada archivo con el nombre del registro (vendedor, cliente, etc.)
-
-### Patrón de nombres:
-
-```
-[Prefijo]_[Mes]_[Valor de Columna].docx
-
-Ejemplos:
-- Certificado_MAR_Juan_Pérez.docx
-- Reportes_MAR_María_López.docx
-- Facturas_ABR_Tech_Solutions.docx
-```
-
-### Antes de generar:
-
-- Revisa los ejemplos de nombres de archivo.
-- La app elige la primera columna sin datos vacíos ni nombres repetidos. Puedes cambiarla.
-- **Si aparece un aviso de nombres repetidos, elige otra columna.** Si dos documentos tienen el mismo nombre, solo se conserva el último.
-
-Cuando todo esté bien, haz clic en **Generar**. Si después cambias algo, tendrás que generar los documentos otra vez. No hace falta volver a cargar los archivos.
+El paso a paso detallado, con ejemplos y solución de problemas, está en el [manual de usuario](docs/manual-de-usuario.md).
 
 ---
 
-## Paso 5: Descargar Documentos
+## Documentos compatibles
 
-### ¿Qué sucede aquí?
-Se muestran los documentos generados y tienes opciones para descargarlos.
+### Archivos que recibe
 
-### Opciones de Descarga:
+| Archivo | Formatos aceptados |
+|---|---|
+| **Datos** | Excel (`.xlsx`, `.xlsm`, `.xlsb`, `.xls`), LibreOffice (`.ods`), Numbers (`.numbers`), `.csv` y `.tsv` |
+| **Plantilla** | Word (`.docx`) |
 
-- **ZIP en Word**: descarga un ZIP con los archivos .docx.
-- **ZIP en PDF**: convierte los documentos y descarga un ZIP. Para hacerlo, se envían a ConvertAPI, un servicio externo.
-- **Descargar**: descarga un solo documento de Word. Si hay 8 o más, puedes buscarlo por nombre.
+Se lee la primera hoja del libro. La primera fila lleva los nombres de las columnas y cada una de las siguientes produce un documento. Cada archivo puede pesar hasta 25 MB.
 
-### Tiempo de descarga:
+### Archivos que entrega
 
-- **DOCX individual**: < 5 segundos
-- **ZIP de 10 DOCX**: < 10 segundos
-- **Conversión a PDF**: 10-30 segundos por documento
+- **Word (`.docx`)**, con el diseño y los estilos de la plantilla.
+- **PDF**, convertido a partir del Word.
 
-### Ubicación de descargas:
+DocuMapper también reconoce los formatos numéricos del Excel, como moneda, porcentaje y separador de miles, y sugiere el mismo formato para el documento, de modo que los valores se vean como en la hoja.
 
-Los archivos se descargan a tu carpeta estándar de descargas:
-- Windows: `C:\Users\[TuUsuario]\Downloads\`
-- macOS: `/Users/[TuUsuario]/Downloads/`
-- Linux: `~/Downloads/`
+### Documentos que encajan bien
 
-### Tus archivos no salen de tu equipo:
+DocuMapper funciona mejor con documentos de estructura fija en los que solo cambian algunos datos:
 
-docuMapper lee tu hoja de cálculo y tu plantilla, genera los documentos y arma el ZIP **en tu navegador**. Para los documentos de Word no se envía ningún archivo al servidor, y nada queda guardado cuando cierras la página.
+- **Informes periódicos:** de supervisión, de seguimiento o de gestión.
+- **Certificados y constancias:** laborales, de asistencia o de capacitación.
+- **Cartas y comunicados** con los datos de cada destinatario.
+- **Cuentas de cobro y órdenes de compra.**
+- **Actas y formatos internos.**
+- **Contratos o anexos** con campos que cambian: nombre, identificación, valor o fechas.
 
-La única excepción es el PDF: para crearlo, cada documento se envía a ConvertAPI, un servicio externo fuera de Colombia, sin su nombre real. Antes de cada envío, la app te pide confirmación. ConvertAPI lo convierte sin guardarlo, según su documentación, y nuestro servidor no conserva copias.
+### Lo que todavía no hace
 
-Antes de cargar tu primer archivo, la app te muestra el **aviso de privacidad** y te pide aceptarlo con una casilla. Tu aceptación se guarda solo en tu navegador, y puedes leer el aviso o retirarla desde el enlace del paso 1.
-
-Si en el aviso marcas la casilla opcional **Guardar mi avance**, tu navegador recuerda la hoja de cálculo, la plantilla, las conexiones y los nombres hasta por 8 horas: si recargas o cierras la página, retomas donde ibas. Los documentos generados no se guardan; se vuelven a generar en segundos. El avance se borra con **Empezar de nuevo** o al desmarcar la casilla. La [política de tratamiento de datos](https://documapper.onrender.com/privacidad.html) completa está en la barra lateral, en los créditos (en celular) y en la guía de uso, y se abre en otra pestaña para no perder tu trabajo.
-
-La página tampoco descarga nada de otros sitios: estilos, íconos, fuentes y librerías se sirven desde DocuMapper, así que ningún proveedor externo recibe tu IP solo por abrirla.
-
-Cada archivo puede pesar hasta **25 MB**.
+- **Tablas de largo variable.** Cada fila del Excel produce un documento, así que no puede armar una tabla con un número distinto de filas en cada uno, como el detalle de compras de cada cliente.
+- **Imágenes por documento.** No inserta una foto o una firma distinta en cada documento.
+- **Etiquetas en el encabezado o el pie de página.** Solo se leen las que están en el cuerpo del documento.
 
 ---
 
-## Preguntas Frecuentes
+## Arquitectura
 
-### P: ¿Puedo generar PDF directamente?
-**R:** No, primero genera DOCX, luego puedes convertir a PDF en el Paso 5. Los DOCX se preservan para esta opción.
+### Visión general
 
-### P: ¿Cuántos documentos puedo generar?
-**R:** Teóricamente ilimitado, pero se recomienda:
-- Bueno: 10-100 documentos
-- Aceptable: 100-500 documentos
-- Considerar dividir: 500+ documentos
+DocuMapper sigue un modelo de **procesamiento en el cliente**: el trabajo pesado ocurre en el navegador del usuario y el servidor es deliberadamente liviano.
 
-### P: ¿Qué pasa si tengo un placeholder que no mapeo?
-**R:** El sistema no te deja avanzar. Debes mapear todos los placeholders de la plantilla Word.
+- **El navegador** lee la hoja de cálculo, lee la plantilla, llena un documento por cada fila y arma el ZIP. Los archivos no salen del equipo.
+- **El servidor** entrega la página y solo tiene otra tarea: convertir a PDF cuando el usuario lo pide y lo confirma. Para eso envía cada documento a ConvertAPI, un servicio externo, sin su nombre real y sin guardar copias.
 
-### P: ¿Puedo cambiar la plantilla Word a mitad del proceso?
-**R:** Sí, regresa al Paso 2 y haz clic en **Cambiar plantilla**. Se conservan las conexiones de las etiquetas que siguen existiendo.
+Esta decisión cumple dos objetivos. Primero, protege los datos personales que suelen llevar estos documentos. Segundo, mantiene bajo el costo del servidor, porque cada usuario procesa sus documentos con la capacidad de su propio equipo.
 
-### P: ¿Qué pasa si una celda Excel está vacía?
-**R:** El placeholder correspondiente quedará en blanco en el documento.
+<!-- Diagrama provisional: reemplazar por el dibujo de la arquitectura -->
 
-### P: ¿Soporta Excel con múltiples hojas?
-**R:** Solo usa la **primera hoja** del libro. Si tus datos están en otra hoja, copia a la primera antes de cargar.
+```mermaid
+flowchart LR
+    subgraph navegador["Equipo del usuario: navegador"]
+        A["Hoja de cálculo"] --> C["Lectura de datos"]
+        B["Plantilla Word"] --> D["Lectura de etiquetas"]
+        C --> E["Conexión de campos"]
+        D --> E
+        E --> F["Generación: un .docx por fila"]
+        F --> G["Descarga en Word o ZIP"]
+    end
+    subgraph servidor["Servidor: Node.js y Express"]
+        H["POST /api/pdf"]
+    end
+    F -- "Solo si pide PDF y lo confirma" --> H
+    H <--> I["ConvertAPI"]
+    H -- "PDF" --> J["Descarga en PDF"]
+```
 
-### P: ¿Puedo usar columnas con fórmulas?
-**R:** Sí, Excel calcula la fórmula y docuMapper usa el resultado. Se detectan correctamente los formatos.
+### Frontend: organizado por funcionalidades
 
-### P: ¿Qué formatos de Excel se detectan?
-**R:**
-- Moneda ($, €, £, ¥)
-- Porcentaje (%)
-- Miles (#,##0)
-- Fechas
-- Números normales
+El frontend no usa un framework de JavaScript ni paso de compilación. Son archivos HTML y CSS, y módulos de JavaScript que Express entrega tal cual. Cada paso del asistente vive en su propia carpeta, con su JavaScript y su CSS:
 
-### P: ¿Puedo usar caracteres especiales en placeholders?
-**R:** No, solo letras, números, guiones bajos y acentos: `{nombre_completo}`, `{monto_venta}`
+```text
+public/
+├── core/        El asistente: estado único, pasos, navegación, barra guía y avance guardado
+├── features/    Un módulo por paso o herramienta
+│   ├── data/        Paso 1: lectura de la hoja de cálculo
+│   ├── template/    Paso 2: lectura de etiquetas y vista previa de la plantilla
+│   ├── mapping/     Paso 3: conexión de etiquetas y columnas
+│   ├── naming/      Paso 4: nombres de archivo y generación
+│   ├── download/    Paso 5: descargas y conversión a PDF
+│   └── privacy/, help/, theme/   Aviso de privacidad, guía de uso y modo claro u oscuro
+├── shared/      Utilidades y estilos que usan dos o más módulos
+└── vendor/      Librerías y fuentes de terceros, servidas desde el propio dominio
+```
 
-### P: ¿Cuánto espacio ocupa cada documento?
-**R:** Depende de la plantilla, típicamente 50-200 KB por DOCX.
+Dos reglas mantienen el orden, y una prueba automática las verifica (`test/frontend/architecture.test.js`):
+
+- Una funcionalidad solo importa de `core/` y `shared/`, nunca de otra funcionalidad. Cuando un paso afecta a otro, el cambio pasa por `core/workflow.js`.
+- `shared/` no depende de `core/` ni de `features/`.
+
+### Backend: organizado por capas
+
+Cada petición recorre las capas en este orden:
+
+```text
+routes → middlewares → controllers → services → integrations
+```
+
+| Capa | Responsabilidad |
+|---|---|
+| `routes/` | Monta la API: `POST /api/pdf` y `GET /api/health` |
+| `middlewares/` | Cabeceras de seguridad, identificador de cada petición, verificación del aviso de privacidad aceptado, carga de archivos en memoria, archivos estáticos y manejo de errores |
+| `controllers/` | Solo HTTP: valida la petición y responde |
+| `services/` | Convierte un documento en memoria, sin escribir en disco |
+| `integrations/` | Único punto de contacto con ConvertAPI |
+
+`config/config.js` es el único archivo que lee las variables de entorno, y `lib/logger.js` registra la actividad sin datos personales.
 
 ---
 
-## Solución de Problemas
+## Stack tecnológico
 
-### Problema: "No se cargó ningún archivo"
+| Área | Tecnología | Para qué se usa |
+|---|---|---|
+| Lectura de hojas de cálculo | SheetJS (`xlsx`) | Lee Excel, LibreOffice, Numbers y CSV en el navegador |
+| Generación de documentos | docxtemplater y PizZip | Llenan la plantilla de Word con los datos de cada fila |
+| Vista previa | docx-preview | Muestra la plantilla en el navegador antes de generar |
+| Interfaz | HTML, CSS, JavaScript (módulos ES), Bootstrap 5 y Bootstrap Icons | Construyen el asistente, sin paso de compilación |
+| Animación | GSAP | Anima los íconos de la interfaz |
+| Tipografía | Fontsource | Sirve las fuentes desde el propio dominio, sin Google Fonts |
+| Servidor | Node.js, Express 4 y multer | Entrega la página y recibe el documento que se convierte a PDF |
+| Conversión a PDF | ConvertAPI | Convierte Word a PDF; se le pide no guardar el archivo |
+| Pruebas | `node --test` y ExcelJS | Prueban el backend y el frontend; ExcelJS crea libros de prueba |
+| Integración continua | GitHub Actions | Ejecuta las pruebas en cada push y pull request hacia `main` |
+| Gestor de paquetes | pnpm | Instala las versiones exactas que fija `pnpm-lock.yaml` |
+| Despliegue | Render | Publica la aplicación en [documapper.onrender.com](https://documapper.onrender.com/) |
 
-**Causas:**
-- El archivo no es Excel válido
-- Formato no soportado (por ejemplo, un PDF o una imagen)
-- El archivo está protegido con contraseña o dañado
-
-**Solución:**
-1. Abre el archivo en Excel o LibreOffice y quítale la contraseña si tiene
-2. Guárdalo como .xlsx, .ods o .csv
-3. Intenta cargar de nuevo
-
----
-
-### Problema: "El Excel no tiene encabezados"
-
-**Causas:**
-- La primera fila está vacía
-- Los datos comienzan en una fila diferente
-
-**Solución:**
-```
-Incorrecto:
-   [Fila 1: vacía]
-   [Fila 2: nombres]
-   [Fila 3: datos]
-
-Correcto:
-   [Fila 1: nombres]
-   [Fila 2: datos]
-   [Fila 3: datos]
-```
+Todas las librerías de la página se sirven desde el propio dominio de DocuMapper, sin CDN, así que abrir la aplicación no envía la IP del usuario a otros proveedores.
 
 ---
 
-### Problema: "No se encontraron placeholders en Word"
+## Preguntas frecuentes
 
-**Causas:**
-- El archivo no es Word válido (.docx)
-- Los placeholders tienen formato incorrecto
+### ¿Cuánto cuesta?
 
-**Solución:**
+Nada. DocuMapper es gratis y no pide registro.
 
-Verifica los placeholders en tu plantilla:
-```
- Incorrecto:
-   - $nombre$
-   - [nombre]
-   - <nombre>
-   - nombre
+### ¿Será gratis siempre?
 
-Correcto:
-   - {nombre}
-   - {nombre_completo}
-```
+Hoy todas sus funciones son gratuitas. En el futuro es probable que se ofrezca una suscripción para procesos más avanzados.
 
----
+### ¿Tengo que instalar algo?
 
-### Problema: "No se puede encontrar la columna en Excel"
+No. DocuMapper funciona en el navegador, en computador o en celular.
 
-**Causas:**
-- El nombre de la columna en Excel tiene espacios o caracteres diferentes
-- Mayúsculas/minúsculas diferentes
+### ¿Necesito saber programar?
 
-**Solución:**
+No. Basta con escribir la plantilla en Word y organizar los datos en Excel. Las etiquetas son palabras entre llaves, como `{nombre}`.
 
-Verifica que el nombre en Excel coincida exactamente (incluye espacios):
+### ¿Mis archivos se suben a un servidor?
 
-```
-Si tu columna se llama "Nombre Completo" en Excel,
-selecciona exactamente "Nombre Completo" en el mapeo
-(no "Nombre", ni "nombre_completo")
-```
+Para generar los documentos de Word, no: todo ocurre en tu navegador y ningún servidor guarda tus archivos. La única excepción es el PDF. Para crearlo, cada documento se envía a ConvertAPI sin su nombre real, y solo después de que lo confirmas. Los detalles están en la [política de tratamiento de datos](https://documapper.onrender.com/privacidad.html).
+
+### ¿Puedo retomar mi trabajo si cierro la página?
+
+Sí, si lo autorizas en el aviso de privacidad. En ese caso, tu navegador guarda el avance hasta por 8 horas. Los documentos generados no se guardan, pero se vuelven a generar en segundos.
+
+### ¿Cuántos documentos puedo generar?
+
+No hay un límite fijo: depende de la memoria de tu equipo. Para lotes de más de 500 documentos, conviene dividirlos en partes.
 
 ---
 
-### Problema: Los formatos de Excel no aparecen en Paso 3
-
-**Causas:**
-- La columna no tiene datos en las primeras 5 filas
-- El formato no fue guardado correctamente
-
-**Solución:**
-1. Asegúrate de que la columna tenga valores en al menos las primeras 5 filas
-2. Guarda el Excel y recarga
-
----
-
-### Problema: Los documentos generados están vacíos
-
-**Causas:**
-- Los placeholders en Word no coinciden exactamente
-- Formato incorrecto de placeholders
-
-**Solución:**
-1. Revisa los nombres en el mapeo (Paso 3)
-2. Verifica que en Word estén escritos exactamente igual
-3. Elimina espacios innecesarios
-
----
-
-### Problema: "Error al generar documentos"
-
-**Causas:**
-- Poca memoria disponible en el equipo o el celular
-- Archivo Word corrupto
-
-**Solución:**
-1. Cierra otras pestañas y vuelve a generar
-2. Intenta con números menores de documentos
-3. Verifica que la plantilla Word se abre correctamente
-
----
-
-### Problema: Los PDFs no se descargan
-
-**Causas:**
-- API de ConvertAPI no está configurada en el servidor (`CONVERT_API_SECRET`)
-- No hay conexión a internet
-
-**Solución:**
-1. Revisa tu conexión y vuelve a intentarlo
-2. Si sigue fallando, descarga los documentos en Word
-
----
-
-## Consejos y Mejores Prácticas
-
-### Preparación de Excel
-
-**1. Estructura clara:**
-```
- BUENO:
-   | Nombre | Monto | Fecha |
-   |--------|-------|-------|
-   | Juan   | 1000  | fecha |
-
- MALO:
-   | NOMBRE | monto | FECHA |
-   |--------|-------|-------|
-   |        | 1000  | fecha |  (Primera fila parcial)
-```
-
-**2. Formatos de datos:**
-- Moneda: Aplica formato `$` en Excel
-- Porcentaje: Aplica formato `%` en Excel
-- Fechas: Usa formato `DD/MM/YYYY`
-
-**3. Evita:**
-- Espacios en blanco al inicio/final de celdas
-- Saltos de línea dentro de celdas
--  Caracteres especiales (excepto acentos, ñ)
-
----
-
-###  Creación de Plantillas Word
-
-**1. Estructura clara:**
-```
- BUENO:
-   Certifico que {nombre} ha vendido {cantidad} unidades
-   por un monto de {monto}
-
- MALO:
-   cert... que {nombre}, quien vendio {cantidad} unidades
-   por monto de {monto}  (espacios/acentos inconsistentes)
-```
-
-**2. Nombres de placeholders:**
-- Usa nombres descriptivos: `{nombre_cliente}`, `{monto_total}`
-- Evita: `{x}`, `{dato1}`, `{var}`
-- Mantén consistencia: `{nombre}` no `{Nombre}`
-
-**3. Formato y estilos:**
-- Los estilos Word se conservan
-- Los placeholders heredan el formato del texto
-- Usa etiquetas de título, párrafo, tabla normalmente
-
-**4. Placeholders en tablas:**
-```
- Funciona:
-   | Concepto      | Valor      |
-   |-------|-----------|
-   | Total | {monto}   |
-
- Evita:
-   | Concepto      | Valor      |
-   |-------|-----------|
-   | Tot{al} | {mont}o   |  (fragmentado)
-```
-
----
-
-### Optimización
-
-**Para generar rápidamente:**
-1. Mantén Excel con datos limpios
-2. Cada archivo puede pesar hasta 25 MB
-3. Genera en lotes pequeños (50-100) si es posible
-4. Ten suficiente espacio en disco
-
-**Para mejor calidad:**
-1. Prueba primero con 1-2 documentos
-2. Revisa el formato en el PDF antes de mass-producir
-3. Mantén backups de tu plantilla
-
----
-
-### Flujo Recomendado
-
-```
-1. ✓ Prepara Excel (datos limpios)
-   ↓
-2. ✓ Crea plantilla Word (placeholders claros)
-   ↓
-3. ✓ Prueba con 1 fila (Paso 1-5)
-   ↓
-4. ✓ Verifica el documento generado
-   ↓
-5. ✓ Si todo OK, regresa a Paso 1 y carga completo
-   ↓
-6. ✓ Genera masivamente
-```
-
----
-
-### Límites Recomendados
-
-| Cantidad | Tiempo Estimado | Recomendación |
-|----------|-----------------|---------------|
-| 1-10 | < 1 min | Prueba |
-| 10-50 | 1-3 min | Pequeño lote |
-| 50-100 | 3-5 min | Lote normal |
-| 100-500 | 5-15 min | Lote grande |
-| 500+ | 15+ min | Considerar dividir |
-
----
-
-### Casos de Uso Comunes
-
-#### Certificados de Capacitación
-```
-Excel: | Nombres | Fecha | Curso | Calificación |
-Word:  Certifico que {nombre} completó {curso}
-       con calificación de {calificacion} el {fecha}
-```
-
-#### Facturas Masivas
-```
-Excel: | Cliente | Monto | IVA | Total |
-Word:  Factura a {cliente}
-       Subtotal: {monto}
-       IVA: {iva}
-       Total: {total}
-```
-
-#### Órdenes de Compra
-```
-Excel: | Proveedor | Cantidad | Producto | Precio |
-Word:  Orden de Compra
-       Proveedor: {proveedor}
-       Producto: {producto}
-       Cantidad: {cantidad}
-       Total: {precio}
-```
-
-#### Reportes de Ventas
-```
-Excel: | Vendedor | Mes | Ventas | Comisión | Meta |
-Word:  Reporte de {vendedor} - {mes}
-       Ventas: {ventas}
-       Comisión: {comision}
-       Meta alcanzada: {meta_pct}%
-```
-
----
-
-## Contacto y Soporte
-
-Si experimentas problemas no cubiertos en este manual:
-
-1. **Verifica la configuración** de archivos Excel/Word
-2. **Limpia navegador**: Ctrl+Shift+Delete (caché)
-
----
-
-**Versión**: 2.0  
-**Última actualización**: Noviembre 2026  
-**Licencia**: Uso interno
+<p align="center">
+  <a href="https://documapper.onrender.com/">Probar DocuMapper</a>
+  ·
+  <a href="docs/manual-de-usuario.md">Manual de usuario</a>
+  ·
+  <a href="https://documapper.onrender.com/privacidad.html">Política de tratamiento de datos</a>
+</p>
