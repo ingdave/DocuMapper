@@ -2,7 +2,7 @@
 // con la versión del aviso y la fecha. Si la versión cambia, se vuelve a pedir.
 
 // Debe coincidir con politicaVersion en src/config/config.js. Cámbiala cuando cambie el texto del aviso.
-export const POLITICA_VERSION = '2026-12-05';
+export const POLITICA_VERSION = '2026-12-08';
 
 const CLAVE = 'documapper-autorizacion';
 // Si el navegador no deja guardar (modo privado o datos bloqueados), la aceptación dura mientras la página siga abierta
