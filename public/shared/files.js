@@ -12,7 +12,7 @@ export async function readBytes(file) {
     try {
         return new Uint8Array(await file.arrayBuffer());
     } catch {
-        throw new Error(`No pudimos abrir «${file.name}». Si lo cambiaste o lo moviste después de elegirlo, vuelve a cargarlo.`);
+        throw new Error(`No pudimos abrir «${file.name}», y si lo cambiaste o lo moviste después de elegirlo, vuelve a cargarlo.`);
     }
 }
 
