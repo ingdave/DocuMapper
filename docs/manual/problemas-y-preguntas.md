@@ -24,7 +24,7 @@ Cuando algo sale mal, la barra guía de abajo muestra **Hay un problema por reso
 | La vista previa se ve un poco distinta a Word | La vista previa es aproximada | Abre un documento descargado en Word para comprobar el diseño final |
 | No se abre la ventana para elegir el archivo | Cerraste el aviso de privacidad sin aceptarlo | Vuelve a hacer clic en la zona de carga, marca la casilla de aceptación y haz clic en **Aceptar y continuar** |
 | No encuentro la descarga | El navegador la guardó en *Descargas* o pidió permiso | Revisa tu carpeta de *Descargas*. Si descargas varios documentos uno por uno, el navegador puede preguntar si permites descargar varios archivos: acepta. |
-| Cerré la página y perdí mi trabajo | No estaba activado **Guardar mi avance** | Actívalo en el aviso de privacidad (enlace **Leer el aviso de privacidad** del paso 1). Los documentos generados nunca se guardan: descárgalos antes de cerrar. |
+| Cerré la página y perdí mi trabajo | No estaba activado **Guardar mi avance** | [Borra los datos de este navegador](00-conoce-la-pantalla.md#si-ya-lo-aceptaste) y, al cargar de nuevo un archivo, marca esa casilla en el aviso. Los documentos generados nunca se guardan: descárgalos antes de cerrar. |
 | Un paso del panel no se abre | Está bloqueado hasta completar los anteriores | Haz clic en él: un aviso te dice qué falta |
 
 ---
@@ -35,13 +35,13 @@ Cuando algo sale mal, la barra guía de abajo muestra **Hay un problema por reso
 
 | Mensaje | Qué hacer |
 |---|---|
-| «archivo» no es una hoja de cálculo. Usa un archivo .xlsx, .xls, .ods o .csv. | Elige la hoja de cálculo, no otro tipo de archivo |
+| «archivo» no es una hoja de cálculo, usa un archivo .xlsx, .xls, .ods o .csv. | Elige la hoja de cálculo, no otro tipo de archivo |
 | «archivo» pesa más de 25 MB, el máximo permitido. | Quita hojas o columnas que no uses, o divide los datos |
-| No pudimos leer este archivo. Revisa que sea una hoja de cálculo válida y que no tenga contraseña. | Ábrelo en Excel, quítale la contraseña y guárdalo de nuevo |
-| No encontramos los nombres de las columnas. Escríbelos en la fila 1 de la primera hoja y vuelve a cargar el Excel. | Escribe los nombres en la fila 1 de la primera hoja |
-| Tu Excel tiene columnas, pero no datos. Agrega al menos una fila debajo de los nombres y vuelve a cargarlo. | Agrega filas con datos |
-| Hay columnas con el mismo nombre (…). Solo se usará la última de cada una. | Si necesitas todas, cámbiales el nombre y usa **Cambiar Excel** |
-| No pudimos abrir «archivo». Si lo cambiaste o lo moviste después de elegirlo, vuelve a cargarlo. | Vuelve a elegir el archivo |
+| No pudimos leer este archivo, revisa que sea una hoja de cálculo válida y que no tenga contraseña. | Ábrelo en Excel, quítale la contraseña y guárdalo de nuevo |
+| No encontramos los nombres de las columnas, escríbelos en la fila 1 de la primera hoja y vuelve a cargar el Excel. | Escribe los nombres en la fila 1 de la primera hoja |
+| Tu Excel tiene columnas pero no datos, agrega al menos una fila debajo de los nombres y vuelve a cargarlo. | Agrega filas con datos |
+| Hay columnas con el mismo nombre (…), así que solo se usará la última de cada una. | Si necesitas todas, cámbiales el nombre y usa **Cambiar Excel** |
+| No pudimos abrir «archivo», y si lo cambiaste o lo moviste después de elegirlo, vuelve a cargarlo. | Vuelve a elegir el archivo |
 
 Más detalles en el [paso 1](01-carga-tus-datos.md#mensajes-que-puedes-ver).
 
@@ -49,11 +49,11 @@ Más detalles en el [paso 1](01-carga-tus-datos.md#mensajes-que-puedes-ver).
 
 | Mensaje | Qué hacer |
 |---|---|
-| «archivo» no es un Word .docx. Si es .doc, ábrelo en Word y guárdalo como .docx. | En Word, **Archivo > Guardar como** y elige *Documento de Word (.docx)* |
+| «archivo» no es un Word .docx, y si es .doc, ábrelo en Word y guárdalo como .docx. | En Word, **Archivo > Guardar como** y elige *Documento de Word (.docx)* |
 | «archivo» pesa más de 25 MB, el máximo permitido. | Comprime las imágenes de la plantilla en Word |
-| No encontramos etiquetas en tu plantilla. Escríbelas entre llaves en el cuerpo del documento, por ejemplo {Nombre}, y vuelve a cargarla. | Escribe al menos una etiqueta válida en el cuerpo del documento |
-| **Hay etiquetas que no se llenarán.** No se llenará: `{…}`. | Corrige en Word las etiquetas amarillas y usa **Cambiar plantilla** |
-| No pudimos mostrar el documento, pero puedes continuar. Estas son sus etiquetas: | Revisa la lista de etiquetas y continúa |
+| No encontramos etiquetas en tu plantilla, escríbelas entre llaves en el cuerpo del documento, por ejemplo {Nombre}, y vuelve a cargarla. | Escribe al menos una etiqueta válida en el cuerpo del documento |
+| **No se llenará:** `{…}` | Corrige en Word las etiquetas amarillas y usa **Cambiar plantilla** |
+| No pudimos mostrar el documento, pero puedes continuar, estas son sus etiquetas: | Revisa la lista de etiquetas y continúa |
 
 Más detalles en el [paso 2](02-carga-tu-plantilla.md#mensajes-que-puedes-ver).
 
@@ -70,8 +70,8 @@ Más detalles en el [paso 2](02-carga-tu-plantilla.md#mensajes-que-puedes-ver).
 |---|---|
 | **Rellena los campos obligatorios** | Elige la columna en **¿Qué columna distingue cada archivo?** |
 | **Hay nombres de archivo repetidos.** Perderás N de tus M documentos, por favor elige otra columna. | Elige una columna sin datos repetidos |
-| Quitaremos los caracteres que no se pueden usar en el nombre. Revisa el resultado. | No es un error: revisa el nombre en el Explorador |
-| No se pudo generar ningún documento. Abre la plantilla en Word, revisa las etiquetas y vuelve a cargarla. | Abre la plantilla en Word, borra y vuelve a escribir las etiquetas, guárdala y usa **Cambiar plantilla** |
+| Quitaremos los caracteres que no se pueden usar en el nombre, así que revisa el resultado. | No es un error: revisa el nombre en el Explorador |
+| No se pudo generar ningún documento, así que abre la plantilla en Word, revisa las etiquetas y vuelve a cargarla. | Abre la plantilla en Word, borra y vuelve a escribir las etiquetas, guárdala y usa **Cambiar plantilla** |
 
 ### Paso 5. Descarga
 
@@ -79,21 +79,21 @@ Más detalles en el [paso 2](02-carga-tu-plantilla.md#mensajes-que-puedes-ver).
 |---|---|
 | No se pudieron generar los documentos de estos registros: … | Revisa esas filas en el Excel. El registro 1 es la primera fila con datos. |
 | N documentos se reemplazaron por tener el mismo nombre que otro. | En el paso 4, elige otra columna y genera otra vez |
-| No pudimos mostrar este documento. Descárgalo para abrirlo en Word. | Descárgalo: el documento está bien, solo falló la vista previa |
-| El ZIP sería demasiado grande. Genera los documentos en lotes más pequeños. | Divide el Excel en partes y genera cada una por separado |
-| No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo. | Revisa tu conexión a internet y vuelve a intentar el PDF |
+| No pudimos mostrar este documento, pero puedes descargarlo para abrirlo en Word. | Descárgalo: el documento está bien, solo falló la vista previa |
+| El ZIP sería demasiado grande, así que genera los documentos en lotes más pequeños. | Divide el Excel en partes y genera cada una por separado |
+| No pudimos conectar con el servidor, revisa tu conexión e inténtalo de nuevo. | Revisa tu conexión a internet y vuelve a intentar el PDF |
 | La conversión a PDF no está disponible en este momento. | Descarga en Word y vuelve a intentar el PDF más tarde |
-| No se pudo convertir a PDF. Espera un momento e inténtalo de nuevo. | Espera un momento y vuelve a intentarlo. Si sigue fallando, descarga en Word. |
-| Acepta el aviso de privacidad vigente antes de convertir a PDF. Recarga la página si lo acabas de aceptar. | Recarga la página. Si te pide el aviso, acéptalo. |
+| No se pudo convertir a PDF, espera un momento e inténtalo de nuevo. | Espera un momento y vuelve a intentarlo. Si sigue fallando, descarga en Word. |
+| Acepta el aviso de privacidad vigente antes de convertir a PDF, y si lo acabas de aceptar, recarga la página. | Recarga la página. Si te pide el aviso, acéptalo. |
 | El archivo supera el máximo de 25 MB. | Ese documento es muy pesado para convertirlo. Reduce las imágenes de la plantilla. |
-| Ocurrió un error inesperado. Inténtalo de nuevo. | Vuelve a intentar el PDF. Si se repite, recarga la página o descarga en Word. |
+| Ocurrió un error inesperado, inténtalo de nuevo. | Vuelve a intentar el PDF. Si se repite, recarga la página o descarga en Word. |
 
 ### En cualquier paso
 
 | Mensaje | Qué hacer |
 |---|---|
 | Espera a que termine la tarea actual. | La aplicación está leyendo, generando o convirtiendo. Espera a que termine. |
-| Está tardando un poco más, pero sigue en proceso. No cierres esta ventana. | No es un error: espera sin cerrar la página |
+| Está tardando un poco más, pero sigue en proceso, así que no cierres esta ventana. | No es un error: espera sin cerrar la página |
 
 ---
 

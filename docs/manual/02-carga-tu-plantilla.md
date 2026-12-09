@@ -47,11 +47,11 @@ La vista previa es aproximada: algunos detalles, como fuentes o márgenes, puede
 
 ## Si una etiqueta aparece en amarillo
 
-Una etiqueta amarilla está mal escrita: tiene un espacio, un guion u otro signo no permitido. Si continúas así, ese espacio quedará **vacío** en todos los documentos.
+Una etiqueta amarilla no se llenará: tiene un espacio, un guion u otro signo no permitido, o solo está en el encabezado o el pie de página. Si continúas así, ese espacio quedará **vacío** en todos los documentos.
 
-![Animación: la etiqueta {Valor Total} aparece en amarillo; con Cambiar plantilla se carga la plantilla corregida y todas las etiquetas quedan en azul](../../public/assets/guia/paso-2-etiqueta-amarilla.gif)
+![Animación: la barra guía avisa que {Valor Total} no se llenará y la vista previa la muestra en amarillo; con Cambiar plantilla se carga la plantilla corregida y todas las etiquetas quedan en azul](../../public/assets/guia/paso-2-etiqueta-amarilla.gif)
 
-1. Lee el aviso amarillo de arriba: dice cuáles etiquetas no se llenarán, por ejemplo `{Valor Total}`.
+1. Lee la barra guía, abajo, junto al escudo amarillo: dice cuáles etiquetas no se llenarán, por ejemplo `{Valor Total}`. Si son más de tres, nombra tres y cuenta las demás.
 2. Abre la plantilla en Word, corrige la etiqueta (por ejemplo, `{Valor_Total}`) y guarda el archivo.
 3. En DocuMapper, haz clic en **Cambiar plantilla** y elige el archivo corregido.
 4. Comprueba que todas las etiquetas estén en azul.
@@ -72,11 +72,11 @@ Una etiqueta amarilla está mal escrita: tiene un espacio, un guion u otro signo
 
 | Mensaje | Qué significa | Qué hacer |
 |---|---|---|
-| «archivo» no es un Word .docx. Si es .doc, ábrelo en Word y guárdalo como .docx. | Elegiste otro tipo de archivo, o un Word antiguo `.doc` | En Word, usa **Archivo > Guardar como** y elige *Documento de Word (.docx)* |
+| «archivo» no es un Word .docx, y si es .doc, ábrelo en Word y guárdalo como .docx. | Elegiste otro tipo de archivo, o un Word antiguo `.doc` | En Word, usa **Archivo > Guardar como** y elige *Documento de Word (.docx)* |
 | «archivo» pesa más de 25 MB, el máximo permitido. | La plantilla es demasiado grande, casi siempre por las imágenes | Comprime las imágenes en Word y guárdala de nuevo |
 | No encontramos etiquetas en tu plantilla. | La plantilla no tiene ninguna palabra entre llaves con un formato válido | Escribe las etiquetas en el cuerpo del documento, por ejemplo `{Nombre}`, y vuelve a cargarla |
-| No se llenará: `{…}`. Usa solo letras, números y guion bajo… | Hay etiquetas mal escritas; en la barra guía dice **Hay etiquetas que no se llenarán** | Corrígelas en Word y usa **Cambiar plantilla** |
-| No pudimos mostrar el documento, pero puedes continuar. Estas son sus etiquetas: | La vista previa falló, pero las etiquetas se leyeron | Revisa la lista y continúa |
+| No se llenará: `{…}` (en la barra guía) | Hay etiquetas mal escritas o que no están en el cuerpo del documento | Corrígelas en Word y usa **Cambiar plantilla** |
+| No pudimos mostrar el documento, pero puedes continuar, estas son sus etiquetas: | La vista previa falló, pero las etiquetas se leyeron | Revisa la lista y continúa |
 
 ## Consejos
 
