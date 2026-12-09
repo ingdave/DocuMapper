@@ -12,7 +12,6 @@
     const DRAG_THRESHOLD = 6;
 
     const root = document.documentElement;
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // localStorage puede fallar (modo privado o datos bloqueados): la app sigue funcionando sin recordar
@@ -59,11 +58,8 @@
         applyTheme(next);
     }
 
-    // Si la persona nunca eligió un tema, se usa el del sistema y se sigue sus cambios
-    applyTheme(savedTheme() || (systemDark.matches ? 'dark' : 'light'));
-    systemDark.addEventListener('change', event => {
-        if (!savedTheme()) applyTheme(event.matches ? 'dark' : 'light');
-    });
+    // Fondo claro de forma predeterminada, aunque el sistema esté en oscuro. El oscuro solo si la persona lo eligió
+    applyTheme(savedTheme() || 'light');
 
     const savedCorner = read(CORNER_KEY);
     root.dataset.toggleCorner = CORNERS.includes(savedCorner) ? savedCorner : DEFAULT_CORNER;

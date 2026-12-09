@@ -96,7 +96,7 @@ export function initThemeMotion() {
     }
     globalThis.gsap?.delayedCall(TEASE_FIRST, tease);
 
-    // theme.js cambia data-theme al hacer clic o cuando cambia el tema del sistema
+    // theme.js cambia data-theme al hacer clic en el botón
     new MutationObserver(() => {
         const next = root.dataset.theme;
         if (next === theme) return;
