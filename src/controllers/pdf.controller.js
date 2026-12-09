@@ -29,7 +29,7 @@ export const pdfController = {
       registrarError(req, 'pdf_error', error);
       if (res.headersSent) return next(error);
       if (error.sinServicio) return res.status(503).json({ error: NO_DISPONIBLE });
-      res.status(502).json({ error: 'No se pudo convertir a PDF. Espera un momento e inténtalo de nuevo.' });
+      res.status(502).json({ error: 'No se pudo convertir a PDF, espera un momento e inténtalo de nuevo.' });
     }
   }
 };
