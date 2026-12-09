@@ -6,7 +6,7 @@ Es una aplicación web: no se instala ni pide una cuenta. Para usarla, entra a *
 
 Este manual también está dentro de la aplicación: haz clic en **Guía de uso**, en la columna de la izquierda, y se abre en la sección del paso en que estás.
 
-![Recorrido por la pantalla de DocuMapper: el panel de pasos, la Guía de uso y el modo oscuro](../public/assets/guia/interfaz-general.gif)
+![Recorrido por la pantalla de DocuMapper: el panel de pasos, la Guía de uso, el modo oscuro y la política de privacidad](../public/assets/guia/interfaz-general.gif)
 
 ---
 

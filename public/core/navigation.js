@@ -12,7 +12,7 @@ export function lockReason(step) {
     if (step >= 4 && !isMapped()) return `Primero conecta ${plural(pendingTags().length, 'campo pendiente', 'campos pendientes')}.`;
     if (step >= 5 && !state.result) {
         return state.outdated
-            ? 'Hiciste cambios. Vuelve a generar los documentos.'
+            ? 'Hiciste cambios, así que vuelve a generar los documentos.'
             : 'Primero genera los documentos.';
     }
     return '';

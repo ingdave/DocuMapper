@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO: ver docs/seo.md. El dominio publicado es https://documapper.onrender.com/ -->
     <title>DocuMapper: genera documentos Word y PDF desde Excel</title>
-    <meta name="description" content="Genera cientos de documentos Word o PDF desde tu Excel con una plantilla. Gratis, sin registro y tus archivos se procesan en tu navegador.">
+    <meta name="description" content="Genera cientos de documentos Word o PDF desde tu Excel con una plantilla, gratis, sin registro y con tus archivos procesados en tu navegador.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="DocuMapper">
     <meta name="theme-color" content="#e7eeeb">
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="es_CO">
     <meta property="og:site_name" content="DocuMapper">
     <meta property="og:title" content="DocuMapper: genera documentos Word y PDF desde Excel">
-    <meta property="og:description" content="Une tu Excel con una plantilla de Word y descarga un documento por cada fila. Gratis y sin registro.">
+    <meta property="og:description" content="Une tu Excel con una plantilla de Word y descarga un documento por cada fila, gratis y sin registro.">
     <meta property="og:url" content="https://documapper.onrender.com/">
     <meta property="og:image" content="https://documapper.onrender.com/assets/images/LOGO.png">
     <meta property="og:image:width" content="1310">
@@ -35,7 +35,7 @@
         "@type": "WebApplication",
         "name": "DocuMapper",
         "url": "https://documapper.onrender.com/",
-        "description": "Genera documentos Word o PDF en lote desde una hoja de cálculo y una plantilla de Word. Los archivos se procesan en el navegador.",
+        "description": "Genera documentos Word o PDF en lote desde una hoja de cálculo y una plantilla de Word, con los archivos procesados en el navegador.",
         "image": "https://documapper.onrender.com/assets/images/LOGO.png",
         "inLanguage": "es",
         "applicationCategory": "BusinessApplication",
@@ -80,6 +80,7 @@
     <link rel="stylesheet" href="features/help/help.css">
     <link rel="stylesheet" href="features/theme/theme.css">
     <link rel="stylesheet" href="features/privacy/privacy.css">
+    <link rel="stylesheet" href="features/privacy/policy.css">
     <!-- Aplica el tema claro u oscuro antes de pintar la página -->
     <script src="features/theme/theme.js"></script>
     <link rel="icon" type="image/png" href="assets/images/LOGO.png" />
@@ -199,8 +200,8 @@
                 <button type="button" class="side-action" id="helpButton" aria-label="Guía de uso">
                     <svg class="side-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2 2.16267C21.6299 1.68703 20.9611 1.34431 20.242 1.15941C19.523 0.9745 18.7718 0.952043 18.043 1.09367L16.279 1.52567C15.3584 1.69436 14.5262 2.1805 13.9271 2.89949C13.3279 3.61847 12.9999 4.52478 13 5.46067V20.9277C12.3369 21.0247 11.6631 21.0247 11 20.9277V5.46067C11.0033 4.53341 10.6828 3.63408 10.0939 2.91787C9.50493 2.20167 8.68444 1.71352 7.774 1.53767L5.9 1.08167C5.17916 0.949761 4.43813 0.977917 3.72938 1.16414C3.02062 1.35037 2.36147 1.69011 1.79857 2.15932C1.23567 2.62853 0.782786 3.21574 0.471982 3.87937C0.161178 4.54301 4.88125e-05 5.26686 0 5.99967L0 16.7927C5.74559e-05 17.9635 0.410977 19.0971 1.16113 19.996C1.91129 20.8949 2.95311 21.5021 4.105 21.7117L10.391 22.8547C11.455 23.048 12.545 23.048 13.609 22.8547L19.9 21.7117C21.051 21.5011 22.0916 20.8934 22.8408 19.9946C23.5899 19.0958 24.0002 17.9628 24 16.7927V5.99967C24.0005 5.26711 23.8394 4.54347 23.5283 3.88026C23.2171 3.21705 22.7636 2.6306 22.2 2.16267Z"/></svg><span>Guía de uso</span>
                 </button>
-                <!-- Se abre en otra pestaña para no perder el trabajo cargado -->
-                <a class="side-action" href="privacidad.html" target="_blank" rel="noopener" aria-label="Política de privacidad (se abre en otra pestaña)">
+                <!-- Se abre en una ventana dentro de la app (features/privacy/policy-viewer.js) -->
+                <a class="side-action" href="privacidad.html" aria-label="Política de privacidad" aria-haspopup="dialog">
                     <svg class="side-icon" viewBox="0 0 24 29" fill="currentColor" aria-hidden="true"><path d="M22.8675 4.78472C22.1325 3.75377 21.0964 2.98359 19.8976 2.58334L12.3795 0.066606C12.1325 -0.0182957 11.8675 -0.0182957 11.6205 0.066606L4.10241 2.5894C2.90964 2.98965 1.86747 3.75983 1.13253 4.79078C0.39759 5.81567 0 7.0528 0 8.32027V14.4999C0 23.639 11.0422 28.6845 11.512 28.8968C11.6687 28.9635 11.8313 28.9999 12 28.9999C12.1687 28.9999 12.3373 28.9635 12.488 28.8968C12.9578 28.6845 24 23.639 24 14.4999V8.32027C24 7.0528 23.6084 5.81567 22.8675 4.79078V4.78472ZM15.5723 13.7297C15.3012 14.2088 14.9157 14.6212 14.4458 14.9305C14.4458 14.9305 14.4398 14.9365 14.4337 14.9365C14.4217 14.9365 14.4157 14.9547 14.4036 14.9608C14.253 15.0578 13.759 15.4278 13.759 15.9129C13.759 16.204 13.9337 16.5436 14.4759 16.8893C14.7952 17.1015 14.988 17.3623 14.988 17.6473C14.988 18.0051 14.6747 18.3326 14.1807 18.5631L12.4699 19.4666L10.8976 18.6601C10.2711 18.4296 9.86145 18.0597 9.86145 17.6473C9.86145 17.3502 10.0723 17.0712 10.4217 16.859C10.4217 16.859 11.9277 15.925 10.3554 14.9123C9.43374 14.2876 8.83133 13.2688 8.83133 12.1105C8.83133 11.0735 9.30723 10.1517 10.0602 9.52102H10.0663C10.3614 9.27238 10.6988 9.07225 11.0663 8.93277L12.4639 8.11408L13.8434 8.96309C15.1084 9.4907 16 10.6975 16 12.1105C16 12.6988 15.8434 13.2446 15.5723 13.7297Z"/></svg><span>Política de privacidad</span>
                 </a>
                 <!-- Créditos: quién la hizo, su LinkedIn y, al final, los derechos con la app y su versión.
@@ -231,7 +232,7 @@
                         <button type="button" class="dropzone dropzone-excel" id="excelDropArea">
                             <img src="assets/images/excellogo.png" alt="" width="56">
                             <span class="dropzone-title"><span class="for-mouse">Arrastra aquí tu Excel</span><span class="for-touch">Toca para elegir tu Excel</span></span>
-                            <span class="dropzone-hint"><span class="for-mouse">o haz clic para buscarlo.</span> Puede ser .xlsx, .xls, .ods o .csv</span>
+                            <span class="dropzone-hint"><span class="for-mouse">o haz clic para buscarlo, puede ser</span><span class="for-touch">Puede ser</span> .xlsx, .xls, .ods o .csv</span>
                         </button>
                         <div class="example">
                             <h2>Así debe verse tu Excel</h2>
@@ -275,11 +276,6 @@
                                 <a class="sample-link" href="assets/ejemplos/ejemplo-datos.xlsx" download><i class="bi bi-download" aria-hidden="true"></i> Descargar Excel de ejemplo</a>
                             </div>
                         </div>
-                        <p class="privacy-note">
-                            <i class="bi bi-shield-lock" aria-hidden="true"></i>
-                            <span>Tus archivos se procesan en tu equipo y no se envían a ningún servidor. Antes de cargar el primero, te pediremos aceptar el aviso de privacidad.
-                                <button type="button" class="link-button" id="privacyOpen">Leer el aviso de privacidad</button></span>
-                        </p>
                     </div>
                     <div id="excelLoaded" hidden>
                         <div class="file-bar file-excel">
@@ -306,7 +302,7 @@
                         <button type="button" class="dropzone dropzone-word" id="wordDropArea">
                             <img src="assets/images/wordlogo.png" alt="" width="56">
                             <span class="dropzone-title"><span class="for-mouse">Arrastra aquí tu plantilla Word</span><span class="for-touch">Toca para elegir tu plantilla Word</span></span>
-                            <span class="dropzone-hint"><span class="for-mouse">o haz clic para buscarla.</span> Debe ser .docx</span>
+                            <span class="dropzone-hint"><span class="for-mouse">o haz clic para buscarla, debe ser</span><span class="for-touch">Debe ser</span> .docx</span>
                         </button>
                         <div class="example">
                             <h2>Así debe verse tu plantilla</h2>
@@ -357,16 +353,15 @@
                             </div>
                             <button type="button" class="btn btn-quiet" id="wordChange">Cambiar plantilla</button>
                         </div>
-                        <div class="notice notice-warn" id="wordWarning" role="status" hidden></div>
                         <div class="word-review">
-                            <h2 class="block-title" id="wordPreviewTitle">Etiquetas encontradas</h2>
-                            <p class="word-intro">Estas son las etiquetas que encontramos. En el documento las verás resaltadas en color, así: <span class="legend-mark" id="wordTagSample"></span>. </p>
+                            <div class="word-review-head">
+                                <h2 class="block-title" id="wordPreviewTitle">Etiquetas encontradas</h2>
+                                <p class="notice notice-info preview-note">La vista previa es aproximada: algunos detalles pueden verse distintos en Word.</p>
+                            </div>
                             <p class="hint" id="wordPreviewStatus" role="status"></p>
                             <ul class="tag-list" id="wordTags" hidden></ul>
                             <div id="wordPreview" role="region" aria-labelledby="wordPreviewTitle" hidden>
-                                <p class="preview-legend" id="legendInvalid" hidden><span class="legend-mark invalid" aria-hidden="true">{ }</span> No se llenará</p>
                                 <div class="word-canvas" tabindex="0" aria-label="Documento de la plantilla"><div id="wordPages"></div></div>
-                                <p class="notice notice-info preview-note">La vista previa es aproximada: algunos detalles pueden verse distintos en Word.</p>
                             </div>
                         </div>
                     </div>
@@ -412,7 +407,7 @@
                             <div>
                                 <label class="form-label" for="initialNameInput">¿Con qué texto empieza el nombre?</label>
                                 <input type="text" id="initialNameInput" class="form-control" maxlength="80" placeholder="Ej.: Informe_supervision" aria-describedby="prefixHint" autocomplete="off">
-                                <p class="hint" id="prefixHint" hidden>Quitaremos los caracteres que no se pueden usar en el nombre. Revisa el resultado.</p>
+                                <p class="hint" id="prefixHint" hidden>Quitaremos los caracteres que no se pueden usar en el nombre, así que revisa el resultado.</p>
                             </div>
                             <div>
                                 <label class="form-label" for="monthSelect">¿De qué mes son?</label>
@@ -504,7 +499,7 @@
                 <!-- En celular, los créditos van al final del contenido -->
                 <div class="credit credit-stage">
                     <p class="credit-author">Desarrollado por <a href="https://ingdave.github.io/Portafolio/" target="_blank" rel="noopener noreferrer">Ing David Tejada</a></p>
-                    <p class="credit-legal"><a href="privacidad.html" target="_blank" rel="noopener">Política de tratamiento de datos</a></p>
+                    <p class="credit-legal"><a href="privacidad.html">Política de tratamiento de datos</a></p>
                     <div class="sharebuttons">
                         <a href="https://www.linkedin.com/in/datejad/" class="btn-linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
                     </div>
@@ -603,15 +598,15 @@
                     <section class="guide-step" id="guia-inicio">
                         <h3 class="guide-step-title">Antes de empezar</h3>
                         <div class="guide-body">
-                            <p>DocuMapper une una hoja de cálculo con una plantilla de Word y crea un documento por cada fila. Sirve para cartas, certificados, informes, cuentas de cobro o contratos que solo cambian en algunos datos.</p>
-                            <p>Cada paso trae una animación, cómo hacerlo, para qué sirve cada botón y qué significan sus mensajes. Si no conoces una palabra, búscala en el <a href="#guia-glosario">glosario</a>.</p>
+                            <p>DocuMapper une una hoja de cálculo con una plantilla de Word y crea un documento por cada fila, y sirve para cartas, certificados, informes, cuentas de cobro o contratos que solo cambian en algunos datos.</p>
+                            <p>Cada paso trae una animación, cómo hacerlo, para qué sirve cada botón y qué significan sus mensajes, y si no conoces una palabra, búscala en el <a href="#guia-glosario">glosario</a>.</p>
 
                             <h4>Cómo funciona</h4>
                             <div class="guide-table">
                                 <table>
                                     <thead><tr><th>Paso</th><th>En el panel</th><th>Qué haces</th></tr></thead>
                                     <tbody>
-                                        <tr><td>1</td><td><strong>Datos</strong></td><td>Cargas la hoja de cálculo. Cada fila será un documento.</td></tr>
+                                        <tr><td>1</td><td><strong>Datos</strong></td><td>Cargas la hoja de cálculo, y cada fila será un documento.</td></tr>
                                         <tr><td>2</td><td><strong>Plantilla</strong></td><td>Cargas el Word con las etiquetas entre llaves, como <code>{Nombre}</code>.</td></tr>
                                         <tr><td>3</td><td><strong>Conexión</strong></td><td>Indicas qué columna del Excel llena cada etiqueta.</td></tr>
                                         <tr><td>4</td><td><strong>Nombres</strong></td><td>Decides cómo se llamarán los archivos y los generas.</td></tr>
@@ -623,23 +618,23 @@
 
                             <h4>Qué necesitas</h4>
                             <ul>
-                                <li><strong>Un navegador actualizado:</strong> Chrome, Edge, Firefox o Safari, en su versión más reciente. Funciona en computador y en celular.</li>
-                                <li><strong>Conexión a internet</strong> para abrir la página y para convertir a PDF. Los documentos de Word se generan en tu propio navegador.</li>
+                                <li><strong>Un navegador actualizado:</strong> Chrome, Edge, Firefox o Safari, en su versión más reciente, tanto en computador como en celular.</li>
+                                <li><strong>Conexión a internet</strong> para abrir la página y para convertir a PDF, mientras que los documentos de Word se generan en tu propio navegador.</li>
                                 <li><strong>Una hoja de cálculo</strong> con los datos: Excel (.xlsx, .xlsm, .xlsb, .xls), LibreOffice (.ods), Numbers (.numbers), .csv o .tsv.</li>
                                 <li><strong>Una plantilla de Word</strong> (.docx) con las etiquetas entre llaves.</li>
                             </ul>
-                            <p>Cada archivo puede pesar hasta <strong>25 MB</strong>. No hay requisitos mínimos de equipo, pero los lotes grandes usan más memoria: si la generación falla o se pone lenta, cierra otras pestañas o divide el Excel en partes.</p>
-                            <p class="guide-tip">¿Es tu primera vez? Practica con los <a href="#guia-ejemplos">archivos de ejemplo</a>: tienen datos ficticios y son los mismos con los que se grabaron las animaciones de esta guía.</p>
+                            <p>Cada archivo puede pesar hasta <strong>25 MB</strong>, y no hay requisitos mínimos de equipo, pero los lotes grandes usan más memoria: si la generación falla o se pone lenta, cierra otras pestañas o divide el Excel en partes.</p>
+                            <p class="guide-tip">Si es tu primera vez, practica con los <a href="#guia-ejemplos">archivos de ejemplo</a>: tienen datos ficticios y son los mismos con los que se grabaron las animaciones de esta guía.</p>
 
                             <h4>Tus archivos y tu privacidad</h4>
-                            <p>Tus archivos se procesan en tu equipo. Solo salen si pides PDF y lo confirmas. Si lo autorizas en el aviso de privacidad, tu avance se guarda en este navegador hasta por 8 horas. Lee la <a href="privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos</a>.</p>
+                            <p>Tus archivos se procesan en tu equipo y solo salen si pides PDF y lo confirmas, y si lo autorizas en el aviso de privacidad, tu avance se guarda en este navegador hasta por 8 horas, como explica la <a href="privacidad.html">política de tratamiento de datos</a>.</p>
                         </div>
                     </section>
 
                     <section class="guide-step" id="guia-pantalla" hidden>
                         <h3 class="guide-step-title">Conoce la pantalla</h3>
                         <div class="guide-body">
-                            <p>La pantalla tiene cuatro zonas. Algunas se ven en todos los pasos.</p>
+                            <p>La pantalla tiene cuatro zonas, y algunas se ven en todos los pasos.</p>
                             <figure class="guide-media" data-image="assets/guia/pantalla-zonas.png">
                                 <div class="guide-media-frame"><img alt="" width="1200" height="720"></div>
                                 <figcaption>Las cuatro zonas de la pantalla, numeradas.</figcaption>
@@ -648,7 +643,7 @@
                                 <dt>1. Panel de pasos <span>La columna de la izquierda</span></dt>
                                 <dd>Los cinco pasos y en qué vas en cada uno.</dd>
                                 <dt>2. Área de trabajo <span>El centro de la pantalla</span></dt>
-                                <dd>El título del paso, una indicación corta y lo que debes hacer en ese paso. En los pasos 1 y 2 puedes soltar el archivo en cualquier parte de la ventana, no solo en la zona de carga.</dd>
+                                <dd>El título del paso, una indicación corta y lo que debes hacer en ese paso, y en los pasos 1 y 2 puedes soltar el archivo en cualquier parte de la ventana, no solo en la zona de carga.</dd>
                                 <dt>3. Barra guía <span>La franja de abajo</span></dt>
                                 <dd>Lo que falta hacer, el botón que lo hace, <strong>Atrás</strong> y <strong>Empezar de nuevo</strong>.</dd>
                                 <dt>4. Herramientas <span>Abajo, en la columna de la izquierda</span></dt>
@@ -656,11 +651,11 @@
                             </dl>
                             <figure class="guide-media" data-gif="assets/guia/interfaz-general.gif">
                                 <div class="guide-media-frame"><img alt="" width="1200" height="720"></div>
-                                <figcaption>El cursor recorre el panel de pasos, abre la Guía de uso, va al glosario con su índice y cambia al modo oscuro y de vuelta.</figcaption>
+                                <figcaption>El cursor recorre el panel de pasos, abre la Guía de uso, va al glosario con su índice, cambia al modo oscuro y de vuelta, y abre la política de privacidad dentro de la aplicación.</figcaption>
                             </figure>
 
                             <h4 id="guia-panel-de-pasos">El panel de pasos</h4>
-                            <p>Muestra los cinco pasos en orden. Debajo del nombre de cada paso hay un resumen corto de tu avance:</p>
+                            <p>Muestra los cinco pasos en orden, y debajo del nombre de cada paso hay un resumen corto de tu avance:</p>
                             <div class="guide-table">
                                 <table>
                                     <thead><tr><th>Paso</th><th>Antes de completarlo</th><th>Después</th></tr></thead>
@@ -682,9 +677,9 @@
                                 <dt>Verde, con un visto (✓)</dt>
                                 <dd>El paso está completo.</dd>
                                 <dt>Con borde continuo</dt>
-                                <dd>Puedes abrir ese paso: haz clic y te lleva a él. Puedes ir y volver sin perder lo que hiciste.</dd>
+                                <dd>Puedes abrir ese paso: haz clic y te lleva a él, y puedes ir y volver sin perder lo que hiciste.</dd>
                                 <dt>Con borde punteado</dt>
-                                <dd>El paso está bloqueado porque falta algo en un paso anterior. Si haces clic, un aviso arriba a la derecha te dice qué falta.</dd>
+                                <dd>El paso está bloqueado porque falta algo en un paso anterior, y si haces clic, un aviso arriba a la derecha te dice qué falta.</dd>
                             </dl>
 
                             <h5>Avisos de un paso bloqueado</h5>
@@ -697,30 +692,30 @@
                                 <dd>Conecta las etiquetas que faltan en el paso 3.</dd>
                                 <dt>Primero genera los documentos.</dt>
                                 <dd>Haz clic en <strong>Generar</strong> en el paso 4.</dd>
-                                <dt>Hiciste cambios. Vuelve a generar los documentos.</dt>
+                                <dt>Hiciste cambios, así que vuelve a generar los documentos.</dt>
                                 <dd>Cambiaste algo: vuelve a generar en el paso 4.</dd>
                                 <dt>Espera a que termine la tarea actual.</dt>
-                                <dd>La aplicación está leyendo, generando o convirtiendo. Espera a que termine.</dd>
+                                <dd>La aplicación está leyendo, generando o convirtiendo, así que espera a que termine.</dd>
                             </dl>
 
                             <h4 id="guia-barra-guia">La barra guía</h4>
-                            <p>Aparece al cargar el Excel. A la izquierda dice qué hacer ahora; a la derecha están los botones.</p>
+                            <p>Aparece al cargar el Excel, y a la izquierda dice qué hacer ahora; a la derecha están los botones.</p>
                             <h5>El botón principal</h5>
-                            <p>Siempre está a la derecha y siempre hace la siguiente acción. Su texto cambia según el paso: <strong>Siguiente</strong>, <strong>Ir al campo pendiente</strong>, <strong>Generar</strong>, <strong>ZIP en Word</strong> o <strong>ZIP en PDF</strong>. Su color indica si puedes seguir:</p>
+                            <p>Siempre está a la derecha y siempre hace la siguiente acción, y su texto cambia según el paso: <strong>Siguiente</strong>, <strong>Ir al campo pendiente</strong>, <strong>Generar</strong>, <strong>ZIP en Word</strong> o <strong>ZIP en PDF</strong>, mientras que su color indica si puedes seguir:</p>
                             <ul>
                                 <li><strong>Verde:</strong> todo está bien para seguir.</li>
                                 <li><strong>Azul:</strong> hay una acción por hacer, por ejemplo conectar un campo pendiente.</li>
-                                <li><strong>Gris:</strong> está apagado. Primero completa lo que pide el mensaje.</li>
+                                <li><strong>Gris:</strong> está apagado hasta que completes lo que pide el mensaje.</li>
                             </ul>
                             <h5>Los mensajes</h5>
                             <dl class="guide-defs">
                                 <dt>Un reloj que gira y una barra que se llena</dt>
-                                <dd>La aplicación está leyendo un archivo, generando o convirtiendo. Dice <em>No cierres esta ventana</em>. Si tarda más de 8 segundos, avisa que sigue en proceso.</dd>
+                                <dd>La aplicación está leyendo un archivo, generando o convirtiendo, y dice <em>No cierres esta ventana</em>, y si tarda más de 8 segundos, avisa que sigue en proceso.</dd>
                                 <dt>Hay un problema por resolver</dt>
-                                <dd>Algo salió mal. Debajo explica qué pasó y qué hacer. Mira <a href="#guia-problemas">Problemas y preguntas frecuentes</a>.</dd>
+                                <dd>Algo salió mal, y debajo explica qué pasó y qué hacer, con más ayuda en <a href="#guia-problemas">Problemas y preguntas frecuentes</a>.</dd>
                                 <dt>Mensajes en verde, como «Todo listo para generar»</dt>
                                 <dd>Puedes seguir.</dd>
-                                <dt>Mensajes en amarillo, como «Hay nombres de archivo repetidos»</dt>
+                                <dt>Mensajes en amarillo, como «Hay nombres de archivo repetidos» o «No se llenará: {…}»</dt>
                                 <dd>Puedes seguir, pero conviene revisar algo.</dd>
                                 <dt>Mensajes en rojo, como «Rellena los campos obligatorios»</dt>
                                 <dd>Falta un dato obligatorio.</dd>
@@ -728,7 +723,7 @@
                             <h5>Botones de la barra guía</h5>
                             <dl class="guide-defs">
                                 <dt>Empezar de nuevo <span>Cuando ya cargaste algún archivo</span></dt>
-                                <dd>Borra lo que hiciste y vuelve al paso 1. Antes te pide confirmación.</dd>
+                                <dd>Borra lo que hiciste y vuelve al paso 1, pero antes te pide confirmación.</dd>
                                 <dt>Atrás <span>Desde el paso 2</span></dt>
                                 <dd>Vuelve al paso anterior sin perder lo que hiciste.</dd>
                                 <dt>Botón principal <span>En todos los pasos con algo cargado</span></dt>
@@ -741,7 +736,7 @@
                             </figure>
 
                             <h5 id="guia-empezar-de-nuevo">La ventana «¿Empezar de nuevo?»</h5>
-                            <p>Se abre al hacer clic en <strong>Empezar de nuevo</strong>. Avisa que se borrarán el Excel y la plantilla que cargaste, las conexiones y los documentos generados. Tus archivos guardados en el equipo no se tocan.</p>
+                            <p>Se abre al hacer clic en <strong>Empezar de nuevo</strong> y avisa que se borrarán el Excel y la plantilla que cargaste, las conexiones y los documentos generados, pero tus archivos guardados en el equipo no se tocan.</p>
                             <dl class="guide-defs">
                                 <dt>Seguir aquí</dt>
                                 <dd>Cierra la ventana sin borrar nada.</dd>
@@ -752,47 +747,45 @@
                             <h4 id="guia-herramientas">Las herramientas</h4>
                             <dl class="guide-defs">
                                 <dt>Modo oscuro y Modo claro</dt>
-                                <dd>Cambian los colores de la aplicación. El navegador recuerda tu elección para la próxima vez.</dd>
+                                <dd>Cambian los colores de la aplicación, y el navegador recuerda tu elección para la próxima vez.</dd>
                                 <dt>Guía de uso</dt>
-                                <dd>Abre esta guía en una ventana grande, en la sección del paso en que estás. Con el índice vas a cualquier otra sección, y con <strong>Anterior</strong> y <strong>Siguiente</strong>, al final de cada una, la recorres en orden. Se cierra con la <strong>X</strong> o con la tecla <strong>Esc</strong>.</dd>
+                                <dd>Abre esta guía en una ventana grande, en la sección del paso en que estás, desde ahí con el índice vas a cualquier otra sección, y con <strong>Anterior</strong> y <strong>Siguiente</strong>, al final de cada una, la recorres en orden, y la cierras con la <strong>X</strong> o con la tecla <strong>Esc</strong>.</dd>
                                 <dt>Política de privacidad</dt>
-                                <dd>Abre la política de tratamiento de datos en otra pestaña, para que no pierdas tu trabajo.</dd>
+                                <dd>Abre la política de tratamiento de datos en una ventana dentro de la aplicación, sin que pierdas tu trabajo, y la cierras con la <strong>X</strong> o con la tecla <strong>Esc</strong>.</dd>
                                 <dt>LinkedIn</dt>
                                 <dd>Lleva al perfil del desarrollador de DocuMapper, en otra pestaña.</dd>
                             </dl>
 
                             <h4 id="guia-aviso">El aviso de privacidad</h4>
-                            <p>La primera vez que intentas cargar un archivo, DocuMapper abre el <strong>aviso de privacidad</strong>. Explica qué pasa con tus archivos y te pide aceptarlo. Sin aceptarlo, la aplicación no lee ningún archivo.</p>
-                            <p>Tu aceptación se guarda solo en tu navegador. Si el aviso cambia, la aplicación te lo vuelve a mostrar. La animación del <a href="#guia-paso-1">paso 1</a> muestra el aviso completo.</p>
+                            <p>La primera vez que intentas cargar un archivo, DocuMapper abre el <strong>aviso de privacidad</strong>, que explica qué pasa con tus archivos y te pide aceptarlo, porque sin eso la aplicación no lee ningún archivo.</p>
+                            <p>Tu aceptación se guarda solo en tu navegador, y si el aviso cambia, la aplicación te lo vuelve a mostrar (la animación del <a href="#guia-paso-1">paso 1</a> muestra el aviso completo).</p>
                             <h5>Botones y casillas del aviso</h5>
                             <dl class="guide-defs">
                                 <dt>Acepto la política de tratamiento de datos… <span>Casilla obligatoria</span></dt>
                                 <dd>Al marcarla, declaras que aceptas la política y que tu organización tiene autorización de las personas cuyos datos están en tus archivos.</dd>
                                 <dt>Guardar mi avance en este navegador, hasta por 8 horas <span>Casilla opcional</span></dt>
-                                <dd>Guarda tu trabajo en este navegador. Mira <a href="#guia-avance">Tu avance guardado</a>.</dd>
+                                <dd>Guarda tu trabajo en este navegador, como explica <a href="#guia-avance">Tu avance guardado</a>.</dd>
                                 <dt>Aceptar y continuar</dt>
-                                <dd>Se activa al marcar la casilla obligatoria. Guarda tu aceptación y sigue con lo que ibas a hacer, por ejemplo elegir el archivo.</dd>
+                                <dd>Se activa al marcar la casilla obligatoria, guarda tu aceptación y sigue con lo que ibas a hacer, por ejemplo elegir el archivo.</dd>
                                 <dt>Cancelar o X</dt>
-                                <dd>Cierra el aviso sin aceptarlo. No se carga ningún archivo.</dd>
+                                <dd>Cierra el aviso sin aceptarlo, así que no se carga ningún archivo.</dd>
                                 <dt>Enlace «política de tratamiento de datos»</dt>
-                                <dd>Abre la política completa en otra pestaña.</dd>
+                                <dd>Abre la política completa en una ventana dentro de la aplicación.</dd>
                             </dl>
-                            <h5>Si ya lo aceptaste</h5>
-                            <p>Puedes volver a leer el aviso con el enlace <strong>Leer el aviso de privacidad</strong> del paso 1. En ese caso, el aviso muestra la fecha en que lo aceptaste y cambia sus botones:</p>
-                            <dl class="guide-defs">
-                                <dt>Guardar mi avance… <span>Casilla</span></dt>
-                                <dd>Se aplica al instante: si la marcas, empieza a guardar tu avance; si la desmarcas, borra el avance guardado.</dd>
-                                <dt>Retirar mi aceptación</dt>
-                                <dd>Borra tu aceptación y tu avance guardado. Te pediremos aceptar de nuevo antes de cargar otro archivo.</dd>
-                                <dt>Cerrar</dt>
-                                <dd>Cierra el aviso sin cambiar nada.</dd>
-                            </dl>
+                            <h5 id="guia-retirar">Si ya lo aceptaste</h5>
+                            <p>El aviso no vuelve a abrirse mientras no cambie, y para retirar tu aceptación o borrar tu avance guardado se usa la política:</p>
+                            <ol>
+                                <li>Haz clic en <strong>Política de privacidad</strong>, en la columna de la izquierda (en el celular, su ícono arriba a la derecha).</li>
+                                <li>En su índice, entra a la sección 14, <strong>Borrar los datos</strong>.</li>
+                                <li>Haz clic en el botón rojo <strong>Borrar</strong>.</li>
+                            </ol>
+                            <p>Se borran tu aceptación, tu avance guardado y tus preferencias, como el modo oscuro, y la próxima vez que cargues un archivo se abrirá el aviso otra vez.</p>
 
                             <h4 id="guia-avance">Tu avance guardado</h4>
-                            <p>Si marcaste <strong>Guardar mi avance</strong> en el aviso, tu navegador recuerda la hoja de cálculo, la plantilla, las conexiones y los nombres. Si recargas o cierras la página, al volver retomas donde ibas y aparece el aviso <em>Recuperamos tu avance de las…</em></p>
+                            <p>Si marcaste <strong>Guardar mi avance</strong> en el aviso, tu navegador recuerda la hoja de cálculo, la plantilla, las conexiones y los nombres, y si recargas o cierras la página, al volver retomas donde ibas y aparece el aviso <em>Recuperamos tu avance de las…</em></p>
                             <ul>
-                                <li>Se borra a las <strong>8 horas</strong> del último cambio, con <strong>Empezar de nuevo</strong> o al desmarcar la casilla.</li>
-                                <li>Los documentos generados <strong>no</strong> se guardan. Al volver, haz clic en <strong>Generar</strong> en el paso 4: se crean de nuevo en segundos.</li>
+                                <li>Se borra a las <strong>8 horas</strong> del último cambio, con <strong>Empezar de nuevo</strong> o al <a href="#guia-retirar">borrar los datos de este navegador</a>.</li>
+                                <li>Los documentos generados <strong>no</strong> se guardan, así que al volver haz clic en <strong>Generar</strong> en el paso 4: se crean de nuevo en segundos.</li>
                                 <li>Se guarda solo en ese navegador y en ese equipo.</li>
                             </ul>
 
@@ -809,7 +802,7 @@
                     <section class="guide-step" id="guia-paso-1" data-step="1" hidden>
                         <h3 class="guide-step-title">Paso 1. Carga tus datos</h3>
                         <div class="guide-body">
-                            <p>En el panel se llama <strong>Datos</strong>. Aquí eliges la hoja de cálculo con la información de tus documentos. <strong>Cada fila será un documento.</strong></p>
+                            <p>En el panel se llama <strong>Datos</strong>, y aquí eliges la hoja de cálculo con la información de tus documentos, donde <strong>cada fila será un documento.</strong></p>
                             <figure class="guide-media" data-gif="assets/guia/paso-1-cargar-datos.gif">
                                 <div class="guide-media-frame"><img alt="" width="1200" height="720"></div>
                                 <figcaption>Clic en la zona de carga, aceptación del aviso de privacidad, elección del archivo, revisión de la tabla y clic en Siguiente.</figcaption>
@@ -819,7 +812,7 @@
                             <ul>
                                 <li>La <strong>fila 1</strong> lleva los nombres de las columnas, como <code>Nombre</code>, <code>Ciudad</code> o <code>Valor</code>.</li>
                                 <li><strong>Desde la fila 2</strong>, cada fila es un documento: 8 filas con datos dan 8 documentos.</li>
-                                <li>Los datos van en la <strong>primera hoja</strong> del libro. Si están en otra, cópialos a la primera.</li>
+                                <li>Los datos van en la <strong>primera hoja</strong> del libro, y si están en otra, cópialos a la primera.</li>
                                 <li>Cada columna tiene un <strong>nombre distinto</strong>, sin celdas combinadas en la fila 1.</li>
                             </ul>
                             <p>Así se ve una hoja correcta:</p>
@@ -834,26 +827,26 @@
                             </div>
                             <p>Además, ten en cuenta:</p>
                             <ul>
-                                <li><strong>Las celdas vacías están permitidas.</strong> En el documento, ese espacio queda en blanco.</li>
+                                <li><strong>Las celdas vacías están permitidas</strong>, y en el documento ese espacio queda en blanco.</li>
                                 <li><strong>Las filas totalmente vacías se saltan</strong>: no producen documentos en blanco.</li>
                                 <li><strong>Una columna sin nombre en la fila 1 no se lee</strong>, aunque tenga datos.</li>
                                 <li><strong>Las fechas</strong> con formato de fecha en Excel se escriben como día/mes/año corto: <code>05/01/26</code>.</li>
-                                <li><strong>Los números</strong> se pueden dejar sin formato. En el <a href="#guia-formatos">paso 3</a> eliges si se muestran como moneda, con separador de miles o como porcentaje. Si ya tienen ese formato en Excel, DocuMapper lo detecta y lo propone.</li>
+                                <li><strong>Los números</strong> se pueden dejar sin formato, porque en el <a href="#guia-formatos">paso 3</a> eliges si se muestran como moneda, con separador de miles o como porcentaje, y si ya tienen ese formato en Excel, DocuMapper lo detecta y lo propone.</li>
                                 <li><strong>Las fórmulas</strong> funcionan: se usa el resultado que Excel guardó en el archivo.</li>
-                                <li><strong>Los archivos con contraseña</strong> no se pueden leer. Quítasela antes de cargarlo.</li>
+                                <li><strong>Los archivos con contraseña</strong> no se pueden leer, así que quítasela antes de cargarlo.</li>
                             </ul>
-                            <p class="guide-tip">¿No tienes un archivo a mano? Haz clic en <strong>Descargar Excel de ejemplo</strong>, debajo de la zona de carga.</p>
+                            <p class="guide-tip">Si no tienes un archivo a mano, haz clic en <strong>Descargar Excel de ejemplo</strong>, debajo de la zona de carga.</p>
 
                             <h4>Cómo hacerlo</h4>
                             <ol>
-                                <li>Haz clic en la zona que dice <strong>Arrastra aquí tu Excel</strong>. También puedes arrastrar el archivo y soltarlo en cualquier parte de la ventana.</li>
-                                <li><strong>Solo la primera vez:</strong> se abre el aviso de privacidad. Léelo, marca la casilla de aceptación y haz clic en <strong>Aceptar y continuar</strong>. Si quieres que el navegador recuerde tu trabajo hasta por 8 horas, marca también la casilla opcional <strong>Guardar mi avance</strong>.</li>
+                                <li>Haz clic en la zona que dice <strong>Arrastra aquí tu Excel</strong>, aunque también puedes arrastrar el archivo y soltarlo en cualquier parte de la ventana.</li>
+                                <li><strong>Solo la primera vez:</strong> se abre el aviso de privacidad, léelo, marca la casilla de aceptación y haz clic en <strong>Aceptar y continuar</strong>, y si quieres que el navegador recuerde tu trabajo hasta por 8 horas, marca también la casilla opcional <strong>Guardar mi avance</strong>.</li>
                                 <li>Elige el archivo en tu equipo.</li>
                                 <li>Revisa lo que aparece:
                                     <ul>
                                         <li>Arriba, el <strong>nombre del archivo</strong> y cuántas filas y columnas tiene, por ejemplo <em>8 filas y 6 columnas</em>.</li>
-                                        <li>Debajo, la tabla <strong>Tus datos</strong>, con todas las filas. Si son muchas, desplázate dentro de la tabla.</li>
-                                        <li>Las celdas vacías dicen <strong>Vacío</strong>. Los textos muy largos se cortan con «…»: pasa el puntero por encima para leerlos completos.</li>
+                                        <li>Debajo, la tabla <strong>Tus datos</strong>, con todas las filas, y si son muchas, desplázate dentro de la tabla.</li>
+                                        <li>Las celdas vacías dicen <strong>Vacío</strong>, y los textos muy largos se cortan con «…»: pasa el puntero por encima para leerlos completos.</li>
                                     </ul>
                                 </li>
                                 <li>Si todo se ve bien, haz clic en <strong>Siguiente</strong>.</li>
@@ -862,44 +855,42 @@
                             <h4>Botones y opciones</h4>
                             <dl class="guide-defs">
                                 <dt>Arrastra aquí tu Excel <span>Zona de carga, en el centro, antes de cargar</span></dt>
-                                <dd>Abre la ventana para elegir el archivo. También recibe el archivo si lo sueltas encima. En el celular dice <strong>Toca para elegir tu Excel</strong>.</dd>
+                                <dd>Abre la ventana para elegir el archivo, y también lo recibe si lo sueltas encima, mientras que en el celular dice <strong>Toca para elegir tu Excel</strong>.</dd>
                                 <dt>Descargar Excel de ejemplo <span>Debajo de la zona de carga</span></dt>
                                 <dd>Descarga una hoja con datos ficticios para practicar.</dd>
-                                <dt>Leer el aviso de privacidad <span>Al final, debajo del ejemplo</span></dt>
-                                <dd>Abre el aviso para leerlo. No carga ningún archivo. Si ya lo aceptaste, desde ahí puedes cambiar la casilla del avance guardado o retirar tu aceptación.</dd>
                                 <dt>Aceptar y continuar <span>En el aviso de privacidad</span></dt>
-                                <dd>Guarda tu aceptación y abre la ventana para elegir el archivo. Se activa al marcar la casilla obligatoria.</dd>
+                                <dd>Guarda tu aceptación y abre la ventana para elegir el archivo, y se activa al marcar la casilla obligatoria.</dd>
                                 <dt>Cambiar Excel <span>A la derecha del nombre del archivo, después de cargar</span></dt>
-                                <dd>Reemplaza la hoja por otra. Las conexiones del paso 3 se conservan si la columna sigue existiendo. Si ya habías generado, tendrás que generar otra vez.</dd>
+                                <dd>Reemplaza la hoja por otra, y las conexiones del paso 3 se conservan si la columna sigue existiendo, pero si ya habías generado, tendrás que generar otra vez.</dd>
                                 <dt>Siguiente <span>Barra guía, abajo a la derecha</span></dt>
                                 <dd>Te lleva al paso 2.</dd>
                                 <dt>Empezar de nuevo <span>Barra guía</span></dt>
-                                <dd>Borra todo y vuelve a empezar. Mira <a href="#guia-empezar-de-nuevo">la ventana «¿Empezar de nuevo?»</a>.</dd>
+                                <dd>Borra todo y vuelve a empezar, como explica <a href="#guia-empezar-de-nuevo">la ventana «¿Empezar de nuevo?»</a>.</dd>
                             </dl>
 
                             <h4>Mensajes que puedes ver</h4>
                             <p>Los errores aparecen en la barra guía, con el título <strong>Hay un problema por resolver</strong>.</p>
                             <dl class="guide-defs">
-                                <dt>«archivo» no es una hoja de cálculo. Usa un archivo .xlsx, .xls, .ods o .csv.</dt>
-                                <dd>Elegiste otro tipo de archivo, como un PDF o una imagen. Elige la hoja de cálculo.</dd>
+                                <dt>«archivo» no es una hoja de cálculo, usa un archivo .xlsx, .xls, .ods o .csv.</dt>
+                                <dd>Elegiste otro tipo de archivo, como un PDF o una imagen, así que elige la hoja de cálculo.</dd>
                                 <dt>«archivo» pesa más de 25 MB, el máximo permitido.</dt>
-                                <dd>El archivo es demasiado grande. Quita hojas o columnas que no uses, o divide los datos en dos archivos.</dd>
-                                <dt>No pudimos leer este archivo. Revisa que sea una hoja de cálculo válida y que no tenga contraseña.</dt>
-                                <dd>El archivo está dañado o protegido con contraseña. Ábrelo en Excel, quítale la contraseña y guárdalo de nuevo.</dd>
+                                <dd>El archivo es demasiado grande, así que quita hojas o columnas que no uses, o divide los datos en dos archivos.</dd>
+                                <dt>No pudimos leer este archivo, revisa que sea una hoja de cálculo válida y que no tenga contraseña.</dt>
+                                <dd>El archivo está dañado o protegido con contraseña, así que ábrelo en Excel, quítale la contraseña y guárdalo de nuevo.</dd>
                                 <dt>No encontramos los nombres de las columnas…</dt>
-                                <dd>La fila 1 de la primera hoja está vacía. Escribe ahí los nombres y vuelve a cargar el Excel.</dd>
-                                <dt>Tu Excel tiene columnas, pero no datos.</dt>
-                                <dd>Solo está la fila de los nombres. Agrega al menos una fila de datos debajo.</dd>
-                                <dt>Hay columnas con el mismo nombre (…). Solo se usará la última de cada una.</dt>
-                                <dd>Dos columnas se llaman igual. Si necesitas las dos, cámbiale el nombre a una y haz clic en <strong>Cambiar Excel</strong>.</dd>
-                                <dt>No pudimos abrir «archivo». Si lo cambiaste o lo moviste después de elegirlo, vuelve a cargarlo.</dt>
-                                <dd>El archivo cambió de lugar mientras se leía. Vuelve a elegirlo.</dd>
+                                <dd>La fila 1 de la primera hoja está vacía, así que escribe ahí los nombres y vuelve a cargar el Excel.</dd>
+                                <dt>Tu Excel tiene columnas pero no datos…</dt>
+                                <dd>Solo está la fila de los nombres, así que agrega al menos una fila de datos debajo.</dd>
+                                <dt>Hay columnas con el mismo nombre (…), así que solo se usará la última de cada una.</dt>
+                                <dd>Dos columnas se llaman igual, y si necesitas las dos, cámbiale el nombre a una y haz clic en <strong>Cambiar Excel</strong>.</dd>
+                                <dt>No pudimos abrir «archivo», y si lo cambiaste o lo moviste después de elegirlo, vuelve a cargarlo.</dt>
+                                <dd>El archivo cambió de lugar mientras se leía, así que vuelve a elegirlo.</dd>
                             </dl>
 
                             <h4>Consejos</h4>
                             <ul>
-                                <li><strong>Prueba primero con pocas filas.</strong> Copia dos o tres filas a otro archivo, haz el recorrido completo y revisa el resultado. Después carga el archivo completo.</li>
-                                <li><strong>Escribe nombres de columna claros</strong>, como <code>Nombre_Completo</code> o <code>Valor_Total</code>. Si escribes en la plantilla las etiquetas con los mismos nombres, el paso 3 las conecta solo.</li>
+                                <li><strong>Prueba primero con pocas filas:</strong> copia dos o tres filas a otro archivo, haz el recorrido completo y revisa el resultado, y después carga el archivo completo.</li>
+                                <li><strong>Escribe nombres de columna claros</strong>, como <code>Nombre_Completo</code> o <code>Valor_Total</code>, porque si escribes en la plantilla las etiquetas con los mismos nombres, el paso 3 las conecta solo.</li>
                                 <li><strong>Quita los espacios de más</strong> al inicio o al final de las celdas: aparecen tal cual en el documento.</li>
                             </ul>
                         </div>
@@ -908,26 +899,26 @@
                     <section class="guide-step" id="guia-paso-2" data-step="2" hidden>
                         <h3 class="guide-step-title">Paso 2. Carga tu plantilla</h3>
                         <div class="guide-body">
-                            <p>En el panel se llama <strong>Plantilla</strong>. Aquí eliges el documento de Word que servirá de molde. Todos los documentos tendrán su diseño, y en cada uno las <strong>etiquetas</strong> se reemplazarán por los datos de una fila.</p>
+                            <p>En el panel se llama <strong>Plantilla</strong>, y aquí eliges el documento de Word que servirá de molde: todos los documentos tendrán su diseño, y en cada uno las <strong>etiquetas</strong> se reemplazarán por los datos de una fila.</p>
                             <figure class="guide-media" data-gif="assets/guia/paso-2-cargar-plantilla.gif">
                                 <div class="guide-media-frame"><img alt="" width="1200" height="720"></div>
                                 <figcaption>La plantilla se arrastra a la ventana, aparecen las etiquetas resaltadas en azul y se hace clic en Siguiente.</figcaption>
                             </figure>
 
                             <h4 id="guia-etiquetas">Escribe las etiquetas en Word</h4>
-                            <p>Una <strong>etiqueta</strong> es una palabra entre llaves que marca dónde va un dato. Escribe el documento en Word como siempre y, donde quieras un dato del Excel, escribe una etiqueta:</p>
+                            <p>Una <strong>etiqueta</strong> es una palabra entre llaves que marca dónde va un dato, así que escribe el documento en Word como siempre y, donde quieras un dato del Excel, escribe una etiqueta:</p>
                             <pre class="guide-code">Hola, {Nombre} (código {Documento}):
 
         Este es el resumen del servicio de {Servicio}.
         Valor total: {Valor_Total}</pre>
-                            <p>Al generar, cada etiqueta se reemplaza por el dato de la fila. El dato toma el formato del texto de la etiqueta: si <code>{Nombre}</code> está en negrita, el nombre sale en negrita.</p>
+                            <p>Al generar, cada etiqueta se reemplaza por el dato de la fila, que toma el formato del texto de la etiqueta: si <code>{Nombre}</code> está en negrita, el nombre sale en negrita.</p>
                             <h5>Reglas de las etiquetas</h5>
                             <div class="guide-table">
                                 <table>
                                     <thead><tr><th>Regla</th><th>Bien</th><th>Mal</th></tr></thead>
                                     <tbody>
                                         <tr><td>Van entre llaves</td><td><code>{Nombre}</code></td><td><code>[Nombre]</code>, <code>&lt;Nombre&gt;</code></td></tr>
-                                        <tr><td>Usan letras, números y guion bajo. Admiten tildes y ñ</td><td><code>{Valor_Total}</code>, <code>{Año}</code></td><td><code>{Valor Total}</code>, <code>{Valor-Total}</code></td></tr>
+                                        <tr><td>Usan letras, números y guion bajo, y admiten tildes y ñ</td><td><code>{Valor_Total}</code>, <code>{Año}</code></td><td><code>{Valor Total}</code>, <code>{Valor-Total}</code></td></tr>
                                         <tr><td>Sin espacios dentro de las llaves</td><td><code>{Nombre}</code></td><td><code>{ Nombre }</code></td></tr>
                                         <tr><td>Mayúsculas y minúsculas cuentan</td><td colspan="2"><code>{Nombre}</code> y <code>{nombre}</code> son dos etiquetas distintas</td></tr>
                                         <tr><td>Van en el <strong>cuerpo</strong> del documento</td><td>Un párrafo o una celda de tabla</td><td>Solo en el encabezado o el pie de página</td></tr>
@@ -935,29 +926,29 @@
                                 </table>
                             </div>
                             <p>Puedes usar varias etiquetas en un mismo párrafo y repetir la misma etiqueta en varios lugares: todas se llenan con el mismo dato.</p>
-                            <p class="guide-tip">¿No tienes una plantilla? Haz clic en <strong>Descargar plantilla de ejemplo</strong>, debajo de la zona de carga.</p>
+                            <p class="guide-tip">Si no tienes una plantilla, haz clic en <strong>Descargar plantilla de ejemplo</strong>, debajo de la zona de carga.</p>
 
                             <h4>Cómo hacerlo</h4>
                             <ol>
-                                <li>Arrastra tu plantilla y suéltala en cualquier parte de la ventana. También puedes hacer clic en la zona que dice <strong>Arrastra aquí tu plantilla Word</strong> y elegirla.</li>
+                                <li>Arrastra tu plantilla y suéltala en cualquier parte de la ventana, aunque también puedes hacer clic en la zona que dice <strong>Arrastra aquí tu plantilla Word</strong> y elegirla.</li>
                                 <li>Revisa lo que aparece:
                                     <ul>
                                         <li>Arriba, el <strong>nombre del archivo</strong> y cuántas etiquetas encontró, por ejemplo <em>6 etiquetas encontradas</em>.</li>
-                                        <li>Debajo, la <strong>vista previa</strong> de tu plantilla, con las etiquetas resaltadas. <strong>En azul:</strong> se llenará con tus datos. <strong>En amarillo, con subrayado ondulado:</strong> no se llenará.</li>
+                                        <li>Debajo, la <strong>vista previa</strong> de tu plantilla, con las etiquetas resaltadas: <strong>en azul</strong> se llenará con tus datos, y <strong>en amarillo, con subrayado ondulado,</strong> no se llenará.</li>
                                     </ul>
                                 </li>
                                 <li>Si todas están en azul, haz clic en <strong>Siguiente</strong>.</li>
                             </ol>
-                            <p>La vista previa es aproximada: algunos detalles, como fuentes o márgenes, pueden verse distintos en Word. Se crea en tu navegador. Si no se puede mostrar, verás la lista de etiquetas y puedes continuar igual.</p>
+                            <p>La vista previa es aproximada: algunos detalles, como fuentes o márgenes, pueden verse distintos en Word, se crea en tu navegador y, si no se puede mostrar, verás la lista de etiquetas y puedes continuar igual.</p>
 
                             <h4 id="guia-etiqueta-amarilla">Si una etiqueta aparece en amarillo</h4>
-                            <p>Una etiqueta amarilla está mal escrita: tiene un espacio, un guion u otro signo no permitido. Si continúas así, ese espacio quedará <strong>vacío</strong> en todos los documentos.</p>
+                            <p>Una etiqueta amarilla no se llenará, porque tiene un espacio, un guion u otro signo no permitido, o solo está en el encabezado o el pie de página, y si continúas así, ese espacio quedará <strong>vacío</strong> en todos los documentos.</p>
                             <figure class="guide-media" data-gif="assets/guia/paso-2-etiqueta-amarilla.gif">
                                 <div class="guide-media-frame"><img alt="" width="1200" height="720"></div>
-                                <figcaption>La etiqueta {Valor Total} aparece en amarillo; con Cambiar plantilla se carga la plantilla corregida y todas las etiquetas quedan en azul.</figcaption>
+                                <figcaption>La barra guía avisa que {Valor Total} no se llenará y la vista previa la muestra en amarillo; con Cambiar plantilla se carga la plantilla corregida y todas las etiquetas quedan en azul.</figcaption>
                             </figure>
                             <ol>
-                                <li>Lee el aviso amarillo de arriba: dice cuáles etiquetas no se llenarán, por ejemplo <code>{Valor Total}</code>.</li>
+                                <li>Lee la barra guía, abajo, junto al escudo amarillo: dice cuáles etiquetas no se llenarán, por ejemplo <code>{Valor Total}</code>, y si son más de tres, nombra tres y cuenta las demás.</li>
                                 <li>Abre la plantilla en Word, corrige la etiqueta (por ejemplo, <code>{Valor_Total}</code>) y guarda el archivo.</li>
                                 <li>En DocuMapper, haz clic en <strong>Cambiar plantilla</strong> y elige el archivo corregido.</li>
                                 <li>Comprueba que todas las etiquetas estén en azul.</li>
@@ -966,15 +957,15 @@
                             <h4>Botones y opciones</h4>
                             <dl class="guide-defs">
                                 <dt>Arrastra aquí tu plantilla Word <span>Zona de carga, en el centro, antes de cargar</span></dt>
-                                <dd>Abre la ventana para elegir el archivo .docx. También recibe el archivo si lo sueltas encima. En el celular dice <strong>Toca para elegir tu plantilla Word</strong>.</dd>
+                                <dd>Abre la ventana para elegir el archivo .docx, y también lo recibe si lo sueltas encima, mientras que en el celular dice <strong>Toca para elegir tu plantilla Word</strong>.</dd>
                                 <dt>Descargar plantilla de ejemplo <span>Debajo de la zona de carga</span></dt>
                                 <dd>Descarga una plantilla con etiquetas que coinciden con el Excel de ejemplo.</dd>
                                 <dt>Cambiar plantilla <span>A la derecha del nombre del archivo, después de cargar</span></dt>
-                                <dd>Reemplaza la plantilla por otra o por una versión corregida. Las conexiones del paso 3 se conservan para las etiquetas que siguen existiendo.</dd>
+                                <dd>Reemplaza la plantilla por otra o por una versión corregida, y las conexiones del paso 3 se conservan para las etiquetas que siguen existiendo.</dd>
                                 <dt>Vista previa <span>En el centro, después de cargar</span></dt>
-                                <dd>Muestra la plantilla con las etiquetas en azul o en amarillo. Desplázate dentro de ella para ver todas las páginas.</dd>
+                                <dd>Muestra la plantilla con las etiquetas en azul o en amarillo, desplázate dentro de ella para ver todas las páginas.</dd>
                                 <dt>Siguiente <span>Barra guía</span></dt>
-                                <dd>Te lleva al paso 3. Está <strong>gris</strong> mientras no cargues una plantilla, <strong>verde</strong> si todas las etiquetas están bien y <strong>azul</strong> si hay etiquetas amarillas.</dd>
+                                <dd>Te lleva al paso 3, y está <strong>gris</strong> mientras no cargues una plantilla, <strong>verde</strong> si todas las etiquetas están bien y <strong>azul</strong> si hay etiquetas amarillas.</dd>
                                 <dt>Atrás <span>Barra guía</span></dt>
                                 <dd>Vuelve al paso 1.</dd>
                                 <dt>Empezar de nuevo <span>Barra guía</span></dt>
@@ -983,23 +974,23 @@
 
                             <h4>Mensajes que puedes ver</h4>
                             <dl class="guide-defs">
-                                <dt>«archivo» no es un Word .docx. Si es .doc, ábrelo en Word y guárdalo como .docx.</dt>
-                                <dd>Elegiste otro tipo de archivo, o un Word antiguo (.doc). En Word, usa <strong>Archivo &gt; Guardar como</strong> y elige <em>Documento de Word (.docx)</em>.</dd>
+                                <dt>«archivo» no es un Word .docx, y si es .doc, ábrelo en Word y guárdalo como .docx.</dt>
+                                <dd>Elegiste otro tipo de archivo, o un Word antiguo (.doc), así que en Word, usa <strong>Archivo &gt; Guardar como</strong> y elige <em>Documento de Word (.docx)</em>.</dd>
                                 <dt>«archivo» pesa más de 25 MB, el máximo permitido.</dt>
-                                <dd>La plantilla es demasiado grande, casi siempre por las imágenes. Comprime las imágenes en Word y guárdala de nuevo.</dd>
+                                <dd>La plantilla es demasiado grande, casi siempre por las imágenes, así que comprímelas en Word y guárdala de nuevo.</dd>
                                 <dt>No encontramos etiquetas en tu plantilla.</dt>
-                                <dd>No tiene ninguna palabra entre llaves con un formato válido. Escribe las etiquetas en el cuerpo del documento, por ejemplo <code>{Nombre}</code>, y vuelve a cargarla.</dd>
-                                <dt>No se llenará: {…}. Usa solo letras, números y guion bajo…</dt>
-                                <dd>Hay etiquetas mal escritas; en la barra guía dice <strong>Hay etiquetas que no se llenarán</strong>. Corrígelas en Word y usa <strong>Cambiar plantilla</strong>.</dd>
-                                <dt>No pudimos mostrar el documento, pero puedes continuar. Estas son sus etiquetas:</dt>
-                                <dd>La vista previa falló, pero las etiquetas se leyeron. Revisa la lista y continúa.</dd>
+                                <dd>No tiene ninguna palabra entre llaves con un formato válido, así que escribe las etiquetas en el cuerpo del documento, por ejemplo <code>{Nombre}</code>, y vuelve a cargarla.</dd>
+                                <dt>No se llenará: {…}</dt>
+                                <dd>Aparece en la barra guía cuando hay etiquetas mal escritas o que no están en el cuerpo del documento, así que corrígelas en Word y usa <strong>Cambiar plantilla</strong>.</dd>
+                                <dt>No pudimos mostrar el documento, pero puedes continuar, estas son sus etiquetas:</dt>
+                                <dd>La vista previa falló, pero las etiquetas se leyeron, así que revisa la lista y continúa.</dd>
                             </dl>
 
                             <h4>Consejos</h4>
                             <ul>
-                                <li><strong>Usa en la plantilla los mismos nombres de las columnas.</strong> Si la columna se llama <code>Ciudad</code> y la etiqueta <code>{Ciudad}</code>, el paso 3 las conecta solo. No importan las tildes, las mayúsculas, los espacios ni los guiones bajos: <code>{fecha_inicio}</code> se conecta con la columna <code>Fecha Inicio</code>.</li>
-                                <li><strong>Escribe cada etiqueta de corrido.</strong> Si la corriges letra por letra, Word a veces la parte en pedazos con formatos distintos. Si una etiqueta da problemas, bórrala completa y escríbela de nuevo.</li>
-                                <li><strong>¿Necesitas un dato en el encabezado?</strong> Ponlo en el cuerpo del documento: las etiquetas del encabezado y del pie de página no se llenan.</li>
+                                <li><strong>Usa en la plantilla los mismos nombres de las columnas:</strong> si la columna se llama <code>Ciudad</code> y la etiqueta <code>{Ciudad}</code>, el paso 3 las conecta solo, y no importan las tildes, las mayúsculas, los espacios ni los guiones bajos: <code>{fecha_inicio}</code> se conecta con la columna <code>Fecha Inicio</code>.</li>
+                                <li><strong>Escribe cada etiqueta de corrido,</strong> porque si la corriges letra por letra, Word a veces la parte en pedazos con formatos distintos, así que si una etiqueta da problemas, bórrala completa y escríbela de nuevo.</li>
+                                <li><strong>Si necesitas un dato en el encabezado,</strong> ponlo en el cuerpo del documento: las etiquetas del encabezado y del pie de página no se llenan.</li>
                             </ul>
                         </div>
                     </section>
@@ -1007,7 +998,7 @@
                     <section class="guide-step" id="guia-paso-3" data-step="3" hidden>
                         <h3 class="guide-step-title">Paso 3. Conecta los campos</h3>
                         <div class="guide-body">
-                            <p>En el panel se llama <strong>Conexión</strong>. Aquí indicas qué columna del Excel llena cada etiqueta de la plantilla. Cuando una etiqueta y una columna quedan conectadas, una línea las une.</p>
+                            <p>En el panel se llama <strong>Conexión</strong>, y aquí indicas qué columna del Excel llena cada etiqueta de la plantilla, y cuando una etiqueta y una columna quedan conectadas, una línea las une.</p>
                             <figure class="guide-media" data-gif="assets/guia/paso-3-conectar-campos.gif">
                                 <div class="guide-media-frame"><img alt="" width="1200" height="720"></div>
                                 <figcaption>Las etiquetas sugeridas ya están conectadas; con Ir al campo pendiente se elige la columna Valor para {Valor_Total}, se le da formato de moneda, se revisan otros documentos con las flechas y se hace clic en Siguiente.</figcaption>
@@ -1015,22 +1006,22 @@
 
                             <h4>Cómo se ve este paso</h4>
                             <ul>
-                                <li><strong>A la izquierda</strong>, la lista de conexiones. Arriba dice cuántos campos van conectados, por ejemplo <em>5 de 6 campos conectados</em>, con una barra que se llena. Cuando están todos, aparece un visto.</li>
+                                <li><strong>A la izquierda</strong>, la lista de conexiones, que arriba dice cuántos campos van conectados, por ejemplo <em>5 de 6 campos conectados</em>, con una barra que se llena, y cuando están todos, aparece un visto.</li>
                                 <li>Cada fila tiene la <strong>etiqueta de Word</strong> (en azul) y, a su lado, la <strong>columna de Excel</strong> que la llena (en verde).</li>
                                 <li><strong>A la derecha</strong>, la <strong>vista previa</strong>: tu plantilla con los datos de un documento.</li>
                             </ul>
 
                             <h4>Cómo hacerlo</h4>
                             <ol>
-                                <li><strong>Revisa las sugerencias.</strong> Si una etiqueta y una columna tienen el mismo nombre, DocuMapper ya las conectó y debajo dice <em>Sugerida por su nombre</em>. Para comparar los nombres no importan las tildes, las mayúsculas, los espacios ni los guiones bajos.</li>
-                                <li><strong>Conecta las que faltan.</strong> Haz clic en <strong>Ir al campo pendiente</strong>: la lista baja hasta la primera etiqueta sin conectar. Abre su lista de columnas y elige la que le corresponde.</li>
-                                <li><strong>Elige el formato de los números.</strong> Si la columna tiene números, debajo aparece la opción <strong>Formato</strong>. Elige cómo se escribirán en el documento.</li>
-                                <li><strong>Revisa la vista previa.</strong> Usa las flechas para ver los datos de otros documentos.</li>
+                                <li><strong>Revisa las sugerencias:</strong> si una etiqueta y una columna tienen el mismo nombre, DocuMapper ya las conectó y debajo dice <em>Sugerida por su nombre</em>, y para comparar los nombres no importan las tildes, las mayúsculas, los espacios ni los guiones bajos.</li>
+                                <li><strong>Conecta las que faltan:</strong> haz clic en <strong>Ir al campo pendiente</strong>: la lista baja hasta la primera etiqueta sin conectar, entonces abre su lista de columnas y elige la que le corresponde.</li>
+                                <li><strong>Elige el formato de los números:</strong> si la columna tiene números, debajo aparece la opción <strong>Formato</strong>, donde eliges cómo se escribirán en el documento.</li>
+                                <li><strong>Revisa la vista previa:</strong> usa las flechas para ver los datos de otros documentos.</li>
                                 <li>Cuando todos los campos estén conectados, haz clic en <strong>Siguiente</strong>.</li>
                             </ol>
 
                             <h4 id="guia-formatos">Los formatos de número</h4>
-                            <p>La opción <strong>Formato</strong> solo aparece en las columnas con números. Si en Excel la columna ya tiene formato de moneda, de porcentaje o de miles, DocuMapper lo detecta y lo deja elegido.</p>
+                            <p>La opción <strong>Formato</strong> solo aparece en las columnas con números, y si en Excel la columna ya tiene formato de moneda, de porcentaje o de miles, DocuMapper lo detecta y lo deja elegido.</p>
                             <div class="guide-table">
                                 <table>
                                     <thead><tr><th>Formato</th><th>1500.5 se escribe</th><th>Úsalo para</th></tr></thead>
@@ -1042,10 +1033,10 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <p>Los formatos usan punto para los miles y coma para los decimales, como en Colombia. Los números enteros se escriben sin decimales: <code>850000</code> en moneda queda <code>$ 850.000</code>.</p>
+                            <p>Los formatos usan punto para los miles y coma para los decimales, como en Colombia, y los números enteros se escriben sin decimales: <code>850000</code> en moneda queda <code>$ 850.000</code>.</p>
 
                             <h4 id="guia-vista-previa">La vista previa</h4>
-                            <p>Muestra tu plantilla con los datos de un documento a la vez y se actualiza con cada cambio. Arriba dice cuál estás viendo, por ejemplo <em>Documento 1 de 8</em>.</p>
+                            <p>Muestra tu plantilla con los datos de un documento a la vez y se actualiza con cada cambio, y arriba dice cuál estás viendo, por ejemplo <em>Documento 1 de 8</em>.</p>
                             <dl class="guide-defs">
                                 <dt>El dato resaltado en color</dt>
                                 <dd>La etiqueta está conectada y así quedará en ese documento.</dd>
@@ -1054,22 +1045,22 @@
                                 <dt>La etiqueta con sus llaves, como <code>{Valor_Total}</code></dt>
                                 <dd>Todavía no está conectada.</dd>
                             </dl>
-                            <p>Si la plantilla no se pudo dibujar en el paso 2, la vista previa muestra una lista con cada etiqueta y su dato. Ahí verás <em>Sin conectar</em> o <em>Quedará en blanco</em>.</p>
+                            <p>Si la plantilla no se pudo dibujar en el paso 2, la vista previa muestra una lista con cada etiqueta y su dato, donde verás <em>Sin conectar</em> o <em>Quedará en blanco</em>.</p>
 
                             <h4>Botones y opciones</h4>
                             <dl class="guide-defs">
                                 <dt>Elige una columna <span>Lista a la derecha de cada etiqueta</span></dt>
-                                <dd>Elige qué columna llena esa etiqueta. Si eliges <strong>Elige una columna</strong>, la etiqueta queda desconectada.</dd>
+                                <dd>Elige qué columna llena esa etiqueta, y si eliges <strong>Elige una columna</strong>, la etiqueta queda desconectada.</dd>
                                 <dt>Formato <span>Debajo de la columna, solo si tiene números</span></dt>
                                 <dd>Elige cómo se escribe el número: como está en Excel, moneda, miles o porcentaje.</dd>
                                 <dt>Flecha ‹ <span>Vista previa, arriba a la derecha</span></dt>
-                                <dd>Muestra el documento anterior. Se apaga en el primero.</dd>
+                                <dd>Muestra el documento anterior, y se apaga en el primero.</dd>
                                 <dt>Flecha › <span>Vista previa, arriba a la derecha</span></dt>
-                                <dd>Muestra el documento siguiente. Se apaga en el último.</dd>
+                                <dd>Muestra el documento siguiente, y se apaga en el último.</dd>
                                 <dt>Ir al campo pendiente <span>Barra guía, en azul</span></dt>
-                                <dd>Baja hasta la siguiente etiqueta sin conectar y deja seleccionada su lista de columnas. Aparece mientras falten conexiones.</dd>
+                                <dd>Baja hasta la siguiente etiqueta sin conectar y deja seleccionada su lista de columnas, y aparece mientras falten conexiones.</dd>
                                 <dt>Siguiente <span>Barra guía, en verde</span></dt>
-                                <dd>Te lleva al paso 4. Aparece cuando todas las etiquetas están conectadas.</dd>
+                                <dd>Te lleva al paso 4, y aparece cuando todas las etiquetas están conectadas.</dd>
                                 <dt>Atrás <span>Barra guía</span></dt>
                                 <dd>Vuelve al paso 2.</dd>
                                 <dt>Empezar de nuevo <span>Barra guía</span></dt>
@@ -1079,19 +1070,19 @@
                             <h4>Mensajes que puedes ver</h4>
                             <dl class="guide-defs">
                                 <dt>Sugerida por su nombre. <span>Debajo de la columna</span></dt>
-                                <dd>DocuMapper conectó esta etiqueta porque tiene el mismo nombre que la columna. Revisa que sea la correcta.</dd>
+                                <dd>DocuMapper conectó esta etiqueta porque tiene el mismo nombre que la columna, así que revisa que sea la correcta.</dd>
                                 <dt>2 documentos tendrán este espacio en blanco. <span>Debajo de la columna, en amarillo</span></dt>
-                                <dd>Esa columna tiene celdas vacías. Puedes continuar: ese espacio quedará vacío en esos documentos.</dd>
+                                <dd>Esa columna tiene celdas vacías, pero puedes continuar: ese espacio quedará vacío en esos documentos.</dd>
                                 <dt>Primero conecta 1 campo pendiente. <span>Arriba a la derecha, al hacer clic en el paso 4 del panel</span></dt>
-                                <dd>Falta conectar etiquetas. Usa <strong>Ir al campo pendiente</strong>.</dd>
+                                <dd>Falta conectar etiquetas, así que usa <strong>Ir al campo pendiente</strong>.</dd>
                             </dl>
 
                             <h4>Consejos</h4>
                             <ul>
-                                <li><strong>Debes conectar todas las etiquetas para continuar.</strong> Las celdas vacías sí están permitidas.</li>
+                                <li><strong>Debes conectar todas las etiquetas para continuar,</strong> aunque las celdas vacías sí están permitidas.</li>
                                 <li><strong>Revisa dos o tres documentos con las flechas</strong>, sobre todo el primero y el último, antes de seguir.</li>
-                                <li><strong>Si cambias una conexión después de generar</strong>, tendrás que volver a generar en el paso 4. El panel te lo recuerda con <em>Genera otra vez</em>.</li>
-                                <li><strong>¿Una columna con números que son códigos?</strong> Déjala en <strong>Como está en Excel</strong> para que no aparezcan puntos ni signos.</li>
+                                <li><strong>Si cambias una conexión después de generar</strong>, tendrás que volver a generar en el paso 4, y el panel te lo recuerda con <em>Genera otra vez</em>.</li>
+                                <li><strong>Si una columna tiene números que son códigos,</strong> déjala en <strong>Como está en Excel</strong> para que no aparezcan puntos ni signos.</li>
                             </ul>
                         </div>
                     </section>
@@ -1099,10 +1090,10 @@
                     <section class="guide-step" id="guia-paso-4" data-step="4" hidden>
                         <h3 class="guide-step-title">Paso 4. Nombra y genera</h3>
                         <div class="guide-body">
-                            <p>En el panel se llama <strong>Nombres</strong>. Aquí decides cómo se llamarán los archivos y generas los documentos.</p>
+                            <p>En el panel se llama <strong>Nombres</strong>, y aquí decides cómo se llamarán los archivos y generas los documentos.</p>
                             <figure class="guide-media" data-gif="assets/guia/paso-4-nombrar-y-generar.gif">
                                 <div class="guide-media-frame"><img alt="" width="1200" height="720"></div>
-                                <figcaption>Se escribe Servicio como texto inicial, se elige el mes Enero, la columna Ciudad muestra un aviso de nombres repetidos, se cambia a Nombre y se hace clic en Generar.</figcaption>
+                                <figcaption>Se escribe Servicio como texto inicial, se elige el mes Enero, la columna Ciudad muestra un aviso de nombres repetidos debajo del Explorador, se cambia a Nombre y se hace clic en Generar.</figcaption>
                             </figure>
 
                             <h4>Cómo se arma el nombre de cada archivo</h4>
@@ -1117,37 +1108,37 @@
                                     </tbody>
                                 </table>
                             </div>
-                            <p>El texto inicial y el mes son opcionales: si los dejas vacíos, el nombre no los lleva. La columna es obligatoria.</p>
-                            <p>Del dato de la columna se cambian los espacios por guion bajo y se quitan los signos, como guiones, puntos o comas: <code>DEMO-001</code> queda <code>DEMO001</code>. Se conservan las letras, las tildes, la ñ y los números, hasta 50 caracteres. Si la celda está vacía, el archivo se llama <code>doc_</code> seguido del número del registro, por ejemplo <code>doc_3.docx</code>.</p>
+                            <p>El texto inicial y el mes son opcionales: si los dejas vacíos, el nombre no los lleva, pero la columna es obligatoria.</p>
+                            <p>Del dato de la columna se cambian los espacios por guion bajo y se quitan los signos, como guiones, puntos o comas: <code>DEMO-001</code> queda <code>DEMO001</code>, y se conservan las letras, las tildes, la ñ y los números, hasta 50 caracteres, pero si la celda está vacía, el archivo se llama <code>doc_</code> seguido del número del registro, por ejemplo <code>doc_3.docx</code>.</p>
 
                             <h4>Cómo hacerlo</h4>
                             <ol>
-                                <li><strong>Escribe el texto inicial</strong> (opcional), por ejemplo <code>Informe_supervision</code>. Agrupa tus documentos por tipo.</li>
-                                <li><strong>Elige el mes</strong> (opcional). Se agrega abreviado: <code>ENE</code>, <code>FEB</code>, <code>MAR</code>…</li>
-                                <li><strong>Elige la columna que distingue cada archivo</strong> (obligatoria). Elige un dato que no se repita, como un nombre completo, una cédula o un código.</li>
-                                <li><strong>Revisa la ventana <em>Así se llamarán tus Archivos</em>.</strong> Imita el Explorador de archivos y muestra los primeros nombres, como quedarán en tu carpeta de descargas. Se actualiza mientras escribes.</li>
+                                <li><strong>Escribe el texto inicial</strong> (opcional), por ejemplo <code>Informe_supervision</code>, que agrupa tus documentos por tipo.</li>
+                                <li><strong>Elige el mes</strong> (opcional), que se agrega abreviado: <code>ENE</code>, <code>FEB</code>, <code>MAR</code>…</li>
+                                <li><strong>Elige la columna que distingue cada archivo</strong> (obligatoria), mejor un dato que no se repita, como un nombre completo, una cédula o un código.</li>
+                                <li><strong>Revisa la ventana <em>Así se llamarán tus Archivos</em>,</strong> que está debajo del formulario (desplázate para verla completa), imita el Explorador de archivos y muestra los primeros nombres, como quedarán en tu carpeta de descargas, y se actualiza mientras escribes.</li>
                                 <li>Si abajo dice <strong>Todo listo para generar</strong>, haz clic en <strong>Generar</strong>.</li>
                             </ol>
-                            <p>Mientras se generan, la barra guía muestra el avance, por ejemplo <em>Generando 3 de 8 documentos</em>. No cierres la ventana. Al terminar, DocuMapper abre el paso 5.</p>
+                            <p>Mientras se generan, la barra guía muestra el avance, por ejemplo <em>Generando 3 de 8 documentos</em>, así que no cierres la ventana, y al terminar, DocuMapper abre el paso 5.</p>
 
                             <h4 id="guia-nombres-repetidos">Si los nombres se repiten</h4>
-                            <p>Si dos filas tienen el mismo dato en la columna elegida, sus archivos se llamarían igual y <strong>solo se conservaría el último</strong>. DocuMapper te avisa de dos formas:</p>
+                            <p>Si dos filas tienen el mismo dato en la columna elegida, sus archivos se llamarían igual y <strong>solo se conservaría el último</strong>, por eso DocuMapper te avisa de dos formas:</p>
                             <ul>
                                 <li>Debajo del Explorador, en amarillo: <em>Perderás 4 de tus 8 documentos, por favor elige otra columna.</em></li>
                                 <li>En la barra guía: <strong>Hay nombres de archivo repetidos</strong>.</li>
                             </ul>
-                            <p>Para resolverlo, elige otra columna, una con datos que no se repitan. Para comparar los nombres no importan las mayúsculas, porque Windows tampoco las distingue: <code>Ana.docx</code> y <code>ana.docx</code> cuentan como el mismo nombre.</p>
+                            <p>Para resolverlo, elige otra columna, una con datos que no se repitan, y para comparar los nombres no importan las mayúsculas, porque Windows tampoco las distingue: <code>Ana.docx</code> y <code>ana.docx</code> cuentan como el mismo nombre.</p>
 
                             <h4>Botones y opciones</h4>
                             <dl class="guide-defs">
                                 <dt>¿Con qué texto empieza el nombre? <span>Primer campo del formulario</span></dt>
-                                <dd>Agrega un texto al inicio de todos los nombres. Acepta hasta 80 caracteres. Si escribes signos que Windows no permite (<code>\ / : * ? " &lt; &gt; | # %</code>), DocuMapper los quita y te avisa debajo.</dd>
+                                <dd>Agrega un texto al inicio de todos los nombres, de hasta 80 caracteres, y si escribes signos que Windows no permite (<code>\ / : * ? " &lt; &gt; | # %</code>), DocuMapper los quita y te avisa debajo.</dd>
                                 <dt>¿De qué mes son? <span>Segundo campo</span></dt>
-                                <dd>Agrega el mes abreviado. <strong>Selecciona mes</strong> significa que el nombre no lleva mes.</dd>
+                                <dd>Agrega el mes abreviado, y <strong>Selecciona mes</strong> significa que el nombre no lleva mes.</dd>
                                 <dt>¿Qué columna distingue cada archivo? * <span>Tercer campo, obligatorio</span></dt>
-                                <dd>Elige la columna que pone el dato final del nombre. Mientras no la elijas, <strong>Generar</strong> está apagado.</dd>
-                                <dt>Así se llamarán tus Archivos <span>A la derecha</span></dt>
-                                <dd>Muestra los primeros cuatro nombres, cuántos más hay y el total de elementos. Solo sirve para revisar; no se puede hacer clic en los nombres.</dd>
+                                <dd>Elige la columna que pone el dato final del nombre, y mientras no la elijas, <strong>Generar</strong> está apagado.</dd>
+                                <dt>Así se llamarán tus Archivos <span>Debajo del formulario</span></dt>
+                                <dd>Muestra los primeros cuatro nombres, cuántos más hay y el total de elementos, pero solo sirve para revisar; no se puede hacer clic en los nombres.</dd>
                                 <dt>Generar <span>Barra guía</span></dt>
                                 <dd>Crea todos los documentos en tu navegador y abre el paso 5.</dd>
                                 <dt>Atrás <span>Barra guía</span></dt>
@@ -1159,21 +1150,21 @@
                             <h4>Mensajes de la barra guía</h4>
                             <dl class="guide-defs">
                                 <dt>Rellena los campos obligatorios <span>En rojo, con una mano que señala arriba</span></dt>
-                                <dd>Falta elegir la columna. <strong>Generar</strong> está gris, apagado.</dd>
+                                <dd>Falta elegir la columna, así que <strong>Generar</strong> está gris, apagado.</dd>
                                 <dt>Hay nombres de archivo repetidos <span>En amarillo</span></dt>
-                                <dd>Algunos documentos se perderían. <strong>Generar</strong> está azul: puedes generar, pero perderás los repetidos.</dd>
+                                <dd>Algunos documentos se perderían, y <strong>Generar</strong> está azul: puedes generar, pero perderás los repetidos.</dd>
                                 <dt>Todo listo para generar <span>En verde</span></dt>
-                                <dd>Todo está bien. <strong>Generar</strong> está verde.</dd>
+                                <dd>Todo está bien, y <strong>Generar</strong> está verde.</dd>
                                 <dt>Hiciste cambios: genera los documentos otra vez <span>En verde</span></dt>
-                                <dd>Cambiaste algo después de generar. Genera de nuevo para que los documentos tengan tus cambios.</dd>
+                                <dd>Cambiaste algo después de generar, así que genera de nuevo para que los documentos tengan tus cambios.</dd>
                                 <dt>Hay un problema por resolver: No se pudo generar ningún documento… <span>En rojo</span></dt>
-                                <dd>La plantilla tiene un problema. Ábrela en Word, revisa las etiquetas y vuelve a cargarla en el paso 2.</dd>
+                                <dd>La plantilla tiene un problema, así que ábrela en Word, revisa las etiquetas y vuelve a cargarla en el paso 2.</dd>
                             </dl>
 
                             <h4>Consejos</h4>
                             <ul>
                                 <li><strong>Usa guion bajo en el texto inicial</strong>, en lugar de espacios: <code>Informe_supervision</code> y no <code>Informe supervision</code>.</li>
-                                <li><strong>Si cambias algo después de generar</strong>, en cualquier paso, vuelve aquí y haz clic en <strong>Generar</strong>. No hace falta volver a cargar los archivos.</li>
+                                <li><strong>Si cambias algo después de generar</strong>, en cualquier paso, vuelve aquí y haz clic en <strong>Generar</strong>, sin necesidad de volver a cargar los archivos.</li>
                                 <li><strong>Para lotes muy grandes</strong>, de más de 500 documentos, conviene dividir el Excel en partes.</li>
                             </ul>
                         </div>
@@ -1182,7 +1173,7 @@
                     <section class="guide-step" id="guia-paso-5" data-step="5" hidden>
                         <h3 class="guide-step-title">Paso 5. Descarga tus documentos</h3>
                         <div class="guide-body">
-                            <p>En el panel se llama <strong>Descarga</strong>. Aquí ves la lista de los documentos generados, puedes revisarlos sin descargarlos y los guardas en tu equipo, en Word o en PDF.</p>
+                            <p>En el panel se llama <strong>Descarga</strong>, y aquí ves la lista de los documentos generados, puedes revisarlos sin descargarlos y los guardas en tu equipo, en Word o en PDF.</p>
                             <figure class="guide-media" data-gif="assets/guia/paso-5-descargar.gif">
                                 <div class="guide-media-frame"><img alt="" width="1200" height="720"></div>
                                 <figcaption>Se abre la vista previa de un documento, se descarga uno solo, se cambia a tarjetas y de vuelta a lista, se busca Carla y se descarga el ZIP en Word.</figcaption>
@@ -1197,21 +1188,21 @@
 
                             <h4>Cómo hacerlo</h4>
                             <ol>
-                                <li><strong>Revisa uno o dos documentos.</strong> Haz clic en el nombre de un documento: se abre en una ventana, sin descargarlo. Ciérrala con la tecla <strong>Esc</strong> o con un clic afuera.</li>
+                                <li><strong>Revisa uno o dos documentos:</strong> haz clic en el nombre de un documento: se abre en una ventana, sin descargarlo, y puedes cerrarla con la tecla <strong>Esc</strong> o con un clic afuera.</li>
                                 <li><strong>Descarga lo que necesites:</strong>
                                     <ul>
-                                        <li><strong>Todos en Word:</strong> haz clic en <strong>ZIP en Word</strong>. Se descarga <code>documentos.zip</code>.</li>
-                                        <li><strong>Todos en PDF:</strong> haz clic en <strong>ZIP en PDF</strong> y confirma el envío. Se descarga <code>documentos-pdf.zip</code>.</li>
+                                        <li><strong>Todos en Word:</strong> haz clic en <strong>ZIP en Word</strong> y se descarga <code>documentos.zip</code>.</li>
+                                        <li><strong>Todos en PDF:</strong> haz clic en <strong>ZIP en PDF</strong> y confirma el envío, y se descarga <code>documentos-pdf.zip</code>.</li>
                                         <li><strong>Uno solo en Word:</strong> haz clic en el ícono <strong>Descargar</strong> (la flecha azul) de ese documento.</li>
                                         <li><strong>Uno solo en PDF:</strong> haz clic en el ícono <strong>Ver en PDF</strong> (la hoja roja) y después en <strong>Convertir a PDF</strong>.</li>
                                     </ul>
                                 </li>
-                                <li><strong>Busca la descarga</strong> en tu carpeta de <em>Descargas</em>. Si es un ZIP, ábrelo o extráelo para ver los documentos.</li>
+                                <li><strong>Busca la descarga</strong> en tu carpeta de <em>Descargas</em>, y si es un ZIP, ábrelo o extráelo para ver los documentos.</li>
                             </ol>
-                            <p class="guide-tip">Los documentos existen solo mientras la página esté abierta. <strong>Descárgalos antes de cerrarla.</strong></p>
+                            <p class="guide-tip">Los documentos existen solo mientras la página esté abierta, así que <strong>descárgalos antes de cerrarla.</strong></p>
 
                             <h4 id="guia-pdf">Documentos en PDF</h4>
-                            <p>DocuMapper crea los documentos de Word en tu navegador. Para convertirlos a PDF, en cambio, cada documento se envía a <strong>ConvertAPI</strong>, un servicio externo ubicado fuera de Colombia. Viaja sin su nombre real y, según ConvertAPI, se convierte sin guardarlo. Por eso la aplicación te pide confirmación <strong>antes de cada envío</strong>.</p>
+                            <p>DocuMapper crea los documentos de Word en tu navegador. En cambio, para convertirlos a PDF, cada documento se envía sin su nombre real a <strong>ConvertAPI</strong>, un servicio externo ubicado fuera de Colombia que, según informa, lo convierte sin guardarlo, por eso la aplicación te pide confirmación <strong>antes de cada envío</strong>.</p>
                             <figure class="guide-media" data-gif="assets/guia/paso-5-pdf.gif">
                                 <div class="guide-media-frame"><img alt="" width="1200" height="720"></div>
                                 <figcaption>Ver en PDF muestra la cara PDF del documento; Convertir a PDF abre la confirmación y Cancelar la cierra sin enviar nada; ZIP en PDF también pide confirmación.</figcaption>
@@ -1230,9 +1221,9 @@
                                 <dt>Enviar y convertir</dt>
                                 <dd>Envía el documento (o todos, si usaste <strong>ZIP en PDF</strong>) a ConvertAPI, lo convierte y lo descarga.</dd>
                                 <dt>Cancelar</dt>
-                                <dd>Cierra la ventana. No se envía nada.</dd>
+                                <dd>Cierra la ventana sin enviar nada.</dd>
                                 <dt>Enlaces a las políticas</dt>
-                                <dd>Abren nuestra política de tratamiento de datos y la de ConvertAPI (en inglés), en otra pestaña.</dd>
+                                <dd>Nuestra política de tratamiento de datos se abre en una ventana dentro de la aplicación, y la de ConvertAPI (en inglés) en otra pestaña.</dd>
                             </dl>
                             <p>Si prefieres que tus documentos no salgan de tu equipo, descárgalos en Word y conviértelos tú mismo desde Word con <strong>Archivo &gt; Guardar como &gt; PDF</strong>.</p>
 
@@ -1243,7 +1234,7 @@
                                 <dt>Ícono Descargar (flecha azul) <span>A la derecha de cada documento</span></dt>
                                 <dd>Descarga solo ese documento en Word.</dd>
                                 <dt>Ícono Ver en PDF (hoja roja) <span>A la derecha de cada documento</span></dt>
-                                <dd>Voltea el documento a su cara PDF. No envía nada todavía.</dd>
+                                <dd>Voltea el documento a su cara PDF, sin enviar nada todavía.</dd>
                                 <dt>Convertir a PDF <span>Cara PDF</span></dt>
                                 <dd>Pide confirmación, convierte ese documento y lo descarga.</dd>
                                 <dt>Descargar PDF <span>Cara PDF, después de convertir</span></dt>
@@ -1251,45 +1242,45 @@
                                 <dt>Ícono Ver en Word <span>Cara PDF</span></dt>
                                 <dd>Voltea el documento de vuelta a su cara Word.</dd>
                                 <dt>Buscar por nombre <span>Arriba a la derecha</span></dt>
-                                <dd>Filtra la lista mientras escribes. Aparece cuando hay 8 documentos o más.</dd>
+                                <dd>Filtra la lista mientras escribes, y aparece cuando hay 8 documentos o más.</dd>
                                 <dt>Lista y Tarjetas <span>Arriba a la derecha, junto al buscador</span></dt>
-                                <dd>Cambian cómo se ven los documentos. El navegador recuerda tu elección.</dd>
+                                <dd>Cambian cómo se ven los documentos, y el navegador recuerda tu elección.</dd>
                                 <dt>ZIP en Word <span>Barra guía</span></dt>
                                 <dd>Descarga todos los documentos de Word en un archivo <code>documentos.zip</code>.</dd>
                                 <dt>ZIP en PDF <span>Barra guía</span></dt>
                                 <dd>Pide confirmación, convierte todos a PDF y los descarga en <code>documentos-pdf.zip</code>.</dd>
                                 <dt>Atrás <span>Barra guía</span></dt>
-                                <dd>Vuelve al paso 4, por ejemplo para cambiar los nombres. Los documentos generados se conservan hasta que cambies algo.</dd>
+                                <dd>Vuelve al paso 4, por ejemplo para cambiar los nombres, y los documentos generados se conservan hasta que cambies algo.</dd>
                                 <dt>Empezar de nuevo <span>Barra guía</span></dt>
-                                <dd>Borra todo para empezar otro lote. Después de descargar un ZIP pasa a ser el botón principal, en rojo.</dd>
+                                <dd>Borra todo para empezar otro lote, y después de descargar un ZIP pasa a ser el botón principal, en rojo.</dd>
                             </dl>
 
                             <h4>Mensajes que puedes ver</h4>
                             <dl class="guide-defs">
                                 <dt>Listos para descargar <span>Barra guía</span></dt>
-                                <dd>Los documentos están listos. Elige cómo descargarlos.</dd>
+                                <dd>Los documentos están listos, así que elige cómo descargarlos.</dd>
                                 <dt>La descarga empezó <span>Barra guía, después de un ZIP</span></dt>
-                                <dd>Búscala en tu carpeta de Descargas. Puedes volver a descargarla mientras no cierres la página.</dd>
+                                <dd>Búscala en tu carpeta de Descargas, y puedes volver a descargarla mientras no cierres la página.</dd>
                                 <dt>Preparando el ZIP con tus documentos <span>Barra guía</span></dt>
-                                <dd>Se está armando el ZIP. Espera unos segundos.</dd>
+                                <dd>Se está armando el ZIP, así que espera unos segundos.</dd>
                                 <dt>Convirtiendo 3 de 8 documentos a PDF <span>Barra guía</span></dt>
-                                <dd>Avance de la conversión. No cierres la ventana.</dd>
+                                <dd>Avance de la conversión, así que no cierres la ventana.</dd>
                                 <dt>No se pudieron generar los documentos de estos registros: … <span>Arriba de la lista, en amarillo</span></dt>
-                                <dd>Esas filas fallaron. El registro 1 es la primera fila con datos de tu Excel. Revisa esas filas y vuelve a generar.</dd>
+                                <dd>Esas filas fallaron (el registro 1 es la primera fila con datos de tu Excel), así que revísalas y vuelve a generar.</dd>
                                 <dt>2 documentos se reemplazaron por tener el mismo nombre que otro. <span>Arriba de la lista, en amarillo</span></dt>
-                                <dd>Había nombres repetidos. Vuelve al paso 4 y elige otra columna.</dd>
+                                <dd>Había nombres repetidos, así que vuelve al paso 4 y elige otra columna.</dd>
                                 <dt>Ningún documento coincide con tu búsqueda. <span>Debajo del buscador</span></dt>
                                 <dd>Revisa lo que escribiste o borra la búsqueda.</dd>
-                                <dt>No pudimos mostrar este documento. Descárgalo para abrirlo en Word. <span>Vista previa</span></dt>
-                                <dd>La vista previa falló, pero el documento está bien. Descárgalo.</dd>
+                                <dt>No pudimos mostrar este documento, pero puedes descargarlo para abrirlo en Word. <span>Vista previa</span></dt>
+                                <dd>La vista previa falló, pero el documento está bien, así que descárgalo.</dd>
                             </dl>
                             <p>Los errores de la conversión a PDF están en <a href="#guia-errores-paso-5">Problemas y preguntas frecuentes</a>.</p>
 
                             <h4>Consejos</h4>
                             <ul>
                                 <li><strong>Abre dos o tres documentos</strong> con la vista previa antes de descargar todo el lote.</li>
-                                <li><strong>¿Necesitas cambiar algo?</strong> No hace falta empezar de nuevo: vuelve al paso que quieras, haz el cambio y genera otra vez en el paso 4.</li>
-                                <li><strong>¿Vas a hacer otro lote?</strong> Usa <strong>Empezar de nuevo</strong> para limpiar los archivos y las conexiones.</li>
+                                <li><strong>Si necesitas cambiar algo,</strong> no hace falta empezar de nuevo: vuelve al paso que quieras, haz el cambio y genera otra vez en el paso 4.</li>
+                                <li><strong>Si vas a hacer otro lote,</strong> usa <strong>Empezar de nuevo</strong> para limpiar los archivos y las conexiones.</li>
                             </ul>
                         </div>
                     </section>
@@ -1297,34 +1288,34 @@
                     <section class="guide-step" id="guia-problemas" hidden>
                         <h3 class="guide-step-title">Problemas y preguntas frecuentes</h3>
                         <div class="guide-body">
-                            <p>Cuando algo sale mal, la barra guía muestra <strong>Hay un problema por resolver</strong> y, debajo, qué pasó y qué hacer. Busca ese texto aquí.</p>
+                            <p>Cuando algo sale mal, la barra guía muestra <strong>Hay un problema por resolver</strong> y, debajo, qué pasó y qué hacer, así que busca ese texto aquí.</p>
 
                             <h4>Si el resultado no es el que esperabas</h4>
                             <dl class="guide-defs">
                                 <dt>Un dato no aparece en el documento: queda un espacio vacío</dt>
-                                <dd>La etiqueta estaba en amarillo en el paso 2, está en el encabezado o el pie de página, o la celda de esa fila está vacía. Revisa la vista previa del paso 2 y la del paso 3. Corrige la etiqueta en Word o llena la celda en Excel, vuelve a cargar el archivo y genera otra vez.</dd>
+                                <dd>La etiqueta estaba en amarillo en el paso 2, está en el encabezado o el pie de página, o la celda de esa fila está vacía, así que revisa la vista previa del paso 2 y la del paso 3, corrige la etiqueta en Word o llena la celda en Excel, vuelve a cargar el archivo y genera otra vez.</dd>
                                 <dt>En lugar de la fecha sale un número, como 46027</dt>
-                                <dd>La celda no tiene formato de fecha en Excel. Selecciona la columna, dale formato de <strong>Fecha</strong>, guarda y usa <strong>Cambiar Excel</strong>.</dd>
+                                <dd>La celda no tiene formato de fecha en Excel, así que selecciona la columna, dale formato de <strong>Fecha</strong>, guarda y usa <strong>Cambiar Excel</strong>.</dd>
                                 <dt>Un número sale sin puntos de miles, como 850000</dt>
-                                <dd>El formato del paso 3 es <strong>Como está en Excel</strong>. Cámbialo a <strong>Moneda</strong> o <strong>Miles</strong> y genera otra vez.</dd>
+                                <dd>El formato del paso 3 es <strong>Como está en Excel</strong>, así que cámbialo a <strong>Moneda</strong> o <strong>Miles</strong> y genera otra vez.</dd>
                                 <dt>Un código o una cédula sale con puntos, como 1.020.304</dt>
-                                <dd>El formato del paso 3 es <strong>Miles</strong> o <strong>Moneda</strong>. Cámbialo a <strong>Como está en Excel</strong>.</dd>
+                                <dd>El formato del paso 3 es <strong>Miles</strong> o <strong>Moneda</strong>, así que cámbialo a <strong>Como está en Excel</strong>.</dd>
                                 <dt>Hay menos documentos que filas</dt>
-                                <dd>Había nombres de archivo repetidos, alguna fila falló al generarse o había filas totalmente vacías. Lee el aviso amarillo de arriba en el paso 5. Si hay nombres repetidos, elige otra columna en el paso 4.</dd>
+                                <dd>Había nombres de archivo repetidos, alguna fila falló al generarse o había filas totalmente vacías, así que lee el aviso amarillo de arriba en el paso 5, y si hay nombres repetidos, elige otra columna en el paso 4.</dd>
                                 <dt>El ZIP no trae todos los documentos</dt>
-                                <dd>Varios documentos se llamaban igual y solo quedó el último. En el paso 4, elige una columna sin datos repetidos y genera otra vez.</dd>
+                                <dd>Varios documentos se llamaban igual y solo quedó el último, así que en el paso 4 elige una columna sin datos repetidos y genera otra vez.</dd>
                                 <dt>Cambié algo, pero los documentos siguen iguales</dt>
-                                <dd>Los cambios se aplican al generar. Vuelve al paso 4 y haz clic en <strong>Generar</strong>.</dd>
+                                <dd>Los cambios se aplican al generar, así que vuelve al paso 4 y haz clic en <strong>Generar</strong>.</dd>
                                 <dt>La vista previa se ve un poco distinta a Word</dt>
-                                <dd>La vista previa es aproximada. Abre un documento descargado en Word para comprobar el diseño final.</dd>
+                                <dd>La vista previa es aproximada, así que abre un documento descargado en Word para comprobar el diseño final.</dd>
                                 <dt>No se abre la ventana para elegir el archivo</dt>
-                                <dd>Cerraste el aviso de privacidad sin aceptarlo. Vuelve a hacer clic en la zona de carga, marca la casilla de aceptación y haz clic en <strong>Aceptar y continuar</strong>.</dd>
+                                <dd>Cerraste el aviso de privacidad sin aceptarlo, así que vuelve a hacer clic en la zona de carga, marca la casilla de aceptación y haz clic en <strong>Aceptar y continuar</strong>.</dd>
                                 <dt>No encuentro la descarga</dt>
-                                <dd>El navegador la guardó en <em>Descargas</em> o pidió permiso. Si descargas varios documentos uno por uno, el navegador puede preguntar si permites descargar varios archivos: acepta.</dd>
+                                <dd>El navegador la guardó en <em>Descargas</em> o pidió permiso, y si descargas varios documentos uno por uno, el navegador puede preguntar si permites descargar varios archivos: acepta.</dd>
                                 <dt>Cerré la página y perdí mi trabajo</dt>
-                                <dd>No estaba activado <strong>Guardar mi avance</strong>. Actívalo en el aviso de privacidad (enlace <strong>Leer el aviso de privacidad</strong> del paso 1). Los documentos generados nunca se guardan: descárgalos antes de cerrar.</dd>
+                                <dd>No estaba activado <strong>Guardar mi avance</strong>, así que <a href="#guia-retirar">borra los datos de este navegador</a> y, al cargar de nuevo un archivo, marca esa casilla en el aviso, pero recuerda que los documentos generados nunca se guardan: descárgalos antes de cerrar.</dd>
                                 <dt>Un paso del panel no se abre</dt>
-                                <dd>Está bloqueado hasta completar los anteriores. Haz clic en él: un aviso te dice qué falta.</dd>
+                                <dd>Está bloqueado hasta completar los anteriores, así que haz clic en él: un aviso te dice qué falta.</dd>
                             </dl>
 
                             <h4>Mensajes de error, paso por paso</h4>
@@ -1335,7 +1326,7 @@
                             <h5>Paso 3. Conexión</h5>
                             <dl class="guide-defs">
                                 <dt>N documentos tendrán este espacio en blanco.</dt>
-                                <dd>No es un error: esa columna tiene celdas vacías. Llénalas en Excel si no quieres espacios vacíos.</dd>
+                                <dd>No es un error: esa columna tiene celdas vacías, así que llénalas en Excel si no quieres espacios vacíos.</dd>
                                 <dt>Primero conecta N campos pendientes.</dt>
                                 <dd>Usa <strong>Ir al campo pendiente</strong> y elige la columna de cada etiqueta.</dd>
                             </dl>
@@ -1343,76 +1334,76 @@
                             <dl class="guide-defs">
                                 <dt>Rellena los campos obligatorios</dt>
                                 <dd>Elige la columna en <strong>¿Qué columna distingue cada archivo?</strong></dd>
-                                <dt>Hay nombres de archivo repetidos. Perderás N de tus M documentos…</dt>
+                                <dt>Hay nombres de archivo repetidos: perderás N de tus M documentos…</dt>
                                 <dd>Elige una columna sin datos repetidos.</dd>
-                                <dt>Quitaremos los caracteres que no se pueden usar en el nombre. Revisa el resultado.</dt>
+                                <dt>Quitaremos los caracteres que no se pueden usar en el nombre, así que revisa el resultado.</dt>
                                 <dd>No es un error: revisa el nombre en el Explorador.</dd>
-                                <dt>No se pudo generar ningún documento. Abre la plantilla en Word, revisa las etiquetas y vuelve a cargarla.</dt>
+                                <dt>No se pudo generar ningún documento, así que abre la plantilla en Word, revisa las etiquetas y vuelve a cargarla.</dt>
                                 <dd>Abre la plantilla en Word, borra y vuelve a escribir las etiquetas, guárdala y usa <strong>Cambiar plantilla</strong>.</dd>
                             </dl>
                             <h5 id="guia-errores-paso-5">Paso 5. Descarga</h5>
                             <dl class="guide-defs">
                                 <dt>No se pudieron generar los documentos de estos registros: …</dt>
-                                <dd>Revisa esas filas en el Excel. El registro 1 es la primera fila con datos.</dd>
+                                <dd>Revisa esas filas en el Excel (el registro 1 es la primera fila con datos).</dd>
                                 <dt>N documentos se reemplazaron por tener el mismo nombre que otro.</dt>
                                 <dd>En el paso 4, elige otra columna y genera otra vez.</dd>
-                                <dt>No pudimos mostrar este documento. Descárgalo para abrirlo en Word.</dt>
+                                <dt>No pudimos mostrar este documento, pero puedes descargarlo para abrirlo en Word.</dt>
                                 <dd>Descárgalo: el documento está bien, solo falló la vista previa.</dd>
-                                <dt>El ZIP sería demasiado grande. Genera los documentos en lotes más pequeños.</dt>
+                                <dt>El ZIP sería demasiado grande, así que genera los documentos en lotes más pequeños.</dt>
                                 <dd>Divide el Excel en partes y genera cada una por separado.</dd>
-                                <dt>No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.</dt>
+                                <dt>No pudimos conectar con el servidor, revisa tu conexión e inténtalo de nuevo.</dt>
                                 <dd>Revisa tu conexión a internet y vuelve a intentar el PDF.</dd>
                                 <dt>La conversión a PDF no está disponible en este momento.</dt>
                                 <dd>Descarga en Word y vuelve a intentar el PDF más tarde.</dd>
-                                <dt>No se pudo convertir a PDF. Espera un momento e inténtalo de nuevo.</dt>
-                                <dd>Espera un momento y vuelve a intentarlo. Si sigue fallando, descarga en Word.</dd>
+                                <dt>No se pudo convertir a PDF, espera un momento e inténtalo de nuevo.</dt>
+                                <dd>Espera un momento y vuelve a intentarlo, y si sigue fallando, descarga en Word.</dd>
                                 <dt>Acepta el aviso de privacidad vigente antes de convertir a PDF…</dt>
-                                <dd>Recarga la página. Si te pide el aviso, acéptalo.</dd>
+                                <dd>Recarga la página, y si te pide el aviso, acéptalo.</dd>
                                 <dt>El archivo supera el máximo de 25 MB.</dt>
-                                <dd>Ese documento es muy pesado para convertirlo. Reduce las imágenes de la plantilla.</dd>
-                                <dt>Ocurrió un error inesperado. Inténtalo de nuevo.</dt>
-                                <dd>Vuelve a intentar el PDF. Si se repite, recarga la página o descarga en Word.</dd>
+                                <dd>Ese documento es muy pesado para convertirlo, así que reduce las imágenes de la plantilla.</dd>
+                                <dt>Ocurrió un error inesperado, inténtalo de nuevo.</dt>
+                                <dd>Vuelve a intentar el PDF, y si se repite, recarga la página o descarga en Word.</dd>
                             </dl>
                             <h5>En cualquier paso</h5>
                             <dl class="guide-defs">
                                 <dt>Espera a que termine la tarea actual.</dt>
-                                <dd>La aplicación está leyendo, generando o convirtiendo. Espera a que termine.</dd>
-                                <dt>Está tardando un poco más, pero sigue en proceso. No cierres esta ventana.</dt>
+                                <dd>La aplicación está leyendo, generando o convirtiendo, así que espera a que termine.</dd>
+                                <dt>Está tardando un poco más, pero sigue en proceso, así que no cierres esta ventana.</dt>
                                 <dd>No es un error: espera sin cerrar la página.</dd>
                             </dl>
 
                             <h4>Preguntas frecuentes</h4>
                             <dl class="guide-defs">
                                 <dt>¿Cuánto cuesta?</dt>
-                                <dd>Nada. DocuMapper es gratis y no pide registro.</dd>
+                                <dd>Nada, DocuMapper es gratis y no pide registro.</dd>
                                 <dt>¿Tengo que instalar algo?</dt>
-                                <dd>No. Funciona en el navegador, en computador o en celular.</dd>
+                                <dd>No, funciona en el navegador, en computador o en celular.</dd>
                                 <dt>¿Mis archivos se suben a un servidor?</dt>
-                                <dd>Para generar los documentos de Word, no: todo ocurre en tu navegador. La única excepción es el PDF: cada documento se envía a ConvertAPI sin su nombre real, y solo después de que lo confirmas.</dd>
+                                <dd>Para generar los documentos de Word, no: todo ocurre en tu navegador, y la única excepción es el PDF: cada documento se envía a ConvertAPI sin su nombre real, y solo después de que lo confirmas.</dd>
                                 <dt>¿Puedo generar los PDF directamente?</dt>
-                                <dd>Los documentos siempre se generan primero en Word. En el paso 5 eliges si los descargas en Word o los conviertes a PDF.</dd>
+                                <dd>Los documentos siempre se generan primero en Word, y en el paso 5 eliges si los descargas en Word o los conviertes a PDF.</dd>
                                 <dt>¿Cuántos documentos puedo generar?</dt>
-                                <dd>No hay un límite fijo: depende de la memoria de tu equipo. Para lotes de más de 500 documentos, conviene dividir el Excel en partes.</dd>
+                                <dd>No hay un límite fijo: depende de la memoria de tu equipo, y para lotes de más de 500 documentos, conviene dividir el Excel en partes.</dd>
                                 <dt>¿Puedo cambiar la plantilla o el Excel a mitad del proceso?</dt>
-                                <dd>Sí. Vuelve al paso 1 o al 2 y usa <strong>Cambiar Excel</strong> o <strong>Cambiar plantilla</strong>. Las conexiones se conservan para las etiquetas y columnas que siguen existiendo. Después, genera otra vez en el paso 4.</dd>
+                                <dd>Sí, vuelve al paso 1 o al 2 y usa <strong>Cambiar Excel</strong> o <strong>Cambiar plantilla</strong>, que las conexiones se conservan para las etiquetas y columnas que siguen existiendo, y después genera otra vez en el paso 4.</dd>
                                 <dt>¿Qué pasa si una celda está vacía?</dt>
-                                <dd>Ese espacio queda en blanco en el documento de esa fila. El paso 3 te avisa cuántos documentos tendrán espacios en blanco.</dd>
+                                <dd>Ese espacio queda en blanco en el documento de esa fila, y el paso 3 te avisa cuántos documentos tendrán espacios en blanco.</dd>
                                 <dt>¿Puedo usar un Excel con varias hojas?</dt>
-                                <dd>Sí, pero solo se lee la <strong>primera hoja</strong>. Si tus datos están en otra, muévela al primer lugar o copia los datos.</dd>
+                                <dd>Sí, pero solo se lee la <strong>primera hoja</strong>, así que si tus datos están en otra, muévela al primer lugar o copia los datos.</dd>
                                 <dt>¿Puedo usar columnas con fórmulas?</dt>
-                                <dd>Sí. DocuMapper usa el resultado que Excel guardó en el archivo.</dd>
+                                <dd>Sí, DocuMapper usa el resultado que Excel guardó en el archivo.</dd>
                                 <dt>¿Qué formatos de número reconoce?</dt>
-                                <dd>Si en Excel la columna tiene formato de moneda ($, €, £ o ¥), de porcentaje o de miles, DocuMapper lo detecta y propone el formato equivalente en el paso 3. El formato <strong>Moneda</strong> siempre escribe el signo de pesos ($).</dd>
+                                <dd>Si en Excel la columna tiene formato de moneda ($, €, £ o ¥), de porcentaje o de miles, DocuMapper lo detecta y propone el formato equivalente en el paso 3, y el formato <strong>Moneda</strong> siempre escribe el signo de pesos ($).</dd>
                                 <dt>¿Puedo poner una imagen o una firma distinta en cada documento?</dt>
-                                <dd>Todavía no. Las imágenes de la plantilla salen iguales en todos los documentos.</dd>
+                                <dd>Todavía no, las imágenes de la plantilla salen iguales en todos los documentos.</dd>
                                 <dt>¿Puedo hacer una tabla con un número distinto de filas en cada documento?</dt>
-                                <dd>Todavía no. Cada fila del Excel produce un documento, así que no puede armar, por ejemplo, el detalle de compras de cada cliente.</dd>
+                                <dd>Todavía no, porque cada fila del Excel produce un documento, así que no puede armar, por ejemplo, el detalle de compras de cada cliente.</dd>
                                 <dt>¿Puedo poner etiquetas en el encabezado o el pie de página?</dt>
                                 <dd>No: solo se llenan las que están en el cuerpo del documento.</dd>
                                 <dt>¿Puedo retomar mi trabajo si cierro la página?</dt>
-                                <dd>Sí, si marcaste <strong>Guardar mi avance</strong> en el aviso de privacidad. Tu navegador guarda el avance hasta por 8 horas. Los documentos generados no se guardan, pero se vuelven a generar en segundos.</dd>
+                                <dd>Sí, si marcaste <strong>Guardar mi avance</strong> en el aviso de privacidad, porque así tu navegador guarda el avance hasta por 8 horas, y aunque los documentos generados no se guardan, se vuelven a generar en segundos.</dd>
                                 <dt>¿Funciona sin internet?</dt>
-                                <dd>Necesitas internet para abrir la página y para convertir a PDF. Una vez abierta, los documentos de Word se generan en tu navegador.</dd>
+                                <dd>Necesitas internet para abrir la página y para convertir a PDF, pero una vez abierta, los documentos de Word se generan en tu navegador.</dd>
                             </dl>
                         </div>
                     </section>
@@ -1423,63 +1414,63 @@
                             <p>Las palabras que usa DocuMapper, en orden alfabético.</p>
                             <dl class="guide-defs">
                                 <dt>Atrás</dt>
-                                <dd>Botón de la barra guía que vuelve al paso anterior sin perder lo que hiciste. Aparece desde el paso 2. <a href="#guia-barra-guia">Ver más</a></dd>
+                                <dd>Botón de la barra guía que vuelve al paso anterior sin perder lo que hiciste, y aparece desde el paso 2. <a href="#guia-barra-guia">Ver más</a></dd>
                                 <dt>Avance guardado</dt>
-                                <dd>Copia de tu trabajo (hoja de cálculo, plantilla, conexiones y nombres) que el navegador guarda hasta por 8 horas, si lo autorizas en el aviso de privacidad. No incluye los documentos generados. <a href="#guia-avance">Ver más</a></dd>
+                                <dd>Copia de tu trabajo (hoja de cálculo, plantilla, conexiones y nombres) que el navegador guarda hasta por 8 horas, si lo autorizas en el aviso de privacidad, pero no incluye los documentos generados. <a href="#guia-avance">Ver más</a></dd>
                                 <dt>Aviso de privacidad</dt>
-                                <dd>Ventana que explica qué pasa con tus archivos. Se abre antes de cargar el primero y hay que aceptarla para continuar. <a href="#guia-aviso">Ver más</a></dd>
+                                <dd>Ventana que explica qué pasa con tus archivos, se abre antes de cargar el primero y hay que aceptarla para continuar. <a href="#guia-aviso">Ver más</a></dd>
                                 <dt>Barra guía</dt>
-                                <dd>La franja de abajo. Dice qué hacer ahora y tiene el botón que lo hace, además de <strong>Atrás</strong> y <strong>Empezar de nuevo</strong>. <a href="#guia-barra-guia">Ver más</a></dd>
+                                <dd>La franja de abajo, que dice qué hacer ahora y tiene el botón que lo hace, además de <strong>Atrás</strong> y <strong>Empezar de nuevo</strong>. <a href="#guia-barra-guia">Ver más</a></dd>
                                 <dt>Botón principal</dt>
-                                <dd>El botón de la derecha en la barra guía. Siempre hace la siguiente acción. Verde si puedes seguir, azul si hay algo por hacer y gris si está apagado. <a href="#guia-barra-guia">Ver más</a></dd>
+                                <dd>El botón de la derecha en la barra guía, que siempre hace la siguiente acción: verde si puedes seguir, azul si hay algo por hacer y gris si está apagado. <a href="#guia-barra-guia">Ver más</a></dd>
                                 <dt>Campo</dt>
-                                <dd>Cada etiqueta de la plantilla vista en el paso 3, donde se conecta con una columna. <em>6 de 6 campos conectados</em> quiere decir que todas las etiquetas tienen su columna. <a href="#guia-paso-3">Ver más</a></dd>
+                                <dd>Cada etiqueta de la plantilla vista en el paso 3, donde se conecta con una columna, así que <em>6 de 6 campos conectados</em> quiere decir que todas las etiquetas tienen su columna. <a href="#guia-paso-3">Ver más</a></dd>
                                 <dt>Campo pendiente</dt>
-                                <dd>Etiqueta que todavía no tiene una columna conectada. El botón <strong>Ir al campo pendiente</strong> te lleva a ella. <a href="#guia-paso-3">Ver más</a></dd>
+                                <dd>Etiqueta que todavía no tiene una columna conectada, y el botón <strong>Ir al campo pendiente</strong> te lleva a ella. <a href="#guia-paso-3">Ver más</a></dd>
                                 <dt>Cara PDF y cara Word</dt>
-                                <dd>Las dos caras de cada documento en el paso 5. La cara Word es la que ves al llegar; la cara PDF aparece con <strong>Ver en PDF</strong> y desde ella se convierte ese documento. <a href="#guia-caras">Ver más</a></dd>
+                                <dd>Las dos caras de cada documento en el paso 5: la cara Word es la que ves al llegar; la cara PDF aparece con <strong>Ver en PDF</strong> y desde ella se convierte ese documento. <a href="#guia-caras">Ver más</a></dd>
                                 <dt>Celda vacía</dt>
-                                <dd>Celda sin dato en la hoja de cálculo. Está permitida: ese espacio queda en blanco en el documento. En la tabla del paso 1 dice <em>Vacío</em> y en la vista previa del paso 3, <em>en blanco</em>. <a href="#guia-vista-previa">Ver más</a></dd>
+                                <dd>Celda sin dato en la hoja de cálculo, que está permitida: ese espacio queda en blanco en el documento, y en la tabla del paso 1 dice <em>Vacío</em> y en la vista previa del paso 3, <em>en blanco</em>. <a href="#guia-vista-previa">Ver más</a></dd>
                                 <dt>Columna</dt>
-                                <dd>Cada columna de la hoja de cálculo. Su nombre es el que está en la fila 1, como <code>Nombre</code> o <code>Valor</code>. <a href="#guia-paso-1">Ver más</a></dd>
+                                <dd>Cada columna de la hoja de cálculo, cuyo nombre es el que está en la fila 1, como <code>Nombre</code> o <code>Valor</code>. <a href="#guia-paso-1">Ver más</a></dd>
                                 <dt>Columna que distingue cada archivo</dt>
-                                <dd>La columna cuyo dato va al final del nombre de cada archivo. Es obligatoria y conviene que no tenga datos repetidos. <a href="#guia-paso-4">Ver más</a></dd>
+                                <dd>La columna cuyo dato va al final del nombre de cada archivo, es obligatoria y conviene que no tenga datos repetidos. <a href="#guia-paso-4">Ver más</a></dd>
                                 <dt>Conexión</dt>
-                                <dd>La unión entre una etiqueta de Word y una columna de Excel: indica qué dato llena cada etiqueta. También se le dice <em>mapeo</em>. Es el nombre del paso 3 en el panel. <a href="#guia-paso-3">Ver más</a></dd>
+                                <dd>La unión entre una etiqueta de Word y una columna de Excel: indica qué dato llena cada etiqueta, también se le dice <em>mapeo</em>, y es el nombre del paso 3 en el panel. <a href="#guia-paso-3">Ver más</a></dd>
                                 <dt>ConvertAPI</dt>
-                                <dd>Servicio externo, fuera de Colombia, que convierte los documentos de Word a PDF. Solo recibe documentos si pides PDF y confirmas el envío. <a href="#guia-pdf">Ver más</a></dd>
+                                <dd>Servicio externo, fuera de Colombia, que convierte los documentos de Word a PDF, y solo recibe documentos si pides PDF y confirmas el envío. <a href="#guia-pdf">Ver más</a></dd>
                                 <dt>CSV y TSV</dt>
-                                <dd>Archivos de texto con datos en tabla, separados por comas o punto y coma (.csv) o por tabulaciones (.tsv). DocuMapper los lee igual que un Excel. <a href="#guia-paso-1">Ver más</a></dd>
+                                <dd>Archivos de texto con datos en tabla, separados por comas o punto y coma (.csv) o por tabulaciones (.tsv), que DocuMapper lee igual que un Excel. <a href="#guia-paso-1">Ver más</a></dd>
                                 <dt>Cuerpo del documento</dt>
-                                <dd>La parte principal de la hoja de Word, sin el encabezado ni el pie de página. Las etiquetas deben estar ahí, en texto o en tablas. <a href="#guia-etiquetas">Ver más</a></dd>
+                                <dd>La parte principal de la hoja de Word, sin el encabezado ni el pie de página, donde deben estar las etiquetas, en texto o en tablas. <a href="#guia-etiquetas">Ver más</a></dd>
                                 <dt>DOCX</dt>
-                                <dd>El formato de los documentos de Word desde 2007. La plantilla debe estar en .docx; los documentos generados también lo están. <a href="#guia-paso-2">Ver más</a></dd>
+                                <dd>El formato de los documentos de Word desde 2007, así que la plantilla debe estar en .docx; los documentos generados también lo están. <a href="#guia-paso-2">Ver más</a></dd>
                                 <dt>Empezar de nuevo</dt>
-                                <dd>Botón que borra el Excel, la plantilla, las conexiones, los documentos generados y el avance guardado, y vuelve al paso 1. Antes pide confirmación. No toca los archivos de tu equipo. <a href="#guia-empezar-de-nuevo">Ver más</a></dd>
+                                <dd>Botón que borra el Excel, la plantilla, las conexiones, los documentos generados y el avance guardado, y vuelve al paso 1, pero antes pide confirmación y no toca los archivos de tu equipo. <a href="#guia-empezar-de-nuevo">Ver más</a></dd>
                                 <dt>Encabezado y pie de página</dt>
-                                <dd>Las zonas de arriba y de abajo de cada página de Word. Las etiquetas que están ahí <strong>no</strong> se llenan. <a href="#guia-etiquetas">Ver más</a></dd>
+                                <dd>Las zonas de arriba y de abajo de cada página de Word, y las etiquetas que están ahí <strong>no</strong> se llenan. <a href="#guia-etiquetas">Ver más</a></dd>
                                 <dt>Etiqueta</dt>
-                                <dd>Palabra entre llaves en la plantilla, como <code>{Nombre}</code>, que marca dónde va un dato. Al generar, se reemplaza por el dato de la fila. También se le dice <em>marcador</em> o <em>placeholder</em>. <a href="#guia-etiquetas">Ver más</a></dd>
+                                <dd>Palabra entre llaves en la plantilla, como <code>{Nombre}</code>, que marca dónde va un dato, y al generar, se reemplaza por el dato de la fila, también se le dice <em>marcador</em> o <em>placeholder</em>. <a href="#guia-etiquetas">Ver más</a></dd>
                                 <dt>Etiqueta amarilla</dt>
-                                <dd>En la vista previa del paso 2, etiqueta resaltada en amarillo con subrayado ondulado. Está mal escrita y <strong>no</strong> se llenará: quedará vacía en todos los documentos. <a href="#guia-etiqueta-amarilla">Ver más</a></dd>
+                                <dd>En la vista previa del paso 2, etiqueta resaltada en amarillo con subrayado ondulado, que <strong>no</strong> se llenará porque está mal escrita o solo está en el encabezado o el pie de página: quedará vacía en todos los documentos, y la barra guía dice cuál es. <a href="#guia-etiqueta-amarilla">Ver más</a></dd>
                                 <dt>Etiqueta azul</dt>
                                 <dd>En la vista previa del paso 2, etiqueta bien escrita que se llenará con tus datos. <a href="#guia-paso-2">Ver más</a></dd>
                                 <dt>Explorador de archivos</dt>
-                                <dd>En el paso 4, la ventana <em>Así se llamarán tus Archivos</em>. Imita la carpeta de Windows para mostrar cómo quedarán los nombres. <a href="#guia-paso-4">Ver más</a></dd>
+                                <dd>En el paso 4, la ventana <em>Así se llamarán tus Archivos</em>, que imita la carpeta de Windows para mostrar cómo quedarán los nombres. <a href="#guia-paso-4">Ver más</a></dd>
                                 <dt>Fila</dt>
-                                <dd>Cada fila de la hoja de cálculo. La fila 1 tiene los nombres de las columnas; cada una de las siguientes produce un documento. <a href="#guia-paso-1">Ver más</a></dd>
+                                <dd>Cada fila de la hoja de cálculo, donde la fila 1 tiene los nombres de las columnas; cada una de las siguientes produce un documento. <a href="#guia-paso-1">Ver más</a></dd>
                                 <dt>Formato</dt>
-                                <dd>Cómo se escribe un número en el documento. Se elige en el paso 3, solo en columnas con números: <strong>Como está en Excel</strong>, <strong>Moneda</strong>, <strong>Miles</strong> o <strong>Porcentaje</strong>. <a href="#guia-formatos">Ver más</a></dd>
+                                <dd>Cómo se escribe un número en el documento, y se elige en el paso 3, solo en columnas con números: <strong>Como está en Excel</strong>, <strong>Moneda</strong>, <strong>Miles</strong> o <strong>Porcentaje</strong>. <a href="#guia-formatos">Ver más</a></dd>
                                 <dt>Generar</dt>
-                                <dd>Crear todos los documentos, uno por fila, en tu navegador. Es el botón principal del paso 4. <a href="#guia-paso-4">Ver más</a></dd>
+                                <dd>Crear todos los documentos, uno por fila, en tu navegador, y es el botón principal del paso 4. <a href="#guia-paso-4">Ver más</a></dd>
                                 <dt>Guía de uso</dt>
-                                <dd>Esta guía. Se abre en una ventana grande, en la sección del paso en que estás, y trae los archivos de ejemplo. <a href="#guia-herramientas">Ver más</a></dd>
+                                <dd>Esta guía, que se abre en una ventana grande, en la sección del paso en que estás, y trae los archivos de ejemplo. <a href="#guia-herramientas">Ver más</a></dd>
                                 <dt>Hiciste cambios</dt>
-                                <dd>Aviso de que cambiaste algo después de generar. Los documentos anteriores se descartan y hay que generar otra vez. <a href="#guia-paso-4">Ver más</a></dd>
+                                <dd>Aviso de que cambiaste algo después de generar, porque los documentos anteriores se descartan y hay que generar otra vez. <a href="#guia-paso-4">Ver más</a></dd>
                                 <dt>Hoja de cálculo</dt>
-                                <dd>El archivo con tus datos: Excel, LibreOffice, Numbers, CSV o TSV. DocuMapper lee solo la primera hoja del libro. <a href="#guia-paso-1">Ver más</a></dd>
+                                <dd>El archivo con tus datos: Excel, LibreOffice, Numbers, CSV o TSV, aunque DocuMapper lee solo la primera hoja del libro. <a href="#guia-paso-1">Ver más</a></dd>
                                 <dt>Llaves</dt>
-                                <dd>Los signos <code>{</code> y <code>}</code>. Encierran cada etiqueta. Si no las encuentras en tu teclado, cópialas de esta guía. <a href="#guia-etiquetas">Ver más</a></dd>
+                                <dd>Los signos <code>{</code> y <code>}</code>, que encierran cada etiqueta, y si no las encuentras en tu teclado, cópialas de esta guía. <a href="#guia-etiquetas">Ver más</a></dd>
                                 <dt>Lote</dt>
                                 <dd>El conjunto de documentos que se generan juntos, uno por cada fila de la hoja de cálculo.</dd>
                                 <dt>Mes</dt>
@@ -1487,35 +1478,35 @@
                                 <dt>Miles</dt>
                                 <dd>Formato que agrega puntos de miles y coma decimal, sin signo de pesos: <code>1.500,50</code>. <a href="#guia-formatos">Ver más</a></dd>
                                 <dt>Modo oscuro</dt>
-                                <dd>Colores oscuros para la aplicación. Se activa y se desactiva desde la barra lateral; el navegador recuerda tu elección. <a href="#guia-herramientas">Ver más</a></dd>
+                                <dd>Colores oscuros para la aplicación, se activan y se desactivan desde la barra lateral; el navegador recuerda tu elección. <a href="#guia-herramientas">Ver más</a></dd>
                                 <dt>Moneda</dt>
                                 <dd>Formato con signo de pesos, puntos de miles y coma decimal: <code>$ 1.500,50</code>. <a href="#guia-formatos">Ver más</a></dd>
                                 <dt>Nombre repetido</dt>
-                                <dd>Cuando dos documentos se llamarían igual. Solo se conserva el último, así que DocuMapper te avisa cuántos se perderían. No importan las mayúsculas: <code>Ana</code> y <code>ana</code> se consideran iguales. <a href="#guia-nombres-repetidos">Ver más</a></dd>
+                                <dd>Cuando dos documentos se llamarían igual, porque solo se conserva el último, así que DocuMapper te avisa cuántos se perderían, y no importan las mayúsculas: <code>Ana</code> y <code>ana</code> se consideran iguales. <a href="#guia-nombres-repetidos">Ver más</a></dd>
                                 <dt>Panel de pasos</dt>
-                                <dd>La lista de los cinco pasos, a la izquierda (arriba en el celular). Muestra en qué vas y te lleva a cualquier paso abierto. <a href="#guia-panel-de-pasos">Ver más</a></dd>
+                                <dd>La lista de los cinco pasos, a la izquierda (arriba en el celular), que muestra en qué vas y te lleva a cualquier paso abierto. <a href="#guia-panel-de-pasos">Ver más</a></dd>
                                 <dt>Paso bloqueado</dt>
-                                <dd>Paso con el círculo punteado. No se puede abrir hasta completar los anteriores; al hacer clic, te dice qué falta. <a href="#guia-panel-de-pasos">Ver más</a></dd>
+                                <dd>Paso con el círculo punteado, que no se puede abrir hasta completar los anteriores; al hacer clic, te dice qué falta. <a href="#guia-panel-de-pasos">Ver más</a></dd>
                                 <dt>PDF</dt>
-                                <dd>Formato de documento que se ve igual en cualquier equipo y no se edita fácilmente. DocuMapper lo crea a partir del Word, con ConvertAPI. <a href="#guia-pdf">Ver más</a></dd>
+                                <dd>Formato de documento que se ve igual en cualquier equipo y no se edita fácilmente, y DocuMapper lo crea a partir del Word, con ConvertAPI. <a href="#guia-pdf">Ver más</a></dd>
                                 <dt>Plantilla</dt>
-                                <dd>El documento de Word que sirve de molde. Todos los documentos generados tienen su diseño. <a href="#guia-paso-2">Ver más</a></dd>
+                                <dd>El documento de Word que sirve de molde, así que todos los documentos generados tienen su diseño. <a href="#guia-paso-2">Ver más</a></dd>
                                 <dt>Porcentaje</dt>
-                                <dd>Formato que escribe el número como porcentaje con dos decimales. Acepta <code>0.25</code> o <code>25</code>; los dos quedan <code>25,00%</code>. <a href="#guia-formatos">Ver más</a></dd>
+                                <dd>Formato que escribe el número como porcentaje con dos decimales, y acepta <code>0.25</code> o <code>25</code>; los dos quedan <code>25,00%</code>. <a href="#guia-formatos">Ver más</a></dd>
                                 <dt>Primera hoja</dt>
-                                <dd>La primera pestaña del libro de Excel, abajo a la izquierda. Es la única que DocuMapper lee. <a href="#guia-paso-1">Ver más</a></dd>
+                                <dd>La primera pestaña del libro de Excel, abajo a la izquierda, y es la única que DocuMapper lee. <a href="#guia-paso-1">Ver más</a></dd>
                                 <dt>Registro</dt>
-                                <dd>Una fila con datos de la hoja de cálculo. El registro 1 es la primera fila después de los nombres de las columnas. <a href="#guia-errores-paso-5">Ver más</a></dd>
+                                <dd>Una fila con datos de la hoja de cálculo, donde el registro 1 es la primera fila después de los nombres de las columnas. <a href="#guia-errores-paso-5">Ver más</a></dd>
                                 <dt>Sugerida por su nombre</dt>
-                                <dd>Conexión que DocuMapper hizo sola porque la etiqueta y la columna tienen el mismo nombre. Conviene revisarla. <a href="#guia-paso-3">Ver más</a></dd>
+                                <dd>Conexión que DocuMapper hizo sola porque la etiqueta y la columna tienen el mismo nombre, y conviene revisarla. <a href="#guia-paso-3">Ver más</a></dd>
                                 <dt>Texto inicial</dt>
-                                <dd>Parte opcional al comienzo del nombre de todos los archivos, como <code>Informe_supervision</code>. También se le dice <em>prefijo</em>. <a href="#guia-paso-4">Ver más</a></dd>
+                                <dd>Parte opcional al comienzo del nombre de todos los archivos, como <code>Informe_supervision</code>, también se le dice <em>prefijo</em>. <a href="#guia-paso-4">Ver más</a></dd>
                                 <dt>Titular de los datos</dt>
-                                <dd>La persona a la que pertenecen los datos de una fila, por ejemplo la persona cuyo nombre aparece en ella. Tu organización necesita su autorización para usar esos datos. <a href="#guia-aviso">Ver más</a></dd>
+                                <dd>La persona a la que pertenecen los datos de una fila, por ejemplo la persona cuyo nombre aparece en ella, y tu organización necesita su autorización para usar esos datos. <a href="#guia-aviso">Ver más</a></dd>
                                 <dt>Vista previa</dt>
-                                <dd>Imagen aproximada de un documento dentro de la aplicación. En el paso 2 muestra la plantilla; en el paso 3, la plantilla con los datos; en el paso 5, cada documento generado. <a href="#guia-vista-previa">Ver más</a></dd>
+                                <dd>Imagen aproximada de un documento dentro de la aplicación: en el paso 2 muestra la plantilla; en el paso 3, la plantilla con los datos; en el paso 5, cada documento generado. <a href="#guia-vista-previa">Ver más</a></dd>
                                 <dt>ZIP</dt>
-                                <dd>Archivo comprimido que reúne varios archivos en uno. Para ver los documentos, ábrelo o usa <em>Extraer todo</em> en Windows. <a href="#guia-paso-5">Ver más</a></dd>
+                                <dd>Archivo comprimido que reúne varios archivos en uno, así que para ver los documentos, ábrelo o usa <em>Extraer todo</em> en Windows. <a href="#guia-paso-5">Ver más</a></dd>
                             </dl>
                         </div>
                     </section>
@@ -1523,7 +1514,7 @@
                     <section class="guide-step" id="guia-ejemplos" hidden>
                         <h3 class="guide-step-title">Archivos para practicar</h3>
                         <div class="guide-body">
-                            <p>Tienen datos ficticios, así que puedes probar sin usar los tuyos. Las animaciones de esta guía se grabaron con estos mismos archivos: 8 filas y 6 etiquetas.</p>
+                            <p>Tienen datos ficticios, así que puedes probar sin usar los tuyos, y las animaciones de esta guía se grabaron con estos mismos archivos: 8 filas y 6 etiquetas.</p>
                             <p class="sample-links">
                                 <a class="sample-link" href="assets/ejemplos/ejemplo-datos.xlsx" download><i class="bi bi-download" aria-hidden="true"></i> Excel de ejemplo</a>
                                 <a class="sample-link" href="assets/ejemplos/ejemplo-plantilla.docx" download><i class="bi bi-download" aria-hidden="true"></i> Plantilla de ejemplo</a>
@@ -1570,7 +1561,7 @@
             <div class="modal-content">
                 <div class="modal-body">
                     <h2 id="resetTitle">¿Empezar de nuevo?</h2>
-                    <p class="modal-warning" id="resetText">Se borrará lo que hiciste aquí: el Excel y la plantilla que cargaste, las conexiones y los documentos generados. Tus archivos guardados en el equipo no se tocan.</p>
+                    <p class="modal-warning" id="resetText">Se borrará lo que hiciste aquí: el Excel y la plantilla que cargaste, las conexiones y los documentos generados, pero tus archivos guardados en el equipo no se tocan.</p>
                     <div class="modal-actions">
                         <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Seguir aquí</button>
                         <button type="button" class="btn btn-main btn-danger-main" id="confirmReset" data-bs-dismiss="modal">Aceptar</button>
@@ -1673,13 +1664,13 @@
                     <div class="aviso-autorizacion" id="avisoAutorizacion">
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="privacyAccept">
-                            <label class="form-check-label" for="privacyAccept">Acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos</a> y declaro que mi organización tiene autorización de los titulares para tratar los datos personales de los archivos que cargue.</label>
+                            <label class="form-check-label" for="privacyAccept">Acepto la <a href="privacidad.html">política de tratamiento de datos</a> y declaro que mi organización tiene autorización de los titulares para tratar los datos personales de los archivos que cargue.</label>
                         </div>
                     </div>
                     <!-- Ya aceptado, la casilla se oculta: este mensaje lleva el enlace a la política -->
                     <p class="privacy-accepted" id="privacyAccepted" hidden>
                         <i class="bi bi-check-circle" aria-hidden="true"></i>
-                        <span>Aceptaste la <a href="privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos</a> el <span id="privacyAcceptedDate"></span></span>
+                        <span>Aceptaste la <a href="privacidad.html">política de tratamiento de datos</a> el <span id="privacyAcceptedDate"></span></span>
                     </p>
                     <!-- Casilla opcional del avance guardado. Con el aviso ya aceptado, se aplica al instante -->
                     <div class="form-check privacy-keep">
@@ -1704,10 +1695,10 @@
                 <div class="modal-body">
                     <h2 id="pdfTitle">¿Enviar tus documentos para crear los PDF?</h2>
                     <div id="pdfText">
-                        <p>Para convertirlos, cada documento se envía a ConvertAPI, un servicio externo fuera de Colombia. Viaja sin su nombre real y, según ConvertAPI, lo convierte en memoria sin guardarlo. Nuestro servidor no conserva copias.</p>
+                        <p>Para convertirlos, cada documento se envía sin su nombre real a ConvertAPI, un servicio externo fuera de Colombia que, según informa, lo convierte en memoria sin guardarlo, y nuestro servidor tampoco conserva copias.</p>
                         <p>Si prefieres que no salgan de tu equipo, descárgalos en Word.</p>
                     </div>
-                    <p class="hint"><a href="privacidad.html" target="_blank" rel="noopener">Nuestra política de tratamiento de datos</a> · <a href="https://www.convertapi.com/static/docs/compliance/CONVERTAPI_PRIVACY_POLICY_AND_DATA_PROCESSING_TERMS.pdf" target="_blank" rel="noopener noreferrer">Política de privacidad de ConvertAPI</a> (en inglés)</p>
+                    <p class="hint"><a href="privacidad.html">Nuestra política de tratamiento de datos</a> · <a href="https://www.convertapi.com/static/docs/compliance/CONVERTAPI_PRIVACY_POLICY_AND_DATA_PROCESSING_TERMS.pdf" target="_blank" rel="noopener noreferrer">Política de privacidad de ConvertAPI</a> (en inglés)</p>
                     <div class="modal-actions">
                         <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancelar</button>
                         <button type="button" class="btn btn-main btn-pdf" id="confirmPdf" data-bs-dismiss="modal">Enviar y convertir</button>
@@ -1716,6 +1707,16 @@
             </div>
         </div>
     </div>
+
+    <!-- Política de tratamiento de datos dentro de la app. features/privacy/policy-viewer.js trae el texto
+         de privacidad.html: se escribe solo allí -->
+    <dialog class="policy-viewer" id="policyViewer" aria-labelledby="policyViewerTitle">
+        <div class="policy-viewer-header">
+            <h2 id="policyViewerTitle">Política de privacidad</h2>
+            <button type="button" class="btn-close" id="policyViewerClose" aria-label="Cerrar la política"></button>
+        </div>
+        <div class="policy-viewer-body" id="policyViewerBody" tabindex="0"></div>
+    </dialog>
 
     <div class="toast-container toast-dock position-fixed">
         <div id="liveToast" class="toast" role="status" aria-live="polite" aria-atomic="true">

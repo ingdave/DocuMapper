@@ -68,7 +68,7 @@ export function crearZip(entradas, fecha = new Date()) {
 
     const tamanoCentral = central.reduce((suma, parte) => suma + parte.byteLength, 0);
     if (entradas.length > 0xffff || posicion + tamanoCentral > 0xffffffff) {
-        throw new Error('El ZIP sería demasiado grande. Genera los documentos en lotes más pequeños.');
+        throw new Error('El ZIP sería demasiado grande, así que genera los documentos en lotes más pequeños.');
     }
 
     const fin = new DataView(new ArrayBuffer(22));

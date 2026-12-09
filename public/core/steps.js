@@ -15,7 +15,7 @@ export const STEPS = {
         guide: guideExcel
     },
     2: {
-        title: 'Carga tu plantilla', info: 'Revisa que cada una esté en el cuerpo del documento, entre llaves y sin espacios. ¿Falta alguna? Guarda el Word y vuelve a cargarlo.', plainInfo: true,
+        title: 'Carga tu plantilla', info: 'Revisa que cada una esté en el cuerpo del documento, entre llaves y sin espacios, y si falta alguna, guarda el Word y vuelve a cargarlo.', plainInfo: true,
         guide: guideWord, render: fitWordPages
     },
     3: {

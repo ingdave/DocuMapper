@@ -9,7 +9,7 @@ function getGuide() {
         return {
             tone: 'todo',
             title: state.busy.title,
-            text: state.busy.slow ? 'Está tardando un poco más, pero sigue en proceso. No cierres esta ventana.' : 'No cierres esta ventana.',
+            text: state.busy.slow ? 'Está tardando un poco más, pero sigue en proceso, así que no cierres esta ventana.' : 'No cierres esta ventana.',
             action: 'Procesando'
         };
     }

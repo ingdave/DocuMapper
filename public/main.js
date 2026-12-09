@@ -21,10 +21,12 @@ import { initDownload } from './features/download/download.js';
 import { initHelp } from './features/help/help.js';
 import { initPrivacy } from './features/privacy/privacy.js';
 import { initPrivacyMotion } from './features/privacy/privacy-motion.js';
+import { initPolicyViewer } from './features/privacy/policy-viewer.js';
 import { initThemeMotion } from './features/theme/theme-motion.js';
 
 initStageScrollbar();
 initPrivacy();
+initPolicyViewer();
 initData();
 initTemplate();
 initFileDrop();

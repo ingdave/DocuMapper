@@ -1,4 +1,4 @@
-/* ===== Página de la política (privacidad.html): texto largo en Google Sans, como el aviso ===== */
+/* ===== Política: su página (privacidad.html) y el visor dentro de la app. Texto largo en Google Sans, como el aviso ===== */
 
 .policy-page {
     --privacy-font: "Google Sans", var(--body);
@@ -141,13 +141,102 @@
     font-weight: 500;
 }
 
-.policy-status {
-    margin-top: .75rem;
-    color: var(--success-text);
+/* «Borrar» y, a su lado, el aviso de «Datos borrados»; si no caben, el aviso pasa abajo */
+.policy-clear {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+}
+
+.policy .policy-cleared {
+    margin: 0;
+    padding-block: .5rem;
+}
+
+/* «Borrar»: la caneca se sacude al pasar el puntero o al llegar con el teclado */
+#clearBrowserData .bi-trash3 {
+    transform-origin: 50% 90%;
+}
+
+#clearBrowserData:hover .bi-trash3,
+#clearBrowserData:focus-visible .bi-trash3 {
+    animation: trash-shake .6s var(--ease);
+}
+
+@keyframes trash-shake {
+    20% { transform: rotate(-18deg) scale(1.15); }
+    40% { transform: rotate(14deg) scale(1.15); }
+    60% { transform: rotate(-9deg) scale(1.1); }
+    80% { transform: rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #clearBrowserData .bi-trash3 {
+        animation: none !important;
+    }
 }
 
 .policy-back {
     margin-top: 2.5rem;
+}
+
+/* Visor dentro de la app (policy-viewer.js): ocupa el 95 % de la pantalla, con el título fijo y el texto desplazable */
+.policy-viewer {
+    --privacy-font: "Google Sans", var(--body);
+    width: 95vw;
+    max-width: none;
+    height: 95vh;
+    height: 95dvh;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--panel);
+    color: var(--ink);
+    font-family: var(--privacy-font);
+    box-shadow: 0 1rem 3rem var(--shadow);
+}
+
+.policy-viewer[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.policy-viewer::backdrop {
+    background: rgb(0 0 0 / .6);
+}
+
+.policy-viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .875rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.policy-viewer-header h2 {
+    font-family: var(--privacy-font);
+    font-weight: 500;
+}
+
+.policy-viewer-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.policy-viewer-status {
+    padding: 1.5rem;
+    color: var(--ink-soft);
+}
+
+:root[data-theme="dark"] .policy-viewer .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
 }
 
 @media (max-width: 575.98px) {

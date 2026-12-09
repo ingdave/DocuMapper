@@ -5,17 +5,14 @@
     max-width: 34rem;
 }
 
-/* La columna del formulario mide lo mismo que él: el Explorador queda junto a los campos
-   y ocupa el resto del ancho */
-@media (min-width: 1101px) {
-    #step4 .split-work {
-        grid-template-columns: minmax(0, 34rem) minmax(17rem, 1fr);
-    }
+/* Una sola columna: primero el formulario y debajo el Explorador, con el mismo ancho */
+#step4 .split-work {
+    grid-template-columns: minmax(0, 34rem);
 }
 
-/* El panel de la derecha va sin fondo ni relleno: «Así se llamarán tus Archivos»
-   queda a la misma altura que la primera pregunta del formulario */
+/* «Así se llamarán tus Archivos» va sin fondo ni relleno, y se desplaza con la página */
 #step4 .preview {
+    position: static;
     padding: 0;
     background: none;
 }

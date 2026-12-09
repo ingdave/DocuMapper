@@ -43,13 +43,15 @@ test('la política se publica con las cabeceras de seguridad y todos sus archivo
   assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)[^>]*>/);
 });
 
-test('la política está a un clic desde cualquier paso, en escritorio y en celular, y se abre en otra pestaña', () => {
+test('la política está a un clic desde cualquier paso, en escritorio y en celular, y se abre dentro de la app', () => {
   const barraLateral = app.slice(app.indexOf('class="sidebar-foot"'), app.indexOf('</aside>'));
   const creditosCelular = app.slice(app.indexOf('class="credit credit-stage"'));
   for (const zona of [barraLateral, creditosCelular]) assert.match(zona, /href="privacidad\.html"/);
+  // Sin otra pestaña: los muestra el visor (features/privacy/policy-viewer.js)
   for (const enlace of app.match(/<a\b[^>]*href="privacidad\.html"[^>]*>/g)) {
-    assert.match(enlace, /target="_blank"/, enlace);
+    assert.doesNotMatch(enlace, /target=/, enlace);
   }
+  assert.match(app, /<dialog\b[^>]*id="policyViewer"/);
   // Desde el aviso de privacidad y desde el diálogo del PDF
   for (const id of ['privacyModal', 'pdfModal']) {
     const inicio = app.indexOf(`id="${id}"`);

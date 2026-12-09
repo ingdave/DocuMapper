@@ -52,7 +52,6 @@ Además, ten en cuenta:
 |---|---|---|
 | **Arrastra aquí tu Excel** (zona de carga) | Centro, antes de cargar | Abre la ventana para elegir el archivo. También recibe el archivo si lo sueltas encima. En el celular dice **Toca para elegir tu Excel**. |
 | **Descargar Excel de ejemplo** | Debajo de la zona de carga | Descarga una hoja con datos ficticios para practicar |
-| **Leer el aviso de privacidad** | Al final, debajo del ejemplo | Abre el aviso para leerlo. No carga ningún archivo. Si ya lo aceptaste, desde ahí puedes cambiar la casilla del avance guardado o retirar tu aceptación. |
 | **Aceptar y continuar** | En el aviso de privacidad | Guarda tu aceptación y abre la ventana para elegir el archivo. Se activa al marcar la casilla obligatoria. |
 | **Cambiar Excel** | A la derecha del nombre del archivo, después de cargar | Reemplaza la hoja por otra. Las conexiones del paso 3 se conservan si la columna sigue existiendo. Si ya habías generado, tendrás que generar otra vez. |
 | **Siguiente** (verde) | Barra guía, abajo a la derecha | Te lleva al paso 2 |
@@ -64,13 +63,13 @@ Los errores aparecen en la barra guía, con el título **Hay un problema por res
 
 | Mensaje | Qué significa | Qué hacer |
 |---|---|---|
-| «archivo» no es una hoja de cálculo. Usa un archivo .xlsx, .xls, .ods o .csv. | Elegiste otro tipo de archivo, como un PDF o una imagen | Elige la hoja de cálculo |
+| «archivo» no es una hoja de cálculo, usa un archivo .xlsx, .xls, .ods o .csv. | Elegiste otro tipo de archivo, como un PDF o una imagen | Elige la hoja de cálculo |
 | «archivo» pesa más de 25 MB, el máximo permitido. | El archivo es demasiado grande | Quita hojas o columnas que no uses, o divide los datos en dos archivos |
-| No pudimos leer este archivo. Revisa que sea una hoja de cálculo válida y que no tenga contraseña. | El archivo está dañado o protegido con contraseña | Ábrelo en Excel, quítale la contraseña y guárdalo de nuevo |
-| No encontramos los nombres de las columnas. Escríbelos en la fila 1 de la primera hoja y vuelve a cargar el Excel. | La fila 1 de la primera hoja está vacía | Escribe los nombres en la fila 1 y vuelve a cargarlo |
-| Tu Excel tiene columnas, pero no datos. | Solo está la fila de los nombres | Agrega al menos una fila de datos debajo |
-| Hay columnas con el mismo nombre (…). Solo se usará la última de cada una. | Dos columnas tienen el mismo nombre | Si necesitas las dos, cámbiale el nombre a una y haz clic en **Cambiar Excel** |
-| No pudimos abrir «archivo». Si lo cambiaste o lo moviste después de elegirlo, vuelve a cargarlo. | El archivo cambió de lugar mientras se leía | Vuelve a elegirlo |
+| No pudimos leer este archivo, revisa que sea una hoja de cálculo válida y que no tenga contraseña. | El archivo está dañado o protegido con contraseña | Ábrelo en Excel, quítale la contraseña y guárdalo de nuevo |
+| No encontramos los nombres de las columnas, escríbelos en la fila 1 de la primera hoja y vuelve a cargar el Excel. | La fila 1 de la primera hoja está vacía | Escribe los nombres en la fila 1 y vuelve a cargarlo |
+| Tu Excel tiene columnas pero no datos… | Solo está la fila de los nombres | Agrega al menos una fila de datos debajo |
+| Hay columnas con el mismo nombre (…), así que solo se usará la última de cada una. | Dos columnas tienen el mismo nombre | Si necesitas las dos, cámbiale el nombre a una y haz clic en **Cambiar Excel** |
+| No pudimos abrir «archivo», y si lo cambiaste o lo moviste después de elegirlo, vuelve a cargarlo. | El archivo cambió de lugar mientras se leía | Vuelve a elegirlo |
 
 ## Consejos
 

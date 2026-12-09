@@ -86,7 +86,7 @@ function generateDocuments() {
         }, (done, total) => setProgress(`Generando ${done} de ${plural(total, 'documento', 'documentos')}`, done / total));
 
         if (!files.length) {
-            throw new Error('No se pudo generar ningún documento. Abre la plantilla en Word, revisa las etiquetas y vuelve a cargarla.');
+            throw new Error('No se pudo generar ningún documento, así que abre la plantilla en Word, revisa las etiquetas y vuelve a cargarla.');
         }
 
         state.result = { files, failed, downloaded: false };

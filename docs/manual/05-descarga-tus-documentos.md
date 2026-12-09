@@ -47,7 +47,7 @@ Un documento que ya convertiste no se vuelve a enviar: su cara PDF muestra **Des
 |---|---|
 | **Enviar y convertir** | Envía el documento (o todos, si usaste **ZIP en PDF**) a ConvertAPI, lo convierte y lo descarga |
 | **Cancelar** | Cierra la ventana. No se envía nada. |
-| Enlaces a las políticas | Abren nuestra política de tratamiento de datos y la de ConvertAPI (en inglés), en otra pestaña |
+| Enlaces a las políticas | Nuestra política de tratamiento de datos se abre en una ventana dentro de la aplicación. La de ConvertAPI (en inglés) se abre en otra pestaña. |
 
 Si prefieres que tus documentos no salgan de tu equipo, descárgalos en Word y conviértelos tú mismo desde Word con **Archivo > Guardar como > PDF**.
 
@@ -79,7 +79,7 @@ Si prefieres que tus documentos no salgan de tu equipo, descárgalos en Word y c
 | No se pudieron generar los documentos de estos registros: … | Arriba de la lista, en amarillo | Esas filas fallaron. El registro 1 es la primera fila con datos de tu Excel. Revisa esas filas y vuelve a generar. |
 | 2 documentos se reemplazaron por tener el mismo nombre que otro. | Arriba de la lista, en amarillo | Había nombres repetidos. Vuelve al paso 4 y elige otra columna. |
 | Ningún documento coincide con tu búsqueda. | Debajo del buscador | Revisa lo que escribiste o borra la búsqueda |
-| No pudimos mostrar este documento. Descárgalo para abrirlo en Word. | Vista previa | La vista previa falló, pero el documento está bien. Descárgalo. |
+| No pudimos mostrar este documento, pero puedes descargarlo para abrirlo en Word. | Vista previa | La vista previa falló, pero el documento está bien. Descárgalo. |
 
 Los errores de la conversión a PDF están en [Problemas y preguntas frecuentes](problemas-y-preguntas.md#paso-5-descarga).
 

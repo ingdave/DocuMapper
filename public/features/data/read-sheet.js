@@ -205,8 +205,8 @@ function buildResult(rows) {
   return { headers, data, columnFormats };
 }
 
-export const UNSUPPORTED_MESSAGE = 'Formato no admitido. Usa una hoja de cálculo: .xlsx, .xls, .ods o .csv.';
-export const UNREADABLE_MESSAGE = 'No pudimos leer este archivo. Revisa que sea una hoja de cálculo válida y que no tenga contraseña.';
+export const UNSUPPORTED_MESSAGE = 'Formato no admitido, usa una hoja de cálculo: .xlsx, .xls, .ods o .csv.';
+export const UNREADABLE_MESSAGE = 'No pudimos leer este archivo, revisa que sea una hoja de cálculo válida y que no tenga contraseña.';
 
 export const extensionOf = name => {
   const match = /\.[^.\/]+$/.exec(String(name));

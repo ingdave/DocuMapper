@@ -37,7 +37,7 @@
 }
 
 /* Estados del final de cada paso: rojo si es un error o falta algo, verde si salió bien,
-   amarillo si es un aviso. El color entra por la izquierda y se desvanece antes de los botones */
+   amarillo si es un aviso. El color entra por la izquierda y se desvanece hacia los botones */
 .action-bar:is([data-tone="error"], [data-tone="required"]) {
     --state: var(--error-soft);
 }
@@ -52,7 +52,7 @@
 
 .action-bar:is([data-tone="error"], [data-tone="required"], [data-tone="success"], [data-tone="downloaded"], [data-tone="warn"], [data-tone="repeated"]) {
     --tone-soft: var(--panel);
-    --bar-bg: linear-gradient(90deg, var(--state) 0%, var(--panel) 45%);
+    --bar-bg: linear-gradient(90deg, var(--state) 0%, var(--panel) 70%);
 }
 
 .action-bar[data-tone="ok"] {
@@ -114,8 +114,9 @@
     --tone: var(--success-icon);
 }
 
+/* Etiquetas que no se llenarán (paso 2): escudo del color de los avisos .notice-warn */
 .action-bar[data-tone="warn"] {
-    --tone: var(--warn);
+    --tone: var(--warn-icon);
 }
 
 /* Error: el ícono de los avisos .notice-error y el texto en rojo */
@@ -237,6 +238,7 @@
 .guide-title {
     font-weight: 700;
     line-height: 1.35;
+    overflow-wrap: anywhere; /* una etiqueta larga no ensancha la barra */
 }
 
 /* Mensaje corto y destacado: «Todo listo para generar» y «Listos para descargar» */

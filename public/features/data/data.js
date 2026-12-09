@@ -10,7 +10,7 @@ import { isSheetFile } from './sheet-formats.js';
 
 export function uploadExcel(file) {
     if (!isSheetFile(file.name)) {
-        return showError(`«${file.name}» no es una hoja de cálculo. Usa un archivo .xlsx, .xls, .ods o .csv.`);
+        return showError(`«${file.name}» no es una hoja de cálculo, usa un archivo .xlsx, .xls, .ods o .csv.`);
     }
     if (isTooBig(file)) return showError(tooBigMessage(file));
 
@@ -18,10 +18,10 @@ export function uploadExcel(file) {
         const [{ leerHoja }, bytes] = await Promise.all([import('./read-sheet.js'), readBytes(file)]);
         const data = leerHoja(file.name, bytes);
         if (!data.headers?.length) {
-            throw new Error('No encontramos los nombres de las columnas. Escríbelos en la fila 1 de la primera hoja y vuelve a cargar el Excel.');
+            throw new Error('No encontramos los nombres de las columnas, escríbelos en la fila 1 de la primera hoja y vuelve a cargar el Excel.');
         }
         if (!data.data?.length) {
-            throw new Error('Tu Excel tiene columnas, pero no datos. Agrega al menos una fila debajo de los nombres y vuelve a cargarlo.');
+            throw new Error('Tu Excel tiene columnas pero no datos, agrega al menos una fila debajo de los nombres y vuelve a cargarlo.');
         }
 
         const headers = [...new Set(data.headers)];
@@ -45,7 +45,7 @@ function renderExcel() {
     $('excelTableTitle').textContent = 'Tus datos';
 
     $('excelWarning').hidden = repeated.length === 0;
-    $('excelWarning').textContent = `Hay columnas con el mismo nombre (${repeated.join(', ')}). Solo se usará la última de cada una. Si necesitas las demás, cámbiales el nombre y vuelve a cargar el Excel.`;
+    $('excelWarning').textContent = `Hay columnas con el mismo nombre (${repeated.join(', ')}), así que solo se usará la última de cada una, y si necesitas las demás, cámbiales el nombre y vuelve a cargar el Excel.`;
 
     const headRow = el('tr');
     headers.forEach(header => {

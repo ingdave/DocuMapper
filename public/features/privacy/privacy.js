@@ -1,5 +1,5 @@
-// Aviso de privacidad y autorización. Se abre antes de cargar el primer archivo
-// y desde el enlace del paso 1. Sin la casilla obligatoria, no se lee ningún archivo.
+// Aviso de privacidad y autorización. Se abre antes de cargar el primer archivo.
+// Sin la casilla obligatoria, no se lee ningún archivo.
 import { $ } from '../../shared/dom.js';
 import { showToast } from '../../shared/toast.js';
 import { aceptacion, aceptar, retirar, setConsentPrompt, setGuardarAvance } from '../../shared/consent.js';
@@ -69,12 +69,11 @@ function revoke() {
     forgetProgress();
     pendingAction = null;
     modal().hide();
-    showToast('Retiraste tu aceptación. Te la pediremos de nuevo antes de cargar otro archivo.', 'info');
+    showToast('Retiraste tu aceptación, así que te la pediremos de nuevo antes de cargar otro archivo.', 'info');
 }
 
 export function initPrivacy() {
     setConsentPrompt(openPrivacy);
-    $('privacyOpen').addEventListener('click', () => openPrivacy());
     $('privacyAccept').addEventListener('change', updateButtons);
     $('privacyKeep').addEventListener('change', changeKeep);
     $('privacyContinue').addEventListener('click', accept);

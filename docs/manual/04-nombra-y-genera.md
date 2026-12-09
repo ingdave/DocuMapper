@@ -4,7 +4,7 @@
 
 En el panel de pasos se llama **Nombres**. Aquí decides cómo se llamarán los archivos y generas los documentos.
 
-![Animación: se escribe Servicio como texto inicial, se elige el mes Enero, la columna Ciudad muestra un aviso de nombres repetidos, se cambia a Nombre y se hace clic en Generar](../../public/assets/guia/paso-4-nombrar-y-generar.gif)
+![Animación: se escribe Servicio como texto inicial, se elige el mes Enero, la columna Ciudad muestra un aviso de nombres repetidos debajo del Explorador, se cambia a Nombre y se hace clic en Generar](../../public/assets/guia/paso-4-nombrar-y-generar.gif)
 
 ## Cómo se arma el nombre de cada archivo
 
@@ -29,7 +29,7 @@ Del dato de la columna se cambian los espacios por guion bajo y se quitan los si
 1. **Escribe el texto inicial** (opcional), por ejemplo `Informe_supervision`. Agrupa tus documentos por tipo.
 2. **Elige el mes** (opcional). Se agrega abreviado: `ENE`, `FEB`, `MAR`…
 3. **Elige la columna que distingue cada archivo** (obligatoria). Elige un dato que no se repita, como un nombre completo, una cédula o un código.
-4. **Revisa la ventana *Así se llamarán tus Archivos*.** Imita el Explorador de archivos y muestra los primeros nombres, como quedarán en tu carpeta de descargas. Se actualiza mientras escribes.
+4. **Revisa la ventana *Así se llamarán tus Archivos*.** Está debajo del formulario: desplázate para verla completa. Imita el Explorador de archivos y muestra los primeros nombres, como quedarán en tu carpeta de descargas. Se actualiza mientras escribes.
 5. Si abajo dice **Todo listo para generar**, haz clic en **Generar**.
 
 Mientras se generan, la barra guía muestra el avance, por ejemplo *Generando 3 de 8 documentos*. No cierres la ventana. Al terminar, DocuMapper abre el paso 5.
@@ -50,7 +50,7 @@ Para resolverlo, elige otra columna, o una con datos que no se repitan. Para com
 | **¿Con qué texto empieza el nombre?** | Primer campo del formulario | Agrega un texto al inicio de todos los nombres. Acepta hasta 80 caracteres. Si escribes signos que Windows no permite (`\ / : * ? " < > \| # %`), DocuMapper los quita y te avisa debajo. |
 | **¿De qué mes son?** | Segundo campo | Agrega el mes abreviado. **Selecciona mes** significa que el nombre no lleva mes. |
 | **¿Qué columna distingue cada archivo?** \* | Tercer campo | Elige la columna que pone el dato final del nombre. Es obligatoria: mientras no la elijas, **Generar** está apagado. |
-| **Así se llamarán tus Archivos** | A la derecha | Muestra los primeros cuatro nombres, cuántos más hay y el total de elementos. Solo sirve para revisar; no se puede hacer clic en los nombres. |
+| **Así se llamarán tus Archivos** | Debajo del formulario | Muestra los primeros cuatro nombres, cuántos más hay y el total de elementos. Solo sirve para revisar; no se puede hacer clic en los nombres. |
 | **Generar** | Barra guía | Crea todos los documentos en tu navegador y abre el paso 5 |
 | **Atrás** | Barra guía | Vuelve al paso 3 |
 | **Empezar de nuevo** | Barra guía | Borra todo y vuelve a empezar |
