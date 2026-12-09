@@ -46,7 +46,7 @@
         // En la barra lateral (index.html) el botón dice a qué modo cambia
         const label = document.getElementById('themeLabel');
         if (label) label.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
-        if (isFloating()) button.title = `${isDark ? 'Modo claro' : 'Modo oscuro'}. Arrástralo o usa las flechas para llevarlo a otra esquina.`;
+        if (isFloating()) button.title = `${isDark ? 'Modo claro' : 'Modo oscuro'}, arrástralo o usa las flechas para llevarlo a otra esquina.`;
     }
 
     // Solo el botón flotante (privacidad.html) se arrastra a otra esquina
