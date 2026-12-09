@@ -1,7 +1,7 @@
 # SEO: que DocuMapper aparezca en Google
 
 **Sitio:** https://documapper.onrender.com/
-**Última actualización:** 5 de diciembre de 2026
+**Última actualización:** 8 de diciembre de 2026
 
 ## Lo que ya está en el código
 
