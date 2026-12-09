@@ -8,8 +8,6 @@ import { renderDocx } from '../../shared/docx-view.js';
 export function clearWordPreview() {
     $('wordPages').shadowRoot?.replaceChildren();
     $('wordPreview').hidden = true;
-    $('wordWarning').hidden = true;
-    $('legendInvalid').hidden = true;
     $('wordTags').hidden = true;
     $('wordPreviewStatus').hidden = false;
     $('wordPreviewStatus').textContent = 'Preparando la vista previa…';
@@ -37,18 +35,14 @@ export async function renderWordPreview() {
         const root = $('wordPages').shadowRoot || $('wordPages').attachShadow({ mode: 'open' });
         root.replaceChildren(styles, base, pages);
 
-        const { invalid } = word;
         $('wordPreview').hidden = false;
         $('wordPreviewStatus').hidden = true;
-        $('legendInvalid').hidden = invalid.length === 0;
-        $('wordWarning').hidden = invalid.length === 0;
-        $('wordWarning').textContent = `${invalid.length === 1 ? 'No se llenará' : 'No se llenarán'}: ${invalid.join(', ')}. Usa solo letras, números y guion bajo, sin espacios dentro de las llaves. Si una etiqueta está solo en el encabezado o el pie de página, ponla también en el cuerpo.`;
-        render();
+        render(); // la barra guía dice cuáles etiquetas no se llenarán
     } catch (error) {
         if (state.word !== word) return;
         console.warn('Vista previa no disponible:', error);
         // Sin vista previa, la lista es la única forma de revisar las etiquetas
-        $('wordPreviewStatus').textContent = 'No pudimos mostrar el documento, pero puedes continuar. Estas son sus etiquetas:';
+        $('wordPreviewStatus').textContent = 'No pudimos mostrar el documento, pero puedes continuar, estas son sus etiquetas:';
         $('wordTags').hidden = false;
     }
 }
