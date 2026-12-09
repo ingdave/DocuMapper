@@ -17,7 +17,7 @@ Publicar `public/privacidad.html`, una página pública con la política. Debe s
   - aviso del paso 1;
   - diálogo del PDF.
 - [x] **6.3 Contenido:**
-  - [x] Aviso de privacidad (resumen).
+  - [x] Aviso de privacidad.
   - [x] Responsable: nombre, identificación, domicilio, correo y teléfono. *Los entrega el dueño.*
   - [x] Marco legal: artículo 15 de la Constitución, Ley 1581 de 2012 y Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015.
   - [x] Papel de DocuMapper: procesa los archivos en el equipo del usuario y no recibe su contenido, salvo en el PDF. La organización que carga el listado es la responsable ante sus titulares y declara tener su autorización.
@@ -40,7 +40,7 @@ Publicar `public/privacidad.html`, una página pública con la política. Debe s
     - reclamos: 15 días hábiles, prorrogables 8 más explicando el motivo.
 
     Canal: el correo del responsable.
-  - [x] Botón «Borrar los datos de este navegador»: elimina la aceptación y el avance guardado.
+  - [x] Botón «Borrar los datos»: elimina la aceptación y el avance guardado.
   - [x] Vigencia, versión y cómo se avisan los cambios.
 - [x] **6.4 Redacción sin «garantizamos»:** se describen las medidas y las excepciones.
 - [x] **6.5 Lo que queda en espera** ([pendientes](pendientes.md)) se marca en la página como «en construcción» o se deja fuera hasta resolverlo con el abogado.
@@ -73,8 +73,8 @@ Publicar `public/privacidad.html`, una página pública con la política. Debe s
   - la IP en Render, según su política.
 
   No menciona el avance guardado porque todavía no existe; se agrega en la fase 7.
-- **Botón «Borrar los datos de este navegador»:** vacía el almacenamiento local y de sesión y borra las bases de IndexedDB del sitio.
-- **Enlaces (6.2):** todos se abren en otra pestaña para no perder el trabajo cargado.
+- **Botón «Borrar los datos»:** vacía el almacenamiento local y de sesión y borra las bases de IndexedDB del sitio.
+- **Enlaces (6.2):** todos abren la política en una ventana dentro de la app, al 95 % de la pantalla, para no perder el trabajo cargado (antes se abrían en otra pestaña).
   - barra lateral, como «Política de privacidad», visible en todos los pasos;
   - créditos en celular;
   - aviso de privacidad, en la casilla de aceptación y al final del texto;
@@ -85,7 +85,7 @@ Publicar `public/privacidad.html`, una página pública con la política. Debe s
 **Pruebas:**
 - [test/backend/policy.test.js](../../test/backend/policy.test.js):
   - la página lleva las cabeceras de seguridad, sus archivos existen y no tiene scripts en línea;
-  - hay enlace en la barra lateral, en los créditos de celular, en el aviso y en el diálogo del PDF, todos en otra pestaña;
+  - hay enlace en la barra lateral, en los créditos de celular, en el aviso y en el diálogo del PDF, todos dentro de la app;
   - el tamaño máximo coincide con `config.maxArchivoMb` y aparecen los enlaces de Render y ConvertAPI;
   - el código no usa cookies ni analítica;
   - no hay promesas absolutas, los plazos son los de la ley y lo pendiente está marcado.

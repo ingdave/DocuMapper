@@ -54,7 +54,7 @@ Antes de cargar cualquier archivo, el usuario recibe un aviso claro y da su auto
   Al aceptar, la carga sigue sola: se abre el selector de archivos o se lee el archivo arrastrado.
 - **Si ya se aceptó**, el aviso muestra la fecha de aceptación y el botón «Retirar mi aceptación», que la borra (derecho a revocar).
 - **[public/shared/consent.js](../../public/shared/consent.js)** guarda la aceptación en el navegador con la versión y la fecha. `withConsent` envuelve cada carga, y el `<input>` de archivos ignora cualquier archivo si no hay aceptación. Si el navegador no deja guardar, la aceptación dura mientras la página siga abierta.
-- **Versión del aviso:** `2026-12-05`, en `consent.js` y en `src/config/config.js`. Una prueba exige que coincidan. [src/middlewares/consent.js](../../src/middlewares/consent.js) responde 403 en `/api/pdf` sin la cabecera `X-Politica-Version` vigente, antes de recibir el archivo.
+- **Versión del aviso:** `2026-12-08`, en `consent.js` y en `src/config/config.js`. Una prueba exige que coincidan. [src/middlewares/consent.js](../../src/middlewares/consent.js) responde 403 en `/api/pdf` sin la cabecera `X-Politica-Version` vigente, antes de recibir el archivo.
 - **5.4:** el diálogo del PDF de la fase 3.
 - **5.5 (casilla opcional del avance):** visible desde la fase 7, cuando el avance guardado ya existe. Se guarda como `guardarAvance`.
 - **5.7 y 5.8:** siguen en espera, ver los [pendientes legales](pendientes.md). El aviso ya recomienda no cargar datos sensibles ni de menores sin la autorización especial.
