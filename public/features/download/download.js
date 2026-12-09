@@ -193,7 +193,7 @@ export function renderResult() {
 
     const messages = [];
     const lost = state.excel.rows.length - failed.length - files.length;
-    if (failed.length) messages.push(`No se pudieron generar los documentos de estos registros: ${failed.join(', ')}. El registro 1 es la primera fila con datos de tu Excel.`);
+    if (failed.length) messages.push(`No se pudieron generar los documentos de estos registros: ${failed.join(', ')} (el registro 1 es la primera fila con datos de tu Excel).`);
     if (lost > 0) messages.push(`${plural(lost, 'documento se reemplazó', 'documentos se reemplazaron')} por tener el mismo nombre que otro.`);
     $('resultWarning').hidden = messages.length === 0;
     $('resultWarning').textContent = messages.join(' ');
@@ -234,7 +234,7 @@ export function guideDownload() {
         // Fondo con degradado verde, título grande y texto en verde
         return {
             ...guide, tone: 'downloaded', big: true, title: 'La descarga empezó',
-            text: 'Búscala en tu carpeta de Descargas. Además, puedes volver a descargarla mientras no cierres esta página.',
+            text: 'Búscala en tu carpeta de Descargas, y además puedes volver a descargarla mientras no cierres esta página.',
             // «Empezar de nuevo» (barra de abajo) pasa a ser el botón principal
             resetMain: true
         };

@@ -34,7 +34,7 @@ export async function openViewer(file) {
     } catch (error) {
         if (id !== drawing) return;
         console.warn('Vista previa no disponible:', error);
-        $('docModalStatus').textContent = 'No pudimos mostrar este documento. Descárgalo para abrirlo en Word.';
+        $('docModalStatus').textContent = 'No pudimos mostrar este documento, pero puedes descargarlo para abrirlo en Word.';
     }
 }
 

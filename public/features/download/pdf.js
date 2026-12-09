@@ -22,11 +22,11 @@ async function requestPdf(file) {
         // El servidor exige la versión aceptada del aviso de privacidad
         response = await fetch(`${API_BASE}/pdf`, { method: 'POST', body, headers: consentHeaders() });
     } catch {
-        throw new Error('No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.');
+        throw new Error('No pudimos conectar con el servidor, revisa tu conexión e inténtalo de nuevo.');
     }
     if (!response.ok || response.headers.get('content-type') !== 'application/pdf') {
         const data = await response.json().catch(() => null);
-        throw new Error(data?.error || 'No se pudo convertir a PDF. Espera un momento e inténtalo de nuevo.');
+        throw new Error(data?.error || 'No se pudo convertir a PDF, espera un momento e inténtalo de nuevo.');
     }
     return crearEntrada(file.nombre.replace(/\.docx$/i, '.pdf'), new Uint8Array(await response.arrayBuffer()), 'application/pdf');
 }
